@@ -1,7 +1,7 @@
-// The two ways into Card Compare, each led by Kavya by voice and by what's on screen.
-//   A. "I know the card I want": pick a card, press Compare, see it against its closest rivals while Kavya explains.
-//   B. "Help me find a card": Kavya asks five questions; the answers fill in on screen as they are spoken (or tapped),
-//      the 89 cards narrow live, and a shortlist of up to 6 opens with why each one fits. Kavya then walks through it.
+// The two ways into Card Compare, each led by Aparna by voice and by what's on screen.
+//   A. "I know the card I want": pick a card, press Compare, see it against its closest rivals while Aparna explains.
+//   B. "Help me find a card": Aparna asks five questions; the answers fill in on screen as they are spoken (or tapped),
+//      the 89 cards narrow live, and a shortlist of up to 6 opens with why each one fits. Aparna then walks through it.
 //
 // Why two calls in flow B: during a voice call the page can hear the conversation (live transcripts) but cannot speak
 // into it. So the page follows the interview, and when it is done it starts a second short call that already carries
@@ -58,16 +58,21 @@ function pick(id) {
   rivals = closest(picked, 2);
   $('a-card').innerHTML = cardBlock(picked, true);
   $('a-card').hidden = false; $('a-cmp').hidden = true;
+  const c = picked;
+  window.ccNudge && window.ccNudge('pick', `Wondering if the ${c.name} is right for you? Ask me. I'll check it against how you spend.`,
+    `सोच रहे हैं ${c.name} आपके लिए सही है या नहीं? मुझसे पूछिए, मैं आपके ख़र्च के हिसाब से बताऊँगी।`, () => askCard(c));
 }
+// "Ask Aparna about this card", the same entry the catalog uses (handled in index.html).
+function askCard(c) { const b = document.createElement('button'); b.className = 'askk'; b.dataset.id = c.id; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); }
 function cardBlock(c, withActions) {
   const pts = c.rewards.concat(c.benefits).filter(Boolean).slice(0, 4);
   return `<div class="pc"><span class="bk">${esc(c.bank_name)}</span><h3>${esc(c.name)}</h3>
     <dl class="fees"><dt>Joining fee</dt><dd>${feeTxt(c.joining_fee_inr)}</dd><dt>Annual fee</dt><dd>${feeTxt(c.annual_fee_inr)}</dd>
     <dt>Fee waiver</dt><dd${c.fee_waiver_spend_inr ? '' : ' class="ns"'}>${c.fee_waiver_spend_inr ? 'On ' + amt(c.fee_waiver_spend_inr) + ' spend a year' : 'Not stated'}</dd></dl>
     <ul>${pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
-    ${withActions ? `<div class="pc-act"><button class="btn" type="button" id="a-go">Compare credit cards</button>
+    ${withActions ? `<div class="pc-act"><button class="btn" type="button" id="a-go"><span class="mic" aria-hidden="true"></span>&nbsp; Compare credit cards with Aparna</button>
       <a class="btn ghost" href="${esc(c.source_url)}" target="_blank" rel="noopener">View on bank site</a></div>
-      <p class="note">We'll put it next to ${rivals.map((r) => esc(r.name)).join(' and ')}, the closest cards from other banks, and Kavya will talk you through the difference.</p>` : ''}</div>`;
+      <p class="note">We'll put it next to ${rivals.map((r) => esc(r.name)).join(' and ')}, the closest cards from other banks, and Aparna will talk you through the difference.</p>` : ''}</div>`;
 }
 document.addEventListener('click', (e) => { if (e.target.id === 'a-go') compareNow(); });
 function facts(c) {
@@ -80,10 +85,10 @@ function compareNow() {
   $('a-cmp').innerHTML = `<h3 class="h3">${esc(picked.name)} against the closest cards from other banks</h3>` + table(set, picked.id);
   $('a-cmp').hidden = false; $('a-cmp').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const others = rivals.map((r) => r.name).join(HI() ? ' और ' : ' and ');
-  startCall({ agent: 'compare', persona: 'Kavya', lang: lang(), fine: FINE,
+  startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
     vars: { entry_source: 'compare', card_in_view: `${picked.name} (${picked.bank_name})`, compare_list: set.map((c) => `${c.name} (${c.bank_name})`).join('; '), compare_facts: set.map(facts).join(' | ') },
-    greet: HI() ? `नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। आपने ${picked.name} चुना है, और मैंने इसे ${others} के साथ रखा है। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?`
-      : `Hi! I'm Kavya, an AI card advisor on Card Compare. You picked the ${picked.name}, and I've put it next to the ${others}. To tell you where it wins, what matters most to you: a low fee, rewards on your spending, or travel perks?` });
+    greet: HI() ? `नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। आपने ${picked.name} चुना है, और मैंने इसे ${others} के साथ रखा है। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?`
+      : `Hi! I'm Aparna, an AI card advisor on Card Compare. You picked the ${picked.name}, and I've put it next to the ${others}. To tell you where it wins, what matters most to you: a low fee, rewards on your spending, or travel perks?` });
 }
 function table(set, hiId) {
   const low = Math.min(...set.map((c) => c.annual_fee_inr ?? 1e9));
@@ -124,18 +129,31 @@ const Q = [
     ['none', 'Nothing in particular', 'कुछ ख़ास नहीं', /nothing|no$|none|kuch nahi|कुछ नहीं|कुछ ख़ास नहीं|नहीं/]] }
 ];
 let A = {};
+// Progressive disclosure: one question at a time. Answered ones fold into a "your profile" strip (tap to change);
+// the current one is large, with 3 to 5 options to tap; the rest stay hidden until she gets there.
 function paintQ() {
-  const hi = HI();
-  $('b-qs').innerHTML = Q.map((q, i) => {
-    const active = !A[q.k] && Q.findIndex((x) => !A[x.k]) === i;
-    return `<div class="bq${A[q.k] ? ' done' : ''}${active ? ' now' : ''}"><p><span class="n">${i + 1}</span>${esc(hi ? q.hi : q.q)}</p><div class="chips">` +
-      q.opts.map((o) => `<button type="button" data-k="${q.k}" data-v="${o[0]}" aria-pressed="${A[q.k] === o[0]}"${hi ? ' lang="hi"' : ''}>${esc(hi ? o[2] : o[1])}</button>`).join('') + '</div></div>';
-  }).join('');
-  const n = Object.keys(A).length, left = shortlist().pool;
+  const hi = HI(), i = Q.findIndex((x) => !A[x.k]), done = Q.filter((x) => A[x.k]);
+  const opt = (q) => q.opts.find((o) => o[0] === A[q.k]);
+  const strip = done.length ? `<div class="prof"><span class="pl">${hi ? 'आपकी प्रोफ़ाइल' : 'Your profile'}</span>${done.map((q) =>
+    `<button type="button" class="pchip" data-undo="${q.k}" title="Change"${hi ? ' lang="hi"' : ''}>${esc(hi ? opt(q)[2] : opt(q)[1])} <span aria-hidden="true">✎</span></button>`).join('')}</div>` : '';
+  const cur = i < 0 ? `<div class="bq now done"><p>${hi ? 'बस! आपकी शॉर्टलिस्ट तैयार है।' : "That's everything. Your shortlist is ready."}</p></div>`
+    : `<div class="bq now"><p class="qn">${hi ? 'सवाल' : 'Question'} ${i + 1} ${hi ? 'में से' : 'of'} ${Q.length}</p><p class="qq"${hi ? ' lang="hi"' : ''}>${esc(hi ? Q[i].hi : Q[i].q)}</p>
+      <p class="say">${inCall() ? (hi ? '🎙 बोलिए, या नीचे टैप करें' : '🎙 Say it, or tap below') : (hi ? 'अपर्णा से बोलकर बताइए, या टैप करें' : 'Tell Aparna, or tap')}</p><div class="chips">` +
+      Q[i].opts.map((o) => `<button type="button" data-k="${Q[i].k}" data-v="${o[0]}"${hi ? ' lang="hi"' : ''}>${esc(hi ? o[2] : o[1])}</button>`).join('') + '</div></div>';
+  $('b-qs').innerHTML = strip + cur + `<div class="dots">${Q.map((q, j) => `<span class="${A[q.k] ? 'd' : j === i ? 'c' : ''}"></span>`).join('')}</div>`;
+  const n = done.length, left = shortlist().pool;
   $('b-count').innerHTML = n ? `<b>${left}</b> of ${CARDS.length} cards fit so far` : `${CARDS.length} cards to choose from`;
   $('b-show').disabled = n < 3;
+  $('b-show').classList.toggle('ready', i < 0);
 }
-$('b-qs').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (!b) return; A[b.dataset.k] = b.dataset.v; paintQ(); });
+$('b-qs').addEventListener('click', (e) => {
+  const u = e.target.closest('button[data-undo]'); if (u) { delete A[u.dataset.undo]; paintQ(); return; }
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  A[b.dataset.k] = b.dataset.v; paintQ();
+  // Tapping works, but talking is faster: offer it once.
+  if (!inCall() && window.ccNudge) window.ccNudge('tap', "Quicker to just tell me. I'll ask the rest and you answer out loud.",
+    'बोलकर बताना ज़्यादा आसान है। बाकी सवाल मैं पूछूँगी, आप बस जवाब दीजिए।', () => $('b-talk').click());
+});
 paintQ();
 document.addEventListener('cc-lang', paintQ);
 
@@ -243,13 +261,13 @@ function answersText() {
 }
 function talkShortlist(top) {
   const first = top[0].c, hi = HI();
-  startCall({ agent: 'compare', persona: 'Kavya', lang: lang(), fine: FINE,
+  startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
     vars: { entry_source: 'shortlist', answers: answersText(), shortlist: top.map((x, i) => `${i + 1}. ${facts(x.c)}. Why it fits: ${x.why.join(', ') || 'matches the answers'}`).join(' | ') },
     greet: hi ? `आपकी बातों के हिसाब से मैंने ${top.length} कार्ड आपकी स्क्रीन पर रखे हैं। सबसे अच्छा मेल ${first.name} है। क्या मैं बताऊँ यह आपके लिए क्यों सही है, या पहले टॉप दो की तुलना करें?`
       : `Based on what you told me, I've put ${top.length} cards on your screen. The top match is the ${first.name}. Shall I tell you why it fits you, or compare the top two first?` });
 }
 
-// Kavya's interview (call 1). The page follows along and fills the answers; when she says the hand-off line, or the
+// Aparna's interview (call 1). The page follows along and fills the answers; when she says the hand-off line, or the
 // caller presses Show my shortlist, call 1 ends and call 2 starts with the shortlist.
 let interviewing = false;
 const HANDOFF = /shortlist on your screen|शॉर्टलिस्ट (आपकी )?स्क्रीन/i;
@@ -262,14 +280,15 @@ $('b-talk').addEventListener('click', () => {
   if (inCall()) return;
   interviewing = true;
   const hi = HI();
-  startCall({ agent: 'compare', persona: 'Kavya', lang: lang(), fine: FINE,
+  startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
     vars: { entry_source: 'find', answers: answersText() },
-    greet: hi ? `नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। पाँच छोटे सवालों में मैं ${CARDS.length} कार्ड्स में से आपके लिए सही कार्ड चुनूँगी। आप बोलकर या स्क्रीन पर टैप करके जवाब दे सकते हैं। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
-      : `Hi! I'm Kavya, an AI card advisor on Card Compare. Five quick questions, and I'll shortlist the right cards for you from ${CARDS.length}. Answer by voice or tap on screen. First: where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
+    greet: hi ? `नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। पाँच छोटे सवालों में मैं ${CARDS.length} कार्ड्स में से आपके लिए सही कार्ड चुनूँगी। आप बोलकर या स्क्रीन पर टैप करके जवाब दे सकते हैं। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
+      : `Hi! I'm Aparna, an AI card advisor on Card Compare. Five quick questions, and I'll shortlist the right cards for you from ${CARDS.length}. Answer by voice or tap on screen. First: where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
     onTranscript: (role, said) => { if (role === 'user') hear(said); else if (HANDOFF.test(said)) setTimeout(handoff, 2500); },
     onEnd: () => { if (interviewing) { interviewing = false; if (Object.keys(A).length >= 3) showShortlist(false); } } });
 });
-$('b-show').addEventListener('click', () => { if (interviewing) handoff(); else showShortlist(false); });
+// The click is the browser's required gesture, so Aparna can start talking the moment the shortlist opens.
+$('b-show').addEventListener('click', () => { if (interviewing) handoff(); else showShortlist(true); });
 $('b-reset').addEventListener('click', () => { A = {}; paintQ(); });
 
 // For testing the interview without a microphone: ccHear("mostly petrol, about 15 hazaar a month")

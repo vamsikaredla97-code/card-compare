@@ -1,4 +1,4 @@
-"""Build Kavya's knowledge base from data/marketplace.json, the same file the Card Compare page reads.
+"""Build Aparna's knowledge base from data/marketplace.json, the same file the Card Compare page reads.
 One section per card, in plain spoken-friendly sentences, plus a few site-wide answers.
 Output: sarvam/knowledge-base.md. Run: python3 scripts/build_compare_kb.py
 """

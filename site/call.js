@@ -1,5 +1,5 @@
 // Starts a live voice call with a Sarvam agent from the browser, with captions, mute and end.
-// Used by Card Compare (index.html) to talk to Kavya.
+// Used by Card Compare (index.html) to talk to Aparna.
 //
 // It uses Sarvam's conversation SDK, the same library inside Sarvam's <sarvam-widget>, because the
 // SDK's start message can carry agent variables, a first line and a language (the widget can't).
@@ -9,9 +9,9 @@ import { createConversation, BrowserAudioInterface, InteractionType } from 'http
 
 const ORG = '01a27b51-040c-75f2-8996-6869a7cd893f';
 const WORKSPACE = '01a27b51-0411-7351-9fd5-83ff2cb37ca5';
-// Kavya's Sarvam agent id. Empty until the agent is created; the page then says she is being set up.
+// Aparna's Sarvam agent id. Empty until the agent is created; the page then says she is being set up.
 export const AGENTS = { compare: '' };
-const HINDI_NAME = { Kavya: 'काव्या' };
+const HINDI_NAME = { Aparna: 'अपर्णा' };
 
 let uid = localStorage.getItem('cc_uid');
 if (!uid) { uid = 'web-' + Math.random().toString(36).slice(2, 10); localStorage.setItem('cc_uid', uid); }
@@ -40,7 +40,7 @@ function panel() {
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   el = document.createElement('div');
   el.id = 'kcall'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Call');
-  el.innerHTML = `<div class="h"><div><span class="dot"></span><b class="who">Kavya</b> <span class="m st">Connecting…</span></div><span class="m tm">0:00</span></div>
+  el.innerHTML = `<div class="h"><div><span class="dot"></span><b class="who">Aparna</b> <span class="m st">Connecting…</span></div><span class="m tm">0:00</span></div>
     <div class="caps" aria-live="polite"></div>
     <div class="f"><span class="m fine">Recorded so the bank can help you. Never share an OTP or PIN.</span>
     <div style="display:flex;gap:8px"><button type="button" class="mute">Mute</button><button type="button" class="end">End call</button></div></div>`;
@@ -89,12 +89,13 @@ function caption(role, text) {
   box.scrollTop = box.scrollHeight;
 }
 
-// ctx = { agent: 'compare', persona: 'Kavya', vars: {...}, greet: 'first line', lang: 'Hindi' | 'English' }
+// ctx = { agent: 'compare', persona: 'Aparna', vars: {...}, greet: 'first line', lang: 'Hindi' | 'English' }
 export async function startCall(ctx) {
   if (agent) return;
   hook = ctx.onTranscript || null;
+  const n = document.getElementById('nudge'); if (n) n.hidden = true;   // Aparna's on-page nudge gives way to the call
   const el = panel();
-  const who = ctx.persona || 'Kavya';
+  const who = ctx.persona || 'Aparna';
   W = WORDS[ctx.lang] || WORDS.English; muted = false;
   const hi = ctx.lang === 'Hindi';
   q('.who').textContent = hi ? (HINDI_NAME[who] || who) : who; el.setAttribute('aria-label', 'Call with ' + who);
