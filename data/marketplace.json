@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-16",
- "count": 114,
+ "count": 95,
  "note": "Every figure was read on the issuing bank's own website (source_url). null = the bank does not state it there.",
  "cards": [
   {
@@ -83,29 +83,6 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel"
-  },
-  {
-   "id": "axis_axis_bank_aura",
-   "bank": "axis",
-   "bank_name": "Axis Bank",
-   "name": "Axis Bank Aura Credit Card",
-   "joining_fee_inr": 749,
-   "annual_fee_inr": 749,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Get welcome decathlon OMNI Gift Card worth ₹750",
-    "Earn 2 points per spend of ₹200 and 5x reward points on Insurance",
-    "Get 48 online video doctor consultations free per year, Get 48 interactive fitness video training sessions free per year, Get discount upto ₹500 on health checkup"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-aura-credit-card",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "shopping"
   },
   {
    "id": "axis_cashback",
@@ -512,75 +489,6 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "upi & everyday"
-  },
-  {
-   "id": "axis_axis_bank_vistara",
-   "bank": "axis",
-   "bank_name": "Axis Bank",
-   "name": "Axis Bank Vistara Credit Card",
-   "joining_fee_inr": 1500,
-   "annual_fee_inr": 1500,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Welcome benefit – 1 complimentary economy class ticket on joining fee payment",
-    "Earn up to 3 economy class tickets every year",
-    "Earn 2 Club Vistara Points per ₹200 spent"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-credit-card",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "travel"
-  },
-  {
-   "id": "axis_axis_bank_vistara_infinite",
-   "bank": "axis",
-   "bank_name": "Axis Bank",
-   "name": "Axis Bank Vistara Infinite Credit Card",
-   "joining_fee_inr": 10000,
-   "annual_fee_inr": 10000,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Welcome benefit – 1 complimentary business class ticket on fee payment",
-    "Earn up to 4 business class tickets every year",
-    "Earn 6 Club Vistara Points per ₹200 spent"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-infinite-credit-card",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "premium"
-  },
-  {
-   "id": "axis_axis_bank_vistara_signature",
-   "bank": "axis",
-   "bank_name": "Axis Bank",
-   "name": "Axis Bank Vistara Signature Credit Card",
-   "joining_fee_inr": 3000,
-   "annual_fee_inr": 3000,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Welcome benefit – 1 complimentary premium economy class ticket",
-    "Earn up to 4 premium economy class tickets every year",
-    "Earn 4 Club Vistara Points per ₹200 spent"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-signature-credit-card",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "travel"
   },
   {
    "id": "axis_fibe_axis_bank",
@@ -1027,56 +935,6 @@
    "category": "travel"
   },
   {
-   "id": "hdfc_bharat_hdfc_bank",
-   "bank": "hdfc",
-   "bank_name": "HDFC Bank",
-   "name": "Bharat HDFC Bank Credit Card",
-   "joining_fee_inr": 500,
-   "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "5% CashBack every month on ticket bookings via IRCTC.",
-    "5% CashBack monthly on fuel, grocery, bill payments, and mobile recharge",
-    "Combined CashBack is capped at ₹150 per month for the mentioned categories.",
-    "Only eligible MCCs by RuPay for select categories earn 5% rewards.",
-    "Get up to 10% CashBack on Flight and Hotel bookings, Gift Vouchers and more via SmartBuy ."
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards/bharat-credit-card",
-   "detail": "product page",
-   "as_of": "2026-12-18",
-   "category": "travel"
-  },
-  {
-   "id": "hdfc_diners_club_black_hdfc_bank",
-   "bank": "hdfc",
-   "bank_name": "HDFC Bank",
-   "name": "Diners Club Black HDFC Bank Credit Card",
-   "joining_fee_inr": 10000,
-   "annual_fee_inr": 10000,
-   "fee_waiver_spend_inr": 500000,
-   "rewards": [],
-   "benefits": [
-    "Complimentary Annual memberships of Club Marriott, Times Prime, Amazon Prime, Swiggy One (3 months), MMT BLACK on 8 Lac spends in anniversary year.",
-    "Earn 2X Reward Points on Weekend Dining on participating restaurants",
-    "6 Complimentary Golf games every quarter across the finest courses in the world",
-    "Unlimited lounge access to 1,300+ lounges in India and abroad for primary and add-on card members.",
-    "Spend INR 80,000 or more to avail 2 voucher worth INR 500 from Tata Cliq, Uber, Book My Show or Cult Fit."
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
-   "detail": "product page",
-   "as_of": "2026-12-18",
-   "category": "premium"
-  },
-  {
    "id": "hdfc_diners_club_black_metal_hdfc_bank",
    "bank": "hdfc",
    "bank_name": "HDFC Bank",
@@ -1102,31 +960,6 @@
    "category": "premium"
   },
   {
-   "id": "hdfc_diners_club_miles_hdfc_bank",
-   "bank": "hdfc",
-   "bank_name": "HDFC Bank",
-   "name": "Diners Club Miles HDFC Bank Credit Card",
-   "joining_fee_inr": 1000,
-   "annual_fee_inr": 1000,
-   "fee_waiver_spend_inr": 100000,
-   "rewards": [],
-   "benefits": [
-    "4 Reward Points for every ₹200 spent, redeem them for flight tickets and hotel stays, and cover up to 70% of purchase value.",
-    "6 complimentary lounge access annually and access to concierge services.",
-    "Earn 1 mile per Reward Point and use them for flight and hotel bookings",
-    "Interest: 3.6% per month on outstanding amounts past the due date.",
-    "Renewal fee waiver on spending ₹1lakh or more in a year."
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card",
-   "detail": "product page",
-   "as_of": "2026-12-18",
-   "category": "travel"
-  },
-  {
    "id": "hdfc_diners_club_privilege_hdfc_bank",
    "bank": "hdfc",
    "bank_name": "HDFC Bank",
@@ -1150,31 +983,6 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "shopping"
-  },
-  {
-   "id": "hdfc_diners_club_rewardz_hdfc_bank",
-   "bank": "hdfc",
-   "bank_name": "HDFC Bank",
-   "name": "Diners Club Rewardz HDFC Bank Credit Card",
-   "joining_fee_inr": 1000,
-   "annual_fee_inr": 1000,
-   "fee_waiver_spend_inr": 100000,
-   "rewards": [],
-   "benefits": [
-    "1,000 Reward Points on card activation and renewal.",
-    "3 Reward Points for every ₹200 spent.",
-    "Earn up to 5% CashBack for spends via SmartBuy",
-    "1 Reward point Equivalent to",
-    "Redeem Reward Points for up to 70% of flight and hotel bookings."
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card",
-   "detail": "product page",
-   "as_of": "2026-12-18",
-   "category": "travel"
   },
   {
    "id": "hdfc_doctor_s_regalia_hdfc_bank",
@@ -1447,31 +1255,6 @@
    "category": "travel"
   },
   {
-   "id": "hdfc_moneyback_hdfc_bank",
-   "bank": "hdfc",
-   "bank_name": "HDFC Bank",
-   "name": "MoneyBack HDFC Bank Credit Card",
-   "joining_fee_inr": 500,
-   "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": 50000,
-   "rewards": [],
-   "benefits": [
-    "2X Reward Points on every ₹200 spent online.",
-    "Reward points are capped at 500/statement cycle, starting 15th July 2020.",
-    "500 reward points upon card activation.",
-    "Dining privileges with Good Food Trail for max. 20% off on Swiggy Dineout.",
-    "1% fuel surcharge waiver on ₹400-₹5,000 transaction amount."
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
-   "detail": "product page",
-   "as_of": "2026-12-18",
-   "category": "shopping"
-  },
-  {
    "id": "hdfc_pixel_go_hdfc_bank",
    "bank": "hdfc",
    "bank_name": "HDFC Bank",
@@ -1647,56 +1430,6 @@
    "category": "shopping"
   },
   {
-   "id": "hdfc_solitaire_hdfc_bank",
-   "bank": "hdfc",
-   "bank_name": "HDFC Bank",
-   "name": "Solitaire HDFC Bank Credit Card",
-   "joining_fee_inr": 500,
-   "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "3 Reward Points for every ₹200 spent.",
-    "50% more Reward Points on dining and grocery expenses",
-    "On crossing spends of ₹75,000 in 6 months, get a Gift Voucher worth ₹1,000.",
-    "Get up to 2 vouchers in a year.",
-    "Redeem 100 Reward Points as ₹20 cashback against your Credit Card's outstanding amount."
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
-   "detail": "product page",
-   "as_of": "2026-12-18",
-   "category": "cashback"
-  },
-  {
-   "id": "hdfc_superia_hdfc_bank",
-   "bank": "hdfc",
-   "bank_name": "HDFC Bank",
-   "name": "Superia HDFC Bank Credit Card",
-   "joining_fee_inr": null,
-   "annual_fee_inr": 1000,
-   "fee_waiver_spend_inr": 75000,
-   "rewards": [],
-   "benefits": [
-    "Get a 1% fuel surcharge waiver on a minimum transaction of ₹400. Max waiver: ₹500/cycle.",
-    "3 Reward Points for every ₹200 spent.",
-    "Enjoy 1000 Reward Points as welcome benefit.",
-    "Get ₹1,000 CashBack on shopping in-app over 200+ brands via PayZapp",
-    "1 Reward Point = 0.7 AirMiles"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
-   "detail": "product page",
-   "as_of": "2026-12-18",
-   "category": "travel"
-  },
-  {
    "id": "hdfc_swiggy_blck_hdfc_bank",
    "bank": "hdfc",
    "bank_name": "HDFC Bank",
@@ -1811,31 +1544,6 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "shopping"
-  },
-  {
-   "id": "hdfc_teachers_platinum_hdfc_bank",
-   "bank": "hdfc",
-   "bank_name": "HDFC Bank",
-   "name": "Teachers Platinum HDFC Bank Credit Card",
-   "joining_fee_inr": null,
-   "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": 50000,
-   "rewards": [],
-   "benefits": [
-    "500 Reward Points on Teacher’s Day (05th September) every year.",
-    "Up to 3X Reward Points on spends of ₹200 with an annual capping of 2,400 Reward Points.",
-    "Get a 1% fuel surcharge waiver on transactions from ₹400 to ₹5,000. Max waiver: ₹250/cycle.",
-    "Get ₹1,000 CashBack on shopping in-app over 200+ brands via PayZapp",
-    "With effect from 15 th February 2019, on annual spends of ₹50,000 or more, get ₹500 renewal fee waived off on your HDFC Bank Teachers Platinum Credit Card."
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards/teachers-platinum-credit-card",
-   "detail": "product page",
-   "as_of": "2026-12-18",
    "category": "shopping"
   },
   {
@@ -2216,30 +1924,6 @@
    "category": "cashback"
   },
   {
-   "id": "kotak_kotak_infinite",
-   "bank": "kotak",
-   "bank_name": "Kotak Mahindra Bank",
-   "name": "Kotak Infinite Credit Card",
-   "joining_fee_inr": 0,
-   "annual_fee_inr": 0,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Personalised card design",
-    "Higher credit limit",
-    "Get 8 annual complimentary domestic Airport Lounge visits",
-    "Earn monthly consolidated cashbacks for all transactions"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/wealth-management-infinite-credit-card.html",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "travel"
-  },
-  {
    "id": "kotak_upi_rupay",
    "bank": "kotak",
    "bank_name": "Kotak Mahindra Bank",
@@ -2315,30 +1999,6 @@
    "category": "dining & entertainment"
   },
   {
-   "id": "kotak_mojo_platinum",
-   "bank": "kotak",
-   "bank_name": "Kotak Mahindra Bank",
-   "name": "Mojo Platinum Credit Card",
-   "joining_fee_inr": 1000,
-   "annual_fee_inr": 1000,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Earn unlimited 2.5 Mojo points for every Rs. 100 on online spends and 1 Mojo point for every Rs. 100 on other spends.",
-    "Get 2500 Mojo points every quarter on spends of 75000",
-    "Get up to 30,000 Bonus Reward Points on annual retail spends of Rs.8 Lacs",
-    "Get 2 complimentary visits to airport lounges in India in a calendar quarter"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/mojo-platinum-credit-card.html",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "travel"
-  },
-  {
    "id": "kotak_nri_royale_signature",
    "bank": "kotak",
    "bank_name": "Kotak Mahindra Bank",
@@ -2384,126 +2044,6 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment"
-  },
-  {
-   "id": "kotak_pvr_kotak_gold",
-   "bank": "kotak",
-   "bank_name": "Kotak Mahindra Bank",
-   "name": "PVR Kotak Gold Credit Card",
-   "joining_fee_inr": 0,
-   "annual_fee_inr": 499,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Get 1 free PVR ticket every month on spends of ₹ 10,000 ( each ticket up to Rs.400)",
-    "Get 2 free PVR tickets every month on spends of ₹ 15,000 (each ticket up to Rs.400)",
-    "Get 15% Cashback on Food and Beverages at PVR",
-    "Earn unlimited 2.5 Mojo points for every Rs. 100 on online spends and 1 Mojo point for every Rs. 100 on other spends."
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-gold-credit-card.html",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "dining & entertainment"
-  },
-  {
-   "id": "kotak_pvr_kotak_platinum",
-   "bank": "kotak",
-   "bank_name": "Kotak Mahindra Bank",
-   "name": "PVR Kotak Platinum Credit Card",
-   "joining_fee_inr": 0,
-   "annual_fee_inr": 999,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Get 2 free PVR tickets every month on spends of ₹ 10,000 (each ticket up to ₹ 400)",
-    "Get 15% Cashback on Food and Beverages at PVR",
-    "Get 5% Cashback on Movie tickets at PVR Box Office",
-    "5% cashback on Online food deliveries, groceries and entertainment spends"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-platinum-credit-card.html",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "dining & entertainment"
-  },
-  {
-   "id": "kotak_privy_league_signature",
-   "bank": "kotak",
-   "bank_name": "Kotak Mahindra Bank",
-   "name": "Privy League Signature Credit Card",
-   "joining_fee_inr": null,
-   "annual_fee_inr": 2500,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "4 complimentary Priority Pass visits, 16 PVR tickets and much more",
-    "Low forex markup fees of 2% for all your international spends",
-    "Get up to 30,000 bonus reward points on annual retail spends of Rs. 8 Lakhs",
-    "2 rewards on spends outside India where 1 reward point = Re 1/"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/privy-league-signature-credit-card.html",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "travel"
-  },
-  {
-   "id": "kotak_royale_signature",
-   "bank": "kotak",
-   "bank_name": "Kotak Mahindra Bank",
-   "name": "Royale Signature Credit Card",
-   "joining_fee_inr": null,
-   "annual_fee_inr": 999,
-   "fee_waiver_spend_inr": 100000,
-   "rewards": [],
-   "benefits": [
-    "Get up to 30,000 Bonus Reward Points on annual retail spends of Rs.8 Lacs",
-    "Get 2 complimentary visits to airport lounges in India in a calendar quarter",
-    "Enjoy Annual Fee waiver on annual retail spends of Rs.1 Lac",
-    "4 complimentary Priority Pass visits, 16 PVR tickets and much more"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/royale-signature-credit-card.html",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "travel"
-  },
-  {
-   "id": "kotak_urbane_gold",
-   "bank": "kotak",
-   "bank_name": "Kotak Mahindra Bank",
-   "name": "Urbane Gold Credit Card",
-   "joining_fee_inr": 0,
-   "annual_fee_inr": 199,
-   "fee_waiver_spend_inr": 15000,
-   "rewards": [],
-   "benefits": [
-    "Earn 3 Reward Points against retail spends of Rs.100",
-    "Get 4 PVR tickets or 10,000 Reward Points on annual spends of Rs.1 Lac",
-    "Enjoy Annual Fee waiver on annual spends of Rs.15,000",
-    "Earn monthly consolidated cashbacks for all transactions"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/urbane-gold-credit-card.html",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "cashback"
   },
   {
    "id": "kotak_white",
@@ -2619,7 +2159,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.sbicard.com/en/personal/credit-cards.page",
+   "source_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "cashback"
@@ -2642,7 +2182,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.sbicard.com/en/personal/credit-cards.page",
+   "source_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment"
@@ -2665,7 +2205,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.sbicard.com/en/personal/credit-cards.page",
+   "source_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "rewards"
@@ -2711,7 +2251,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.sbicard.com/en/personal/credit-cards.page",
+   "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment"

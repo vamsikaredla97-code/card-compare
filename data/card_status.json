@@ -1,0 +1,31 @@
+{
+ "_about": "Cards the issuing bank's own page says it is not selling to new customers. Each entry quotes the bank's page. Reviewed by hand on 18 Dec 2026 from scripts/check_card_pages.py; such cards are left off Card Compare.",
+ "checked_on": "2026-12-18",
+ "not_on_sale": {
+  "axis-bank-aura-credit-card": "This credit card is no longer available.",
+  "axis-bank-vistara-credit-card": "The Axis Bank Vistara Credit Card will be discontinued by 1st April 2027, following the merger of Vistara with Air India.",
+  "axis-bank-vistara-infinite-credit-card": "The Axis Bank Vistara Credit Card will be discontinued by 1st April 2027, following the merger of Vistara with Air India.",
+  "axis-bank-vistara-signature-credit-card": "The Axis Bank Vistara Credit Card will be discontinued by 1st April 2027, following the merger of Vistara with Air India.",
+  "credit-cards/bharat-credit-card": "We are currently not accepting new applications for the HDFC Bank Bharat Credit Card.",
+  "credit-cards/diners-club-black-credit-card": "We are currently not accepting new applications for the HDFC Bank Diners Club Black Credit Card.",
+  "credit-cards/diners-club-miles-credit-card": "We are currently not accepting new applications for the HDFC Bank Diners Club Miles Credit Card.",
+  "credit-cards/diners-club-rewardz-credit-card": "We are currently not accepting new applications for the HDFC Bank Diners Club Rewardz Credit Card.",
+  "credit-cards/money-back-credit-card": "We are currently not accepting new applications for the HDFC MoneyBack Credit Card.",
+  "credit-cards/solitaire-credit-card": "We are currently not accepting new applications for the HDFC Bank Solitaire Credit Card.",
+  "credit-cards/superia-credit-card": "We are currently not accepting new applications for the HDFC Bank Superia Airline Credit Card.",
+  "credit-cards/teachers-platinum-credit-card": "We are currently not accepting new applications for the HDFC Bank Teachers Platinum Credit Card.",
+  "wealth-management-infinite-credit-card": "We have discontinued Wealth Infinite Credit Card for new sourcing.",
+  "mojo-platinum-credit-card": "Apply for Mojo Credit Card Online (Discontinued)",
+  "pvr-gold-credit-card": "PVR Kotak Gold Credit Card (Discontinued)",
+  "pvr-platinum-credit-card": "Kotak PVR Platinum Credit Card (Discontinued)",
+  "privy-league-signature-credit-card": "Apply for Kotak Privy League Signature Credit Card Online (Discontinued)",
+  "credit-cards/royale-signature-credit-card": "Royale Signature Credit Card (Discontinued)",
+  "urbane-gold-credit-card": "Apply for Kotak Urbane Gold Credit Card Online (Discontinued)"
+ },
+ "moved_pages": {
+  "CASHBACK SBI Card": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+  "SBI Card ELITE": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
+  "SBI Card PRIME": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
+  "SimplySAVE SBI Card": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html"
+ }
+}
