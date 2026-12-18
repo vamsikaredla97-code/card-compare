@@ -149,6 +149,7 @@ $('b-qs').addEventListener('click', (e) => {
   const u = e.target.closest('button[data-undo]'); if (u) { delete A[u.dataset.undo]; paintQ(); return; }
   const b = e.target.closest('button[data-k]'); if (!b) return;
   A[b.dataset.k] = b.dataset.v; paintQ();
+  document.dispatchEvent(new CustomEvent('cc-answer', { detail: { k: b.dataset.k, label: b.textContent.trim() } }));  // Aparna's chat hears page taps
   // Tapping works, but talking is faster: offer it once.
   if (!inCall() && window.ccNudge) window.ccNudge('tap', "Quicker to just tell me. I'll ask the rest and you answer out loud.",
     'बोलकर बताना ज़्यादा आसान है। बाकी सवाल मैं पूछूँगी, आप बस जवाब दीजिए।', () => $('b-talk').click());
@@ -292,3 +293,11 @@ $('b-reset').addEventListener('click', () => { A = {}; paintQ(); });
 
 // For testing the interview without a microphone: ccHear("mostly petrol, about 15 hazaar a month")
 window.ccHear = hear;
+
+// What Aparna's chat (chat.js) needs from this journey: the questions, the answers so far, the shortlist.
+window.ccFind = {
+  Q, answers: () => A, set: (k, v) => { A[k] = v; paintQ(); }, hear, shortlist, showShortlist, answersText,
+  next: () => Q.find((q) => !A[q.k]) || null, done: () => Q.every((q) => A[q.k]),
+  shortlistVar: (top) => top.map((x, i) => `${i + 1}. ${facts(x.c)}. Why it fits: ${x.why.join(', ') || 'matches the answers'}`).join(' | '),
+  reset: () => { A = {}; paintQ(); }
+};

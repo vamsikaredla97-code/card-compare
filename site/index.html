@@ -161,7 +161,9 @@
   @media (max-width: 900px) { .doors { grid-template-columns: 1fr; } .fork h1 { font-size: 36px; } }
   /* Compare journey: chat + canvas */
   .canvas { margin: var(--s5) 0 var(--s7); }
-  body.chat-on .canvas, body.chat-on #know > .lede, body.chat-on #know > .vh, body.chat-on #know > .back { margin-right: 440px; }
+  body.chat-on .canvas, body.chat-on #know > .lede, body.chat-on #know > .vh, body.chat-on #know > .back, body.chat-on #discover > * { margin-right: 440px; }
+  body.chat-on .sl-modal { right: 460px; }
+  @media (max-width: 900px) { body.chat-on .sl-modal { right: 0; bottom: 70vh; } }
   .cv-empty { border: 2px dashed var(--line2); padding: var(--s7) var(--s5); text-align: center; color: var(--muted); background: var(--surface); }
   .cv-empty p { margin: var(--s4) 0; font-size: var(--fs-sub); }
   .ghosts { display: flex; gap: var(--s3); justify-content: center; }
@@ -174,7 +176,7 @@
   .cvt li.hit { font-weight: 500; background: #fff1b8; }
   .cvt td.best { background: var(--good-soft); }
   .or { margin: var(--s6) 0 var(--s2); font-size: var(--fs-h); }
-  .chat { position: fixed; right: 24px; top: 88px; bottom: 24px; width: 420px; z-index: 36; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 16px 48px rgba(19,19,21,.18);
+  .chat { position: fixed; right: 24px; top: 88px; bottom: 24px; width: 420px; z-index: 39; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 16px 48px rgba(19,19,21,.18);
     display: flex; flex-direction: column; animation: rise .3s ease-out; }
   .chat[hidden] { display: none; }
   body.chat-on #fab { display: none; }
@@ -376,8 +378,8 @@
     <div class="fpanel" id="fb">
       <div class="b-wrap">
         <div class="b-side">
-          <p class="b-say"><b>Just talk.</b> Aparna asks five quick questions. Your answers appear here as you speak, and the cards narrow down live.</p>
-          <button class="btn big" type="button" id="b-talk"><span class="mic" aria-hidden="true"></span>&nbsp; Talk to Aparna</button>
+          <p class="b-say">Aparna asks five quick questions in the chat. Answer in your own words or tap an option; your answers build up here and the cards narrow down live.</p>
+          <button class="btn ghost" type="button" id="b-talk"><span class="mic" aria-hidden="true"></span>&nbsp; Prefer to talk? Call Aparna</button>
           <p class="b-count" id="b-count" aria-live="polite"></p>
           <button class="btn ghost" type="button" id="b-show" disabled>Show my shortlist</button>
           <button class="linkish" type="button" id="b-reset">Start over</button>

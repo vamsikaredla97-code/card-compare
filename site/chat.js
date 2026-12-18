@@ -18,6 +18,8 @@ const FINE = { English: 'Card Compare is not a bank. Never share an OTP, PIN or 
 
 let picks = [], stage = 'ask', focus = null, opened = false;
 let live = null, liveState = 'off', typing = null;  // liveState: off | connecting | on | failed
+let mode = 'compare';   // compare (#know) | find (#discover, the five questions) | shortlist (after the pop-up opens)
+const F = () => window.ccFind;
 
 // ---------- Recognising cards in what people type ----------
 const STOP = new Set(['credit', 'card', 'cards', 'bank', 'the', 'a', 'an', 'and', 'with', 'one', 'my', 'i', 'have', 'want', 'in', 'mind', 'of', 'for', 'me', 'is', 'it', 'to', 'compare', 'vs', 'versus', 'or', 'also', 'plus', 'wala', 'vala', 'ka', 'ki', 'ke', 'hai']);
@@ -55,22 +57,29 @@ function bold(text, found) {
   for (const c of found) h = h.replace(new RegExp(esc(c.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), (m) => '<b>' + m + '</b>');
   return h.replace(/\n/g, '<br>');
 }
-async function connectLive() {
+function greeting() {
+  if (mode === 'find') return `Hi! I'm Aparna. Five quick questions and I'll shortlist the right cards for you from ${CARDS.length}. First: where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
+  return GREET;
+}
+async function connectLive(vars, greet) {
   if (liveState !== 'off') return;
   liveState = 'connecting';
   try {
     live = await startChat({
-      lang: localStorage.getItem('cc_lang') || 'English', greet: GREET,
-      vars: { entry_source: 'compare', compare_list: picks.map((c) => c.name).join('; ') || 'none' },
+      lang: localStorage.getItem('cc_lang') || 'English', greet: greet || greeting(),
+      vars: vars || (mode === 'find' ? { entry_source: 'find', answers: F().answersText() || 'none' }
+        : { entry_source: 'compare', compare_list: picks.map((c) => c.name).join('; ') || 'none' }),
       onText: onAparna
     });
     liveState = 'on'; console.log('[chat] live Aparna connected');
     live.waitForDisconnect && live.waitForDisconnect().then(() => { live = null; liveState = 'off'; });
   } catch (e) { console.warn('[chat] live Aparna unavailable, using the on-page script', e); live = null; liveState = 'failed'; }
 }
+let lastGreet = '';
 function onAparna(text) {
-  if (norm(text) === norm(GREET)) return;            // the greeting is already on screen
+  if (norm(text) === norm(GREET) || norm(text) === norm(lastGreet)) return;   // the greeting is already on screen
   if (typing) { typing.remove(); typing = null; }
+  if (mode !== 'compare') return onAparnaFind(text);
   const found = cardsIn(text), added = [];
   for (const c of found) if (picks.length < 3 && !picks.some((p) => p.id === c.id)) { picks.push(c); added.push(c); }
   if (added.length) paint();
@@ -78,15 +87,66 @@ function onAparna(text) {
   chips(picks.length >= 2 ? [['Which has the lowest fee?', 'Lowest fee'], ['Which gives better rewards for how I spend?', 'Rewards on my spending'], ['Which is better for travel?', 'Travel perks'], ['__voice', '🎙 Talk it through']]
     : picks.length === 1 ? [['Pick the closest options from other banks for me', 'You pick the closest ones'], ['__voice', '🎙 Talk it through']] : []);
 }
-async function sendLive(text, shown) {
-  msg('me', esc(shown || text));
-  const mine = findCards(text);              // what the customer named goes on the canvas straight away
+async function sendLive(text, shown, noEcho) {
+  if (!noEcho) msg('me', esc(shown || text));
+  if (mode === 'find') F().hear(text);       // fill the answers on screen from what they typed
+  const mine = mode === 'compare' ? findCards(text) : {};              // what the customer named goes on the canvas straight away
   if (mine.one && picks.length < 3 && !picks.some((p) => p.id === mine.one.id)) { picks.push(mine.one); paint(); }
   if (typing) typing.remove();
   typing = msg('ap typing', '<span class="dots3"><i></i><i></i><i></i></span>');
   try { await live.sendText(text); }
   catch (e) { console.warn(e); typing.remove(); typing = null; live = null; liveState = 'failed'; return handle(text, shown, true); }
 }
+
+// ---------- Journey B: the five questions, then the shortlist ----------
+const HANDOFF = /shortlist on your screen|शॉर्टलिस्ट (आपकी )?स्क्रीन/i;
+function qChips() {
+  const q = F().next(); if (!q) return chips([]);
+  const hi = (localStorage.getItem('cc_lang') || 'English') === 'Hindi';
+  chips(q.opts.map((o) => ['@' + q.k + '=' + o[0], hi ? o[2] : o[1]]));
+}
+function onAparnaFind(text) {
+  const found = cardsIn(text);
+  msg('ap', bold(text, found));
+  if (mode === 'find') {
+    if (HANDOFF.test(text) || F().done()) return setTimeout(toShortlist, 900);
+    qChips();
+  } else chips(SL_CHIPS);
+}
+const SL_CHIPS = [['Why does the top one fit me?', 'Why the top one?'], ['Compare the top two for me', 'Compare the top two'], ['__voice', '🎙 Talk it through'], ['__restart', 'Change my answers']];
+async function toShortlist() {
+  if (mode !== 'find') return;
+  const { top } = F().shortlist();
+  F().showShortlist(false);
+  if (!top.length) { await say('No card on Card Compare fits all of that. Want to relax the fee or the must-have?'); return chips([['__restart', 'Change my answers']]); }
+  mode = 'shortlist'; chips([]);
+  const greet = `Based on what you told me, I've put ${top.length} cards on your screen. The top match is the ${top[0].c.name}. Shall I tell you why it fits you, or compare the top two first?`;
+  if (live) { try { await live.stop(); } catch (e) {} live = null; liveState = 'off'; }
+  if (liveState !== 'failed') {
+    lastGreet = greet;
+    await connectLive({ entry_source: 'shortlist', answers: F().answersText(), shortlist: F().shortlistVar(top) }, greet);
+  }
+  await say(esc(greet).replace(esc(top[0].c.name), '<b>' + esc(top[0].c.name) + '</b>'));
+  chips(SL_CHIPS);
+}
+// Without the live agent: the page asks the questions itself.
+async function askNextScripted() {
+  const q = F().next();
+  if (!q) return toShortlist();
+  const hi = (localStorage.getItem('cc_lang') || 'English') === 'Hindi';
+  await say(esc(hi ? q.hi : q.q)); qChips();
+}
+async function answerFind(text, shown, viaTap) {
+  if (live && liveState === 'on') return sendLive(text, shown, viaTap);
+  if (!viaTap) { msg('me', esc(shown || text)); F().hear(text); }
+  if (F().done()) return toShortlist();
+  return askNextScripted();
+}
+document.addEventListener('cc-answer', (e) => {           // a tap on the page's own options counts as an answer in the chat
+  if (mode !== 'find' || $('chat').hidden) return;
+  msg('me', esc(e.detail.label)); chips([]);
+  answerFind(e.detail.label, e.detail.label, true);
+});
 
 // ---------- Chat window ----------
 function msg(who, html, extra) {
@@ -107,8 +167,10 @@ export function openChat() {
   if (opened) { $('ch-in').focus(); return; }
   opened = true;
   connectLive();
-  say(GREET, '', 500).then(() => {
-    chips([['hdfc millennia', 'HDFC Millennia'], ['axis ace', 'Axis ACE'], ['amazon pay icici', 'Amazon Pay ICICI'], ['sbi cashback', 'SBI Cashback']]);
+  $('ch-in').placeholder = mode === 'find' ? 'Answer in your own words, or tap an option' : 'Type a card, e.g. Millennia or Axis ACE';
+  say(esc(greeting()), '', 500).then(() => {
+    if (mode === 'find') qChips();
+    else chips([['hdfc millennia', 'HDFC Millennia'], ['axis ace', 'Axis ACE'], ['amazon pay icici', 'Amazon Pay ICICI'], ['sbi cashback', 'SBI Cashback']]);
     $('ch-in').focus();
   });
 }
@@ -192,6 +254,13 @@ async function handle(text, fromChip, echoed) {
   $('ch-chips').innerHTML = '';
   if (text === '__voice') { msg('me', esc(fromChip || text)); return talk(); }
   if (liveState === 'connecting') await new Promise((r) => { const w = setInterval(() => { if (liveState !== 'connecting') { clearInterval(w); r(); } }, 150); });
+  if (text === '__restart') { F().reset(); mode = 'find'; $('sl').hidden = true; document.body.classList.remove('modal'); return restartChat(); }
+  if (text.startsWith('@')) {                 // an option chip for the current question
+    const [k, v] = text.slice(1).split('='); F().set(k, v); msg('me', esc(fromChip));
+    return answerFind(fromChip, fromChip, true);
+  }
+  if (mode === 'find') return answerFind(text, fromChip);
+  if (mode === 'shortlist' && !(live && liveState === 'on')) { msg('me', esc(fromChip || text)); return say("Tap <b>Let Aparna walk you through these</b> above and she'll answer that by voice, or tick two cards to see them side by side."); }
   if (live && liveState === 'on' && !echoed) return sendLive(text, fromChip);
   if (!echoed) msg('me', esc(fromChip || text));
   const t = text.toLowerCase();
@@ -228,6 +297,8 @@ $('cv-open').addEventListener('click', () => openChat());
 
 // The mic hands over to Aparna's voice with the same cards.
 function talk() {
+  if (mode === 'find') return $('b-talk').click();
+  if (mode === 'shortlist') return $('sl-talk').click();
   const lang = localStorage.getItem('cc_lang') || 'English';
   const fact = (c) => `${c.name} (${c.bank_name}): ${fee(c)}${c.fee_waiver_spend_inr ? ', waived on ' + c.fee_waiver_spend_inr + ' rupees spend a year' : ''}; ${c.rewards.concat(c.benefits).slice(0, 3).join('; ')}`;
   startCall({ agent: 'compare', persona: 'Aparna', lang, fine: FINE,
@@ -264,7 +335,20 @@ $('cv-table').addEventListener('click', (e) => {
 });
 
 // Opening the "compare" journey opens the chat.
-function route() { if ((location.hash || '').startsWith('#know')) setTimeout(openChat, 300); else closeChat(); }
+async function restartChat() {
+  if (live) { try { await live.stop(); } catch (e) {} }
+  live = null; if (liveState !== 'failed') liveState = 'off';
+  $('ch-log').innerHTML = ''; chips([]); opened = false; lastGreet = '';
+  openChat();
+}
+function route() {
+  const h = location.hash || '';
+  const want = h.startsWith('#know') ? 'compare' : h.startsWith('#discover') ? 'find' : null;
+  if (!want) return closeChat();
+  const switched = (want === 'compare') !== (mode === 'compare');
+  if (switched) { mode = want; if (opened) return restartChat(); }
+  setTimeout(openChat, 300);
+}
 window.addEventListener('hashchange', route); route();
 
 document.querySelectorAll('.ncards').forEach((e) => { e.textContent = CARDS.length; });
