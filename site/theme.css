@@ -190,3 +190,14 @@ footer .wrap { color: var(--muted); }
 /* On the home page the big voice button is the call to action, so the floating one waits until you move on. */
 body:has(#home:not([hidden])) #fab { display: none; }
 @media (max-width: 900px) { #home .fork { padding-top: 40px; justify-content: flex-start; } .fork h1 { font-size: 40px; } }
+
+/* Headline block: never hidden under the sticky header when the address has #home; balanced line breaks;
+   the tagline stands out on its own line in ink, the explanation stays quieter. */
+.view { scroll-margin-top: 80px; }
+.fork h1, .fork .ask { text-wrap: balance; }
+.fork .ask b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 8px; }
+@media (max-width: 900px) {
+  .fork .ask { font-size: 17px; margin: 18px auto 26px; }
+  .fork .ask b { font-size: 19px; }
+}
+@media (max-width: 420px) { .voice-cta .vc-t small { font-size: 12px; white-space: nowrap; } .voice-cta { padding-right: 18px; } }
