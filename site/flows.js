@@ -1,0 +1,276 @@
+// The two ways into Card Compare, each led by Kavya by voice and by what's on screen.
+//   A. "I know the card I want": pick a card, press Compare, see it against its closest rivals while Kavya explains.
+//   B. "Help me find a card": Kavya asks five questions; the answers fill in on screen as they are spoken (or tapped),
+//      the 89 cards narrow live, and a shortlist of up to 6 opens with why each one fits. Kavya then walks through it.
+//
+// Why two calls in flow B: during a voice call the page can hear the conversation (live transcripts) but cannot speak
+// into it. So the page follows the interview, and when it is done it starts a second short call that already carries
+// the answers and the shortlist. The shortlist is computed here, from data/marketplace.json, so screen and voice agree.
+import { startCall, endCall, inCall } from '/call.js';
+
+const CARDS = window.CC_CARDS || [];
+const $ = (id) => document.getElementById(id);
+const esc = (t) => { const d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
+const rs = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const amt = (n) => n >= 100000 ? '₹' + (n / 100000).toFixed(n % 100000 ? 1 : 0).replace(/\.0$/, '') + ' lakh' : rs(n);
+const feeTxt = (n) => n == null ? 'Not stated' : (n ? rs(n) : 'Free');
+const lang = () => localStorage.getItem('cc_lang') || 'English';
+const HI = () => lang() === 'Hindi';
+const FINE = { English: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', Hindi: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।' };
+const text = (c) => (c.name + ' ' + c.rewards.join(' ') + ' ' + c.benefits.join(' ')).toLowerCase();
+
+// ---------- Tabs ----------
+document.querySelectorAll('.ftabs [role="tab"]').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.ftabs [role="tab"]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+  document.querySelectorAll('.fpanel').forEach((p) => { p.hidden = p.id !== t.getAttribute('aria-controls'); });
+}));
+
+// ================= Flow A: I know the card I want =================
+let picked = null, rivals = [];
+const box = $('a-q'), list = $('a-list');
+function suggest() {
+  const q = box.value.trim().toLowerCase();
+  if (!q) { list.hidden = true; return; }
+  const hits = CARDS.filter((c) => (c.name + ' ' + c.bank_name).toLowerCase().includes(q)).slice(0, 8);
+  list.innerHTML = hits.length ? hits.map((c) => `<li role="option" data-id="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.bank_name)} · ${feeTxt(c.annual_fee_inr)} a year</span></li>`).join('')
+    : '<li class="none">No card by that name on Card Compare yet</li>';
+  list.hidden = false;
+}
+box.addEventListener('input', suggest);
+box.addEventListener('focus', suggest);
+document.addEventListener('click', (e) => { if (!e.target.closest('.a-search')) list.hidden = true; });
+list.addEventListener('click', (e) => { const li = e.target.closest('li[data-id]'); if (li) pick(li.dataset.id); });
+document.querySelectorAll('.a-pop button').forEach((b) => b.addEventListener('click', () => pick(b.dataset.id)));
+
+// The closest alternatives from OTHER banks: same type, the same kind of rewards (merchants, fuel, lounges...), then nearest fee.
+const TRAITS = ['amazon', 'flipkart', 'swiggy', 'zomato', 'myntra', 'cashback', 'fuel', 'lounge', 'upi', 'rupay', 'travel', 'miles', 'hotel', 'movie', 'dining', 'forex', 'grocer', 'bill'];
+const traits = (c) => new Set(TRAITS.filter((w) => text(c).includes(w)));
+function closest(c, n) {
+  const fee = c.annual_fee_inr ?? 0, mine = traits(c);
+  return CARDS.filter((x) => x.id !== c.id && x.bank !== c.bank)
+    .map((x) => { const shared = [...traits(x)].filter((w) => mine.has(w)).length;
+      return { x, d: (x.category === c.category ? 0 : 6) - shared * 2 - (x.rewards.length ? 1 : 0) + Math.abs((x.annual_fee_inr ?? 0) - fee) / 1000 }; })
+    .sort((a, b) => a.d - b.d).reduce((out, { x }) => (out.length < n && !out.some((o) => o.bank === x.bank) ? out.concat(x) : out), []);
+}
+function pick(id) {
+  picked = CARDS.find((c) => c.id === id); if (!picked) return;
+  box.value = picked.name; list.hidden = true;
+  rivals = closest(picked, 2);
+  $('a-card').innerHTML = cardBlock(picked, true);
+  $('a-card').hidden = false; $('a-cmp').hidden = true;
+}
+function cardBlock(c, withActions) {
+  const pts = c.rewards.concat(c.benefits).filter(Boolean).slice(0, 4);
+  return `<div class="pc"><span class="bk">${esc(c.bank_name)}</span><h3>${esc(c.name)}</h3>
+    <dl class="fees"><dt>Joining fee</dt><dd>${feeTxt(c.joining_fee_inr)}</dd><dt>Annual fee</dt><dd>${feeTxt(c.annual_fee_inr)}</dd>
+    <dt>Fee waiver</dt><dd${c.fee_waiver_spend_inr ? '' : ' class="ns"'}>${c.fee_waiver_spend_inr ? 'On ' + amt(c.fee_waiver_spend_inr) + ' spend a year' : 'Not stated'}</dd></dl>
+    <ul>${pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+    ${withActions ? `<div class="pc-act"><button class="btn" type="button" id="a-go">Compare credit cards</button>
+      <a class="btn ghost" href="${esc(c.source_url)}" target="_blank" rel="noopener">View on bank site</a></div>
+      <p class="note">We'll put it next to ${rivals.map((r) => esc(r.name)).join(' and ')}, the closest cards from other banks, and Kavya will talk you through the difference.</p>` : ''}</div>`;
+}
+document.addEventListener('click', (e) => { if (e.target.id === 'a-go') compareNow(); });
+function facts(c) {
+  return `${c.name} (${c.bank_name}): annual fee ${c.annual_fee_inr == null ? 'not stated' : c.annual_fee_inr ? c.annual_fee_inr + ' rupees' : 'free'}` +
+    (c.fee_waiver_spend_inr ? `, waived on ${c.fee_waiver_spend_inr} rupees spend a year` : '') +
+    `; ${c.rewards.concat(c.benefits).slice(0, 3).join('; ')}`;
+}
+function compareNow() {
+  const set = [picked].concat(rivals);
+  $('a-cmp').innerHTML = `<h3 class="h3">${esc(picked.name)} against the closest cards from other banks</h3>` + table(set, picked.id);
+  $('a-cmp').hidden = false; $('a-cmp').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const others = rivals.map((r) => r.name).join(HI() ? ' और ' : ' and ');
+  startCall({ agent: 'compare', persona: 'Kavya', lang: lang(), fine: FINE,
+    vars: { entry_source: 'compare', card_in_view: `${picked.name} (${picked.bank_name})`, compare_list: set.map((c) => `${c.name} (${c.bank_name})`).join('; '), compare_facts: set.map(facts).join(' | ') },
+    greet: HI() ? `नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। आपने ${picked.name} चुना है, और मैंने इसे ${others} के साथ रखा है। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?`
+      : `Hi! I'm Kavya, an AI card advisor on Card Compare. You picked the ${picked.name}, and I've put it next to the ${others}. To tell you where it wins, what matters most to you: a low fee, rewards on your spending, or travel perks?` });
+}
+function table(set, hiId) {
+  const low = Math.min(...set.map((c) => c.annual_fee_inr ?? 1e9));
+  const row = (label, f, best) => `<tr><th>${label}</th>${set.map((c) => { const v = f(c); return `<td${best && best(c) ? ' class="best"' : ''}>${v == null || v === '' ? '<span class="muted">Not stated</span>' : v}</td>`; }).join('')}</tr>`;
+  const li = (a) => a.length ? '<ul>' + a.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>' : null;
+  return `<table class="ctable"><thead><tr><th></th>${set.map((c) => `<th${c.id === hiId ? ' class="mine"' : ''}>${esc(c.name)}<div class="note">${esc(c.bank_name)}${c.id === hiId ? ' · your pick' : ''}</div></th>`).join('')}</tr></thead><tbody>` +
+    row('Annual fee', (c) => c.annual_fee_inr == null ? null : feeTxt(c.annual_fee_inr), (c) => c.annual_fee_inr === low) +
+    row('Joining fee', (c) => c.joining_fee_inr == null ? null : feeTxt(c.joining_fee_inr)) +
+    row('Fee waiver', (c) => c.fee_waiver_spend_inr ? 'On ' + amt(c.fee_waiver_spend_inr) + ' spend' : null) +
+    row('Rewards and benefits', (c) => li(c.rewards.concat(c.benefits).filter(Boolean).slice(0, 4))) +
+    row('Lounges', (c) => c.lounges ? esc(c.lounges) + ' a year' : null) +
+    row('', (c) => `<a href="${esc(c.source_url)}" target="_blank" rel="noopener">View on ${esc(c.bank_name)} ↗</a>`) +
+    '</tbody></table><p class="note">Lowest annual fee highlighted. Fees are plus 18% GST. Figures from each bank\'s website.</p>';
+}
+
+// ================= Flow B: Help me find a card =================
+const Q = [
+  { k: 'spend', q: 'Where does most of your money go?', hi: 'आपका ज़्यादा ख़र्च कहाँ होता है?', opts: [
+    ['shopping', 'Online shopping', 'ऑनलाइन शॉपिंग', /amazon|flipkart|myntra|shopping|online|ऑनलाइन|शॉपिंग|अमेज़न|फ्लिपकार्ट/],
+    ['food', 'Food delivery & dining', 'खाना और डाइनिंग', /swiggy|zomato|food|khana|dining|restaurant|खाना|फ़ूड|फूड|स्विगी|ज़ोमैटो|रेस्टोरेंट/],
+    ['fuel', 'Fuel', 'पेट्रोल', /petrol|diesel|fuel|पेट्रोल|डीज़ल|डीजल/],
+    ['travel', 'Travel', 'ट्रैवल', /travel|flight|hotel|trip|flying|ट्रैवल|फ़्लाइट|फ्लाइट|होटल|यात्रा/],
+    ['everyday', 'UPI, bills & groceries', 'UPI, बिल और राशन', /upi|bill|grocer|kirana|ration|यूपीआई|बिल|राशन|किराना/]] },
+  { k: 'monthly', q: 'Roughly how much do you spend a month?', hi: 'महीने में लगभग कितना ख़र्च होता है?', opts: [
+    ['10000', 'Under ₹10,000', '₹10,000 से कम'], ['20000', '₹10,000 – ₹25,000', '₹10,000 – ₹25,000'],
+    ['40000', '₹25,000 – ₹50,000', '₹25,000 – ₹50,000'], ['80000', 'Above ₹50,000', '₹50,000 से ज़्यादा']] },
+  { k: 'fee', q: 'How do you feel about an annual fee?', hi: 'सालाना फ़ीस के बारे में क्या सोचते हैं?', opts: [
+    ['free', 'Must be free', 'फ़्री ही चाहिए', /free|no fee|zero|muft|मुफ़्त|मुफ्त|फ़्री|फ्री|बिना फ़ीस/],
+    ['payback', 'Fine if it pays back', 'वसूल हो तो ठीक', /pay(s)? (for itself|back)|worth|fine|okay|ok|chalega|theek|ठीक|चलेगा|वसूल/],
+    ['premium', 'Happy to pay for premium perks', 'प्रीमियम फ़ायदों के लिए दूँगा', /premium|luxury|perks|प्रीमियम/]] },
+  { k: 'travel', q: 'How often do you travel?', hi: 'आप कितना ट्रैवल करते हैं?', opts: [
+    ['rarely', 'Rarely', 'कम ही', /rarely|never|not much|hardly|kabhi kabhi|कम|कभी-कभी|कभी कभी|नहीं/],
+    ['india', 'Within India', 'भारत में', /india|domestic|within|देश|भारत|इंडिया/],
+    ['abroad', 'Abroad too', 'विदेश भी', /abroad|international|foreign|videsh|विदेश|बाहर/]] },
+  { k: 'must', q: 'Anything you must have?', hi: 'कुछ ज़रूरी चाहिए?', opts: [
+    ['upi', 'Works on UPI (RuPay)', 'UPI पर चले (RuPay)', /upi|rupay|यूपीआई|रुपे/],
+    ['lounge', 'Airport lounges', 'एयरपोर्ट लाउंज', /lounge|लाउंज/],
+    ['none', 'Nothing in particular', 'कुछ ख़ास नहीं', /nothing|no$|none|kuch nahi|कुछ नहीं|कुछ ख़ास नहीं|नहीं/]] }
+];
+let A = {};
+function paintQ() {
+  const hi = HI();
+  $('b-qs').innerHTML = Q.map((q, i) => {
+    const active = !A[q.k] && Q.findIndex((x) => !A[x.k]) === i;
+    return `<div class="bq${A[q.k] ? ' done' : ''}${active ? ' now' : ''}"><p><span class="n">${i + 1}</span>${esc(hi ? q.hi : q.q)}</p><div class="chips">` +
+      q.opts.map((o) => `<button type="button" data-k="${q.k}" data-v="${o[0]}" aria-pressed="${A[q.k] === o[0]}"${hi ? ' lang="hi"' : ''}>${esc(hi ? o[2] : o[1])}</button>`).join('') + '</div></div>';
+  }).join('');
+  const n = Object.keys(A).length, left = shortlist().pool;
+  $('b-count').innerHTML = n ? `<b>${left}</b> of ${CARDS.length} cards fit so far` : `${CARDS.length} cards to choose from`;
+  $('b-show').disabled = n < 3;
+}
+$('b-qs').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (!b) return; A[b.dataset.k] = b.dataset.v; paintQ(); });
+paintQ();
+document.addEventListener('cc-lang', paintQ);
+
+// Read an amount out of speech: "15000", "15,000", "15k", "15 thousand", "1.5 lakh", "पंद्रह हज़ार" (common words only).
+const WORDN = { das: 10, dus: 10, pandrah: 15, bees: 20, pachees: 25, tees: 30, chalees: 40, pachaas: 50, saath: 60, sattar: 70, assi: 80, ek: 1, do: 2, teen: 3, char: 4, paanch: 5,
+  'दस': 10, 'पंद्रह': 15, 'बीस': 20, 'पच्चीस': 25, 'तीस': 30, 'चालीस': 40, 'पचास': 50, 'साठ': 60, 'सत्तर': 70, 'अस्सी': 80, 'एक': 1, 'दो': 2, 'तीन': 3, 'चार': 4, 'पाँच': 5,
+  ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, one: 1, two: 2, three: 3, five: 5 };
+function amount(t) {
+  t = t.toLowerCase().replace(/,/g, '');
+  let m = t.match(/(\d+(?:\.\d+)?)\s*(k\b|thousand|hazaar|hazar|हज़ार|हजार|lakh|lac|लाख)?/);
+  let n = null, unit = '';
+  if (m) { n = parseFloat(m[1]); unit = m[2] || ''; }
+  else { const w = Object.keys(WORDN).find((k) => new RegExp('(^|\\s)' + k + '\\s*(hazaar|hazar|thousand|हज़ार|हजार|lakh|लाख)').test(t)); if (w) { n = WORDN[w]; unit = (t.match(new RegExp(w + '\\s*(\\S+)')) || [])[1] || ''; } }
+  if (n == null) return null;
+  if (/k|thousand|hazaar|hazar|हज़ार|हजार/.test(unit)) n *= 1000; else if (/lakh|lac|लाख/.test(unit)) n *= 100000; else if (n < 1000) return null;
+  return n;
+}
+function band(n) { return n < 10000 ? '10000' : n <= 25000 ? '20000' : n <= 50000 ? '40000' : '80000'; }
+// Fill answers from what the caller said: the question being asked first, then anything they volunteered.
+function hear(said) {
+  const t = said.toLowerCase(), active = Q.find((x) => !A[x.k]); let changed = false;
+  for (const q of Q) {
+    if (A[q.k]) continue;
+    // Loose words like "no" only answer the question being asked; spend type and amount can be volunteered any time.
+    if (q !== active && q.k !== 'spend' && q.k !== 'monthly') continue;
+    if (q.k === 'monthly') { const n = amount(t); if (n) { A.monthly = band(n); changed = true; } continue; }
+    const hit = q.opts.find((o) => o[3] && o[3].test(t));
+    if (hit) { A[q.k] = hit[0]; changed = true; }
+  }
+  if (changed) paintQ();
+}
+
+// Score every card against the answers. Only what the bank states is used; eligibility is never guessed.
+const PRIMARY = { shopping: ['shopping', 'cashback'], food: ['dining & entertainment', 'cashback'], fuel: ['fuel'], travel: ['travel', 'premium'], everyday: ['upi & everyday', 'cashback', 'rewards'] };
+const WORDS = { shopping: /amazon|flipkart|myntra|online|shopping/, food: /swiggy|zomato|dining|food|restaurant/, fuel: /fuel|indianoil|bpcl|hpcl|petrol/,
+  travel: /lounge|air|miles|travel|hotel|flight|forex/, everyday: /upi|bill|utility|grocer|everyday/ };
+const LABEL = { shopping: 'online shopping', food: 'food delivery and dining', fuel: 'fuel', travel: 'travel', everyday: 'UPI and bills' };
+function shortlist() {
+  const yearly = A.monthly ? +A.monthly * 12 : null;
+  const scored = [];
+  for (const c of CARDS) {
+    const t = text(c), fee = c.annual_fee_inr ?? 0, why = [];
+    let s = 0;
+    if (c.invite_only && A.fee !== 'premium') continue;
+    if (A.spend) {
+      const cats = PRIMARY[A.spend];
+      if (c.category === cats[0]) { s += 4; why.push(`Built for ${LABEL[A.spend]}`); }
+      else if (cats.includes(c.category)) s += 2;
+      if (WORDS[A.spend].test(t)) { s += 2; if (!why.length) why.push(`Rewards ${LABEL[A.spend]}`); }
+      if (s === 0) continue;
+    }
+    const waived = c.fee_waiver_spend_inr && yearly && yearly >= c.fee_waiver_spend_inr;
+    if (A.fee === 'free') {
+      if (fee > 0 && !waived) continue;
+      why.push(fee === 0 ? 'No annual fee' : `Fee ${rs(fee)} waived: you'd spend about ${amt(yearly)} a year, above the ${amt(c.fee_waiver_spend_inr)} needed`);
+      s += fee === 0 ? 2 : 1;
+    } else if (A.fee === 'payback') {
+      if (fee > 5000) continue;
+      if (waived) { s += 2; why.push(`Fee ${rs(fee)} waived on your spend (about ${amt(yearly)} a year)`); }
+      else if (fee === 0) { s += 1; why.push('No annual fee'); }
+      else s += fee <= 1000 ? 1 : 0;
+    } else if (A.fee === 'premium') {
+      if (fee >= 2500 || /lounge/.test(t)) { s += 2; } else s -= 1;
+      if (fee >= 10000) why.push('Premium card with top-tier perks');
+    }
+    if (A.travel === 'abroad') { if (/international|forex|global/.test(t) || c.forex_markup_pct) { s += 2; why.push('Perks for travel abroad'); } }
+    else if (A.travel === 'india') { if (/lounge/.test(t) || c.lounges) { s += 1; } }
+    else if (A.travel === 'rarely' && A.spend !== 'travel' && c.category === 'travel') s -= 3;
+    if (A.must === 'upi') { if (!c.upi) continue; why.push('Works on UPI (RuPay)'); s += 1; }
+    if (A.must === 'lounge') { if (!(c.lounges || /lounge/.test(t))) continue; why.push(c.lounges ? `Airport lounges: ${c.lounges} a year` : 'Airport lounge access'); s += 1; }
+    scored.push({ c, s, why: [...new Set(why)].slice(0, 3) });
+  }
+  scored.sort((a, b) => b.s - a.s || (a.c.annual_fee_inr ?? 0) - (b.c.annual_fee_inr ?? 0));
+  const top = []; const perBank = {};
+  for (const x of scored) { if (top.length >= 6) break; if ((perBank[x.c.bank] = (perBank[x.c.bank] || 0) + 1) > 2) continue; top.push(x); }
+  return { pool: scored.length, top };
+}
+
+function showShortlist(thenTalk) {
+  const { pool, top } = shortlist();
+  const hi = HI();
+  $('sl-body').innerHTML = top.length ? `<p class="lede-s">${pool} of ${CARDS.length} cards fit what you told us. ${pool > top.length ? `Here are the ${top.length} strongest, with at most 2 from any one bank.` : ''}</p>
+    <div class="sl-grid">${top.map((x, i) => `<article class="sl"><span class="rank">${i === 0 ? 'Top match' : '#' + (i + 1)}</span><span class="bk">${esc(x.c.bank_name)}</span><h3>${esc(x.c.name)}</h3>
+      <p class="fee">${feeTxt(x.c.annual_fee_inr)}${x.c.annual_fee_inr ? ' a year' : ' · no annual fee'}${x.c.fee_waiver_spend_inr ? ` · waived on ${amt(x.c.fee_waiver_spend_inr)}` : ''}</p>
+      <p class="whyh">Why it fits you</p><ul>${(x.why.length ? x.why : ['Matches your answers']).map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
+      <label><input type="checkbox" class="sl-pick" value="${x.c.id}"${i < 2 ? ' checked' : ''}> Compare</label>
+      <a href="${esc(x.c.source_url)}" target="_blank" rel="noopener">View on bank site ↗</a></article>`).join('')}</div>
+    <div id="sl-cmp"></div>`
+    : `<p>No card on Card Compare fits all of that. Try relaxing the fee or the must-have.</p>`;
+  $('sl').hidden = false; document.body.classList.add('modal');
+  paintSlCompare();
+  if (thenTalk && top.length) talkShortlist(top);
+}
+function paintSlCompare() {
+  const ids = [...document.querySelectorAll('.sl-pick:checked')].map((i) => i.value).slice(0, 3);
+  const set = ids.map((id) => CARDS.find((c) => c.id === id));
+  $('sl-cmp').innerHTML = set.length >= 2 ? '<h3 class="h3">Side by side</h3>' + table(set) : '<p class="note">Tick 2 or 3 cards to compare them side by side.</p>';
+}
+document.addEventListener('change', (e) => { if (e.target.classList.contains('sl-pick')) { if ([...document.querySelectorAll('.sl-pick:checked')].length > 3) e.target.checked = false; paintSlCompare(); } });
+$('sl-close').addEventListener('click', () => { $('sl').hidden = true; document.body.classList.remove('modal'); });
+$('sl-talk').addEventListener('click', () => { const { top } = shortlist(); if (top.length && !inCall()) talkShortlist(top); });
+
+function answersText() {
+  return Q.filter((q) => A[q.k]).map((q) => q.q.replace('?', '') + ': ' + q.opts.find((o) => o[0] === A[q.k])[1]).join('; ');
+}
+function talkShortlist(top) {
+  const first = top[0].c, hi = HI();
+  startCall({ agent: 'compare', persona: 'Kavya', lang: lang(), fine: FINE,
+    vars: { entry_source: 'shortlist', answers: answersText(), shortlist: top.map((x, i) => `${i + 1}. ${facts(x.c)}. Why it fits: ${x.why.join(', ') || 'matches the answers'}`).join(' | ') },
+    greet: hi ? `आपकी बातों के हिसाब से मैंने ${top.length} कार्ड आपकी स्क्रीन पर रखे हैं। सबसे अच्छा मेल ${first.name} है। क्या मैं बताऊँ यह आपके लिए क्यों सही है, या पहले टॉप दो की तुलना करें?`
+      : `Based on what you told me, I've put ${top.length} cards on your screen. The top match is the ${first.name}. Shall I tell you why it fits you, or compare the top two first?` });
+}
+
+// Kavya's interview (call 1). The page follows along and fills the answers; when she says the hand-off line, or the
+// caller presses Show my shortlist, call 1 ends and call 2 starts with the shortlist.
+let interviewing = false;
+const HANDOFF = /shortlist on your screen|शॉर्टलिस्ट (आपकी )?स्क्रीन/i;
+async function handoff() {
+  if (!interviewing) return; interviewing = false;
+  await endCall({ handover: true });
+  showShortlist(true);
+}
+$('b-talk').addEventListener('click', () => {
+  if (inCall()) return;
+  interviewing = true;
+  const hi = HI();
+  startCall({ agent: 'compare', persona: 'Kavya', lang: lang(), fine: FINE,
+    vars: { entry_source: 'find', answers: answersText() },
+    greet: hi ? `नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। पाँच छोटे सवालों में मैं ${CARDS.length} कार्ड्स में से आपके लिए सही कार्ड चुनूँगी। आप बोलकर या स्क्रीन पर टैप करके जवाब दे सकते हैं। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
+      : `Hi! I'm Kavya, an AI card advisor on Card Compare. Five quick questions, and I'll shortlist the right cards for you from ${CARDS.length}. Answer by voice or tap on screen. First: where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
+    onTranscript: (role, said) => { if (role === 'user') hear(said); else if (HANDOFF.test(said)) setTimeout(handoff, 2500); },
+    onEnd: () => { if (interviewing) { interviewing = false; if (Object.keys(A).length >= 3) showShortlist(false); } } });
+});
+$('b-show').addEventListener('click', () => { if (interviewing) handoff(); else showShortlist(false); });
+$('b-reset').addEventListener('click', () => { A = {}; paintQ(); });
+
+// For testing the interview without a microphone: ccHear("mostly petrol, about 15 hazaar a month")
+window.ccHear = hear;

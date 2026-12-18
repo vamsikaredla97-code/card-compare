@@ -105,6 +105,68 @@
   body:has(#tray.on) #fab, body:has(#tray.on) #kcall { bottom: 88px !important; }
   .acts .askk { border: 1px solid var(--accent); background: var(--surface); color: var(--accent); padding: var(--s2) var(--s3); font: 500 var(--fs-small)/1.2 var(--font); cursor: pointer; }
   .acts .askk:hover { background: var(--accent-soft); }
+
+  /* Two ways in */
+  .ftabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s6); max-width: 820px; }
+  .ftabs button { text-align: left; border: 1px solid var(--line); background: var(--surface); padding: var(--s4) var(--s5); cursor: pointer; font: inherit; color: var(--ink); }
+  .ftabs button b { display: block; font-size: var(--fs-sub); font-weight: 500; }
+  .ftabs button span { color: var(--muted); font-size: var(--fs-small); }
+  .ftabs button[aria-selected="true"] { border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+  .fpanel { margin-top: var(--s4); background: var(--surface); border: 1px solid var(--line); padding: var(--s5); }
+  .fpanel[hidden] { display: none; }
+  .a-search { position: relative; max-width: 640px; }
+  .a-search input { width: 100%; font: inherit; font-size: var(--fs-body); padding: var(--s3) var(--s4); border: 1px solid var(--line); }
+  #a-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  #a-list li { padding: var(--s3) var(--s4); cursor: pointer; display: flex; justify-content: space-between; gap: var(--s3); font-size: var(--fs-small); }
+  #a-list li:hover { background: var(--accent-soft); }
+  #a-list li span { color: var(--muted); }
+  #a-list li.none { cursor: default; color: var(--muted); }
+  .a-pop button { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; padding: 0 var(--s1); }
+  .pc { margin-top: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s5); max-width: 760px; }
+  .pc .bk, .sl .bk { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: block; }
+  .pc h3 { font-size: var(--fs-sub); margin: var(--s1) 0 var(--s3); }
+  .pc ul { font-size: var(--fs-small); padding-left: 18px; }
+  .pc-act { display: flex; gap: var(--s3); margin: var(--s4) 0 var(--s2); flex-wrap: wrap; }
+  #a-cmp { margin-top: var(--s6); }
+  .h3 { font-size: var(--fs-sub); font-weight: 500; margin: 0 0 var(--s3); }
+  .ctable th.mine { box-shadow: inset 0 3px 0 var(--accent); }
+  .b-wrap { display: grid; grid-template-columns: 260px 1fr; gap: var(--s6); }
+  .b-side { display: flex; flex-direction: column; gap: var(--s3); align-items: stretch; }
+  .b-say { margin: 0; color: var(--ink2); font-size: var(--fs-small); }
+  .btn.big { padding: var(--s4); font-size: var(--fs-body); justify-content: center; }
+  .b-count { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+  .b-count b { font-size: var(--fs-h); color: var(--ink); font-weight: 400; display: block; line-height: 1.1; }
+  .linkish { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; font-size: var(--fs-small); padding: 0; text-align: left; }
+  #b-qs { display: grid; gap: var(--s3); }
+  .bq { border: 1px solid var(--line); padding: var(--s3) var(--s4); opacity: .6; transition: opacity .2s; }
+  .bq.now, .bq.done { opacity: 1; }
+  .bq.now { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .bq p { margin: 0 0 var(--s2); font-weight: 500; }
+  .bq .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--line); font-size: 12px; margin-right: var(--s2); }
+  .bq.done .n { background: var(--good); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .chips button { border: 1px solid var(--line); background: var(--surface); padding: var(--s2) var(--s3); font: 500 var(--fs-small)/1 var(--font); cursor: pointer; color: var(--ink); }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .browse { padding-top: var(--s7); }
+  /* Shortlist pop-up */
+  .sl-modal { position: fixed; inset: 0; z-index: 38; background: rgba(19,19,21,.45); display: grid; place-items: start center; overflow-y: auto; padding: var(--s6) var(--s4); }
+  .sl-modal[hidden] { display: none; }
+  body.modal { overflow: hidden; }
+  .sl-box { background: var(--bg); width: min(1100px, 100%); padding: var(--s6); }
+  .sl-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); }
+  .sl-top h2 { margin: 0; }
+  .sl-top .x { border: 0; background: none; font-size: 26px; cursor: pointer; color: var(--muted); vertical-align: middle; }
+  .lede-s { color: var(--ink2); }
+  .sl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin: var(--s4) 0 var(--s5); }
+  .sl { background: var(--surface); border: 1px solid var(--line); padding: var(--s4); display: flex; flex-direction: column; gap: var(--s1); font-size: var(--fs-small); }
+  .sl .rank { font-size: var(--fs-label); color: var(--accent); font-weight: 500; }
+  .sl h3 { font-size: var(--fs-body); margin: 0; }
+  .sl .fee { margin: 0; font-weight: 500; }
+  .sl .whyh { margin: var(--s2) 0 0; color: var(--muted); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .06em; }
+  .sl ul { margin: 0 0 var(--s2); padding-left: 16px; flex: 1; }
+  .sl label { display: flex; gap: var(--s2); align-items: center; cursor: pointer; }
+  #kcall { z-index: 45 !important; }
+  @media (max-width: 900px) { .ftabs, .b-wrap { grid-template-columns: 1fr; } .sl-grid { grid-template-columns: 1fr; } }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; } .filters { position: static; }
     .row { grid-template-columns: 1fr; } .cc-hero h1 { font-size: 36px; }
@@ -117,17 +179,48 @@
 <header class="top cc-top"><div class="wrap">
   <a class="logo" href="/compare"><span class="mark">CC</span>Card Compare</a>
   <nav>
-    <a href="#cards">All cards</a>
-    <a href="#cmp-anchor">Compare</a>
+    <a href="#fa" data-tab="ta">Compare a card</a>
+    <a href="#fb" data-tab="tb">Find my card</a>
+    <a href="#browse">All cards</a>
     <button class="btn small" type="button" id="talk-top">Talk to Kavya</button>
   </nav>
 </div></header>
 
 <main class="wrap">
   <section class="cc-hero">
-    <p class="kicker">Credit cards from India's top 5 banks</p>
-    <h1>Compare credit cards. <span class="hl">Pick the one that pays.</span></h1>
-    <p class="lede">Fees, fee waivers and benefits, side by side, as each bank states them on its own website.</p>
+    <p class="kicker">89 credit cards · 5 banks · one honest advisor</p>
+    <h1>Too many cards? <span class="hl">Let Kavya find yours.</span></h1>
+    <p class="lede">Kavya is an AI voice advisor, not tied to any bank. Pick a card and she'll tell you how it stacks up, or answer five questions and she'll shortlist the ones that fit you.</p>
+
+    <div class="ftabs" role="tablist" aria-label="How would you like to start?">
+      <button role="tab" type="button" aria-selected="true" aria-controls="fa" id="ta"><b>I know the card I want</b><span>Pick it, compare it, hear the difference</span></button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="fb" id="tb"><b>Help me find a card</b><span>Answer 5 questions with Kavya, get a shortlist</span></button>
+    </div>
+
+    <div class="fpanel" id="fa" role="tabpanel" aria-labelledby="ta">
+      <div class="a-search"><input id="a-q" type="search" autocomplete="off" placeholder="Type a card name, e.g. Millennia, Ace, Cashback+" aria-label="Find your card">
+        <ul id="a-list" role="listbox" hidden></ul></div>
+      <p class="a-pop note">Popular: <button type="button" data-id="hdfc_millennia">HDFC Millennia</button> <button type="button" data-id="axis_ace">Axis ACE</button> <button type="button" data-id="sbi_cashback">SBI Cashback</button> <button type="button" data-id="icici_amazon_pay">Amazon Pay ICICI</button></p>
+      <div id="a-card" hidden></div>
+      <div id="a-cmp" hidden></div>
+    </div>
+
+    <div class="fpanel" id="fb" role="tabpanel" aria-labelledby="tb" hidden>
+      <div class="b-wrap">
+        <div class="b-side">
+          <p class="b-say">Kavya asks, you answer by voice. Your answers fill in here as you speak, and the cards narrow down live. Prefer tapping? That works too.</p>
+          <button class="btn big" type="button" id="b-talk">Start with Kavya</button>
+          <p class="b-count" id="b-count" aria-live="polite"></p>
+          <button class="btn ghost" type="button" id="b-show" disabled>Show my shortlist</button>
+          <button class="linkish" type="button" id="b-reset">Start over</button>
+        </div>
+        <div id="b-qs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="browse" id="browse">
+    <h2>Browse all cards</h2>
     <div class="search"><input id="q" type="search" placeholder="Search a card or bank, e.g. Millennia, IndianOil, Axis" aria-label="Search cards"></div>
     <div class="quick" id="quick" role="group" aria-label="Card type"></div>
     <div class="stats" id="stats"></div>
@@ -173,6 +266,13 @@
   <span>Built on Sarvam Voice Agents</span>
 </div></footer>
 
+<div id="sl" class="sl-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sl-h">
+  <div class="sl-box">
+    <div class="sl-top"><h2 id="sl-h">Your shortlist</h2><div><button class="btn small" type="button" id="sl-talk">Talk it through with Kavya</button> <button class="x" type="button" id="sl-close" aria-label="Close">×</button></div></div>
+    <div id="sl-body"></div>
+    <p class="note">Matched on what you told us and what each bank states on its website. The bank decides who gets a card when you apply on its site.</p>
+  </div>
+</div>
 <script src="/marketplace.js"></script>
 <script>
 (function () {
@@ -337,7 +437,8 @@
     document.querySelectorAll('#fab-quick button').forEach(b => { b.textContent = hi ? b.dataset.hi : b.dataset.en; });
     ['fab-hello', 'fab-quick', 'fab-name', 'fab-sub', 'fab-talk', 'fab-fine', 'fab-pill-t'].forEach(id => hi ? $(id).setAttribute('lang', 'hi') : $(id).removeAttribute('lang'));
   }
-  document.querySelectorAll('#fab .talkin button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('cc_lang', lang); paintLang(); }));
+  document.querySelectorAll('#fab .talkin button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('cc_lang', lang); paintLang(); document.dispatchEvent(new CustomEvent('cc-lang')); }));
+  document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', () => document.getElementById(a.dataset.tab).click()));
   paintLang();
   // Opens on its own a few seconds after arrival, once per visit, never during a call. Voice starts only on a tap (browser rule).
   const fab = $('fab');
@@ -374,7 +475,11 @@
   }
   const byId = (id) => (window.CC_CARDS || []).find(c => c.id === id);
   const general = (intent) => call({ entry_source: 'web_direct' }, GREET[intent || 'hello'][lang]);
-  document.querySelectorAll('#fab-quick button').forEach(b => b.addEventListener('click', () => general(b.dataset.intent)));
+  // "Find the best card for me" runs the guided flow, so the answers and shortlist show on screen.
+  document.querySelectorAll('#fab-quick button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.intent === 'find') { fab.classList.remove('open'); sessionStorage.setItem('kavya_greeted', '1'); $('tb').click(); $('fb').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('b-talk').click(); }
+    else general(b.dataset.intent);
+  }));
   $('fab-talk').addEventListener('click', () => general());
   $('talk-top').addEventListener('click', () => general());
   document.addEventListener('click', (e) => {
@@ -394,5 +499,6 @@
       : "Hi! I'm Kavya, an AI card advisor on Card Compare. You're comparing " + list + ". What matters most to you: a low fee, rewards on your spending, or travel perks?");
   });
 </script>
+<script type="module" src="/flows.js"></script>
 </body>
 </html>

@@ -71,8 +71,10 @@ function stopTimer() { clearInterval(timer); timer = null; }
 function clean(text) {
   return String(text).replace(/[(\[{<]([^()\[\]{}<>]{0,20})[)\]}>]/g, '$1').replace(/\s+([,.;!?])/g, '$1').replace(/^[\s,.;!?-]+/, '').replace(/\s{2,}/g, ' ').trim();
 }
+let hook = null;   // ctx.onTranscript(role, text): lets the page follow the conversation (it cannot speak into it)
 function caption(role, text) {
   if (!text) return;
+  if (hook) { try { hook(role === 'user' ? 'user' : 'bot', String(text)); } catch (e) { console.error(e); } }
   if (role === 'user') { text = clean(text); if (!/[\p{L}\p{N}]/u.test(text)) return; }
   if (role === 'user') { text = clean(text); if (!text || !/[\p{L}\p{N}]/u.test(text)) return; }
   const box = q('.caps'), last = box.lastElementChild;
@@ -90,6 +92,7 @@ function caption(role, text) {
 // ctx = { agent: 'compare', persona: 'Kavya', vars: {...}, greet: 'first line', lang: 'Hindi' | 'English' }
 export async function startCall(ctx) {
   if (agent) return;
+  hook = ctx.onTranscript || null;
   const el = panel();
   const who = ctx.persona || 'Kavya';
   W = WORDS[ctx.lang] || WORDS.English; muted = false;
@@ -124,14 +127,19 @@ export async function startCall(ctx) {
     status(W.on, true); started = Date.now();
     if (ctx.greet) caption('bot', ctx.greet);
     timer = setInterval(() => { const s = Math.floor((Date.now() - started) / 1000); q('.tm').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
-    agent.waitForDisconnect().then(() => { status(W.ended, false); stopTimer(); agent = null; });
+    agent.waitForDisconnect().then(() => { status(W.ended, false); stopTimer(); agent = null; if (ctx.onEnd) ctx.onEnd(); });
   } catch (e) {
     console.error(e); status(W.fail, false); agent = null; stopTimer();
   }
 }
 
-export async function endCall() {
-  if (agent) { try { await agent.stop(); } catch (e) { console.error(e); } agent = null; }
-  stopTimer(); status(W.ended, false);
-  setTimeout(() => { panel().hidden = true; }, 1500);
+// endCall({ handover: true }) ends this call but keeps the panel open, because the next call starts at once.
+export async function endCall(opts) {
+  const a = agent; agent = null; hook = null;
+  if (a) { try { await a.stop(); } catch (e) { console.error(e); } }
+  stopTimer();
+  if (opts && opts.handover) return;
+  status(W.ended, false);
+  setTimeout(() => { if (!agent) panel().hidden = true; }, 1500);
 }
+export const inCall = () => !!agent;
