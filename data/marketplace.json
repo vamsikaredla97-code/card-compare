@@ -1331,9 +1331,9 @@
    "bank": "hdfc",
    "bank_name": "HDFC Bank",
    "name": "HDFC Bank PIXEL Play Credit Card",
-   "joining_fee_inr": 0,
-   "annual_fee_inr": 0,
-   "fee_waiver_spend_inr": null,
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 100000,
    "rewards": [],
    "benefits": [
     "Up to 5% cashback on chosen categories",
@@ -1727,7 +1727,7 @@
    "name": "Swiggy HDFC Bank Credit Card",
    "joining_fee_inr": 500,
    "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": 150000,
+   "fee_waiver_spend_inr": 200000,
    "rewards": [
     "10% cashback on the Swiggy app (food, Instamart, Dineout), up to ₹1,500 per billing cycle"
    ],

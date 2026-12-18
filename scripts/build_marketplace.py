@@ -78,7 +78,13 @@ for bank, recs in bp.items():
         name = c['name'] if re.search(bank, c['name'], re.I) else c['name'].replace('Credit Card', '').strip() + ' ' + {'hdfc': 'HDFC Bank', 'sbi': 'SBI', 'icici': 'ICICI Bank'}[bank] + ' Credit Card'
         name = re.sub(r'\s+', ' ', name).replace('®', '')
         key = (bank, norm(name))
-        if key in seen: continue
+        same = seen.get(key) or next((o for o in out if o.get('source_url', '').rstrip('/') == c['source_url'].rstrip('/')), None)
+        if same:  # the card is already listed: today's reading of the bank's page wins on fees
+            for f in ('joining_fee_inr', 'annual_fee_inr', 'fee_waiver_spend_inr'):
+                if c[f] is not None and same.get(f) != c[f]:
+                    print(f"  updated from the bank page: {same['name']} {f} {same.get(f)} -> {c[f]}")
+                    same[f] = c[f]
+            continue
         bens = [b for b in c['benefits'] if '<' not in b and len(b) < 160]
         rec = {'id': bank + '_' + re.sub(r'[^a-z0-9]+', '_', name.lower().replace('credit card', '')).strip('_'),
                'bank': bank, 'bank_name': BANKS[bank], 'name': name,
@@ -88,6 +94,13 @@ for bank, recs in bp.items():
                'source_url': c['source_url'], 'detail': 'product page', 'as_of': '2026-12-18'}
         rec['category'] = category(rec)
         out.append(rec); seen[key] = rec; added += 1
+
+# Pages that state two things at once: keep the standard fee, say what else the page shows.
+NOTES = {'pixel-play-credit-card': 'The bank\'s page also shows a "Lifetime Free" offer; check the page for whether it applies to you'}
+for o in out:
+    for slug, note in NOTES.items():
+        if o.get('source_url', '').rstrip('/').endswith(slug) and note not in o.get('benefits', []):
+            o.setdefault('benefits', []).insert(0, note)
 
 out.sort(key=lambda r: (r['bank'], r['name']))
 (root / 'data/marketplace.json').write_text(json.dumps({'as_of': '2026-12-16', 'count': len(out),
