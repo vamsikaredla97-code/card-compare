@@ -138,17 +138,17 @@
   @keyframes ping2 { 0% { box-shadow: 0 0 0 0 rgba(30,116,255,.55); } 70% { box-shadow: 0 0 0 10px rgba(30,116,255,0); } 100% { box-shadow: 0 0 0 0 rgba(30,116,255,0); } }
   /* Arrival fork */
   .view[hidden] { display: none; }
-  .quick[hidden] { display: none; }
+  .quick[hidden], .stats[hidden] { display: none; }
   #know .browse { padding-top: 0; }
-  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s6); }
-  .door { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s6); background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
-  .door:hover { border-color: var(--ink); transform: translateY(-2px); }
-  .door .dk { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 500; }
-  .door b { font-size: var(--fs-h); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
-  .door .dd { color: var(--ink2); flex: 1; }
-  .door .go { font-weight: 500; display: inline-flex; align-items: center; }
-  .door.voice { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .door.voice .dk { color: #8fb6ff; } .door.voice .dd { color: #c9c9cf; }
+  .fork { min-height: calc(100vh - 220px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--s7) 0; }
+  .fork h1 { font-size: 52px; max-width: 14em; margin: 0 auto; }
+  .fork .ask { font-size: var(--fs-sub); color: var(--ink2); margin: var(--s6) 0 var(--s4); }
+  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); width: min(820px, 100%); }
+  .door { display: flex; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s6) var(--s5); background: var(--surface); border: 2px solid var(--ink); color: var(--ink); text-decoration: none;
+    font-size: var(--fs-sub); font-weight: 500; transition: transform .15s, box-shadow .15s; }
+  .door:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,19,21,.12); }
+  .door.voice { background: var(--ink); color: #fff; }
+  .fine-f { margin-top: var(--s5); color: var(--muted); font-size: var(--fs-small); }
   .back { display: inline-block; margin-top: var(--s5); color: var(--accent); text-decoration: none; font-size: var(--fs-small); }
   .vh { font-size: 40px; margin: var(--s3) 0 var(--s2); }
   .want { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0; }
@@ -158,7 +158,7 @@
   .exact summary { cursor: pointer; font-weight: 500; }
   .exact[open] summary { margin-bottom: var(--s4); }
   #discover .fpanel { padding: var(--s6); }
-  @media (max-width: 900px) { .doors { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .doors { grid-template-columns: 1fr; } .fork h1 { font-size: 36px; } }
   /* Two ways in */
   .ftabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s6); max-width: 820px; }
   .ftabs button { text-align: left; border: 1px solid var(--line); background: var(--surface); padding: var(--s4) var(--s5); cursor: pointer; font: inherit; color: var(--ink); }
@@ -254,25 +254,15 @@
 <main class="wrap">
   <!-- Arrival: one fork, two very different journeys -->
   <section class="view" id="home">
-    <div class="cc-hero">
-      <p class="kicker">Too many cards, too many options? 89 cards from 5 banks, one honest advisor.</p>
+    <div class="fork">
       <h1>Let Aparna help you find <span class="hl">the right credit card for you.</span></h1>
-      <p class="lede">Aparna is an AI voice advisor, not tied to any bank. Tell us how you'd like to start.</p>
+      <p class="ask">Where would you like to start?</p>
       <div class="doors">
-        <a class="door" href="#know">
-          <span class="dk">I broadly know what I want</span>
-          <b>"A travel card." "No annual fee." "Something from HDFC."</b>
-          <span class="dd">Start from what you want, browse the cards that match, then compare your top 2 or 3 with Aparna.</span>
-          <span class="go">Browse and compare →</span>
-        </a>
-        <a class="door voice" href="#discover">
-          <span class="dk">Help me discover</span>
-          <b>"I don't know which card is right for me."</b>
-          <span class="dd">Talk to Aparna for a minute. She asks five questions, narrows 89 cards down to the 5 or 6 that fit you, and tells you why.</span>
-          <span class="go"><span class="mic" aria-hidden="true"></span>&nbsp; Talk to Aparna →</span>
-        </a>
+        <a class="door" href="#know">I know roughly what I want <span aria-hidden="true">→</span></a>
+        <a class="door voice" href="#discover"><span class="mic" aria-hidden="true"></span> Recommend a card for me <span aria-hidden="true">→</span></a>
       </div>
-      <div class="stats" id="stats"></div>
+      <p class="fine-f">89 cards from 5 banks · Aparna is an AI voice advisor, not tied to any bank</p>
+      <div class="stats" id="stats" hidden></div>
     </div>
   </section>
 
