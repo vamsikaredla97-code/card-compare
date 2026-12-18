@@ -125,7 +125,7 @@ async function toShortlist() {
   F().showShortlist(false);
   if (!top.length) { await say('No card on Card Compare fits all of that. Want to relax the fee or the must-have?'); return chips([['__restart', 'Change my answers']]); }
   mode = 'shortlist'; chips([]);
-  const greet = `Based on what you told me, I've put ${top.length} cards on your screen. The top match is the ${top[0].c.name}. Shall I tell you why it fits you, or compare the top two first?`;
+  const greet = `Based on what you told me, I've put ${top.length === 1 ? 'one card' : top.length + ' cards'} on your screen. The top match is the ${top[0].c.name}. Shall I tell you why it fits you, or compare the top two first?`;
   if (live) { try { await live.stop(); } catch (e) {} live = null; liveState = 'off'; }
   if (liveState !== 'failed') {
     lastGreet = greet;
