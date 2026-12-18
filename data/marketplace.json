@@ -2378,8 +2378,7 @@
    "benefits": [
     "5% Cashback across Swiggy and select online spends*.",
     "1% CashBack on other spends*",
-    "Complimentary Swiggy One Membership for 12 months as a welcome benefit.*",
-    "5% Cashback across Swiggy and select online spends*"
+    "Complimentary Swiggy One Membership for 12 months as a welcome benefit.*"
    ],
    "lounges": null,
    "forex_markup_pct": null,
@@ -3467,8 +3466,6 @@
    "annual_fee_inr": 999,
    "fee_waiver_spend_inr": 200000,
    "rewards": [
-    "5% cashback on online spends",
-    "5% cashback on online spends",
     "5% cashback on online spends",
     "5% cashback on online spends, including food delivery apps",
     "1% cashback on offline spends"

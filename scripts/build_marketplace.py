@@ -137,6 +137,18 @@ for o in out:
                                                                   'conversion_text', 'formula', 'source_url', 'quote', 'checked_on', 'doubt')}
 print('reward value stated:', sum(1 for o in out if o['reward_value'] and (o['reward_value']['base_pct'] is not None or o['reward_value']['best_pct'] is not None)), 'of', len(out))
 
+# Drop repeated lines (some bank pages list the same benefit more than once; rewards and benefits can overlap).
+import re as _re
+def _k(x): return _re.sub(r'[^a-z0-9%]+', ' ', x.lower()).strip()
+for o in out:
+    seen = set()
+    for f in ('rewards', 'benefits'):
+        keep = []
+        for x in o.get(f) or []:
+            if _k(x) in seen: continue
+            seen.add(_k(x)); keep.append(x)
+        o[f] = keep
+
 out.sort(key=lambda r: (r['bank'], r['name']))
 (root / 'data/marketplace.json').write_text(json.dumps({'as_of': '2026-12-16', 'count': len(out),
     'note': 'Every figure was read on the issuing bank\'s own website (source_url). null = the bank does not state it there.',
