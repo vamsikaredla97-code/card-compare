@@ -409,6 +409,16 @@ function paintSlCompare() {
 document.addEventListener('change', (e) => { if (e.target.classList.contains('sl-pick')) { if ([...document.querySelectorAll('.sl-pick:checked')].length > 3) e.target.checked = false; paintSlCompare(); } });
 $('sl-close').addEventListener('click', () => { $('sl').hidden = true; document.body.classList.remove('modal'); });
 $('sl-talk').addEventListener('click', () => { const { top } = shortlist(); if (top.length && !inCall()) talkShortlist(top); });
+// "Book a callback": a short voice call where Aparna takes consent, name, mobile and a time. Booking by voice keeps one
+// record of every lead, in Sarvam's call log (read by /cardcompare/leads); the page itself never stores a phone number.
+$('sl-callback').addEventListener('click', () => {
+  if (inCall()) return;
+  const { top } = shortlist(), hi = HI(), first = top[0] && top[0].c;
+  startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
+    vars: { entry_source: 'callback', answers: answersText(), card_in_view: first ? `${first.name} (${first.bank_name})` : 'none', shortlist: top.map((x, i) => `${i + 1}. ${facts(x.c)}`).join(' | ') },
+    greet: hi ? 'ज़रूर, मैं कॉलबैक बुक कर देती हूँ। Card Compare की टीम से कोई आपको सुबह 10 से शाम 7 के बीच कॉल करेगा। बता दूँ, यह कॉल रिकॉर्ड हो रही है ताकि आपकी रिक्वेस्ट आगे बढ़ सके। क्या मैं आपका नाम और मोबाइल नंबर ले लूँ?'
+      : "Sure, I'll book a callback. Someone from the Card Compare team will call you between 10 am and 7 pm. Just so you know, this call is recorded so we can process your request. May I take your name and mobile number?" });
+});
 
 function tapped() {
   return QS().filter((q) => A[q.k]).map((q) => q.id + ' ' + q.q.replace('?', '') + ': ' + q.opts.find((o) => o[0] === A[q.k])[1]).join('; ');

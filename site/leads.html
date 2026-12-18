@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Card Compare · Leads</title>
+<style>
+  :root { --ink: #1F1F1F; --muted: #6b6f76; --line: #e6e6e6; --bg: #F7F7F7; --accent: #5B5BF7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 32px; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .sub, .muted { color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+  .tile { background: #fff; border-radius: 18px; padding: 16px 18px; }
+  .tile b { display: block; font-size: 28px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .chip, .btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn { margin-left: auto; }
+  .card { background: #fff; border-radius: 18px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 980px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  tr[data-id] { cursor: pointer; } tr[data-id]:hover { background: #fafaff; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; background: #eee; }
+  .pill.callback { background: #e7f0ff; color: #1d4ed8; } .pill.apply { background: #e6f7ef; color: #047857; } .pill.dnc { background: #fdecec; color: #b91c1c; }
+  .tag { background: #fff4d6; color: #8a5a00; margin-left: 6px; }
+  .banner { background: #fff4d6; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; }
+  .detail { background: #fff; border-radius: 18px; padding: 18px 20px; margin-top: 16px; }
+  dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 16px; margin: 12px 0 0; } dt { color: var(--muted); }
+  select { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
+  .note { font-size: 13px; margin-top: 18px; }
+  @media (max-width: 700px) { .tiles { grid-template-columns: repeat(2, 1fr); } dl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Card Compare leads</h1>
+  <p class="sub">Callbacks and card interest captured by Aparna on voice calls in the last <span id="days">30</span> days. Read live from Sarvam; names and numbers are masked here.</p>
+
+  <div class="tiles">
+    <div class="tile"><b id="t-calls">–</b><span class="muted">Voice calls</span></div>
+    <div class="tile"><b id="t-cb">–</b><span class="muted">Callbacks booked</span></div>
+    <div class="tile"><b id="t-apply">–</b><span class="muted">Going to apply</span></div>
+    <div class="tile"><b id="t-rate">–</b><span class="muted">Calls with a next step</span></div>
+  </div>
+
+  <div class="banner" id="banner" hidden></div>
+  <div class="bar" id="chips"></div>
+  <div class="card">
+    <table>
+      <thead><tr><th>When</th><th>Caller</th><th>Outcome</th><th>Card of interest</th><th>Callback time</th><th>Already holds</th><th>Salary bank</th><th>Status</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="muted">Loading calls from Sarvam…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="detail" id="detail" hidden></div>
+  <p class="note muted">Status and notes are kept in this browser only. Call back only between 10 am and 7 pm, only people who asked for it, and never ask for an OTP, PIN, CVV, PAN or Aadhaar. Card Compare is not a bank: applications happen on the bank's own website.</p>
+</div>
+<script>
+(function () {
+  var OUT = {
+    callback_booked: ['Callback booked', 'callback'], applying_on_bank_site: ['Going to apply', 'apply'],
+    needs_time: ['Needs time', ''], just_browsing: ['Just browsing', ''], not_suitable: ['No card fits', ''],
+    do_not_call: ['Do not call', 'dnc'], no_outcome: ['No outcome', '']
+  };
+  var FILTERS = [['all', 'All'], ['callback_booked', 'Callbacks'], ['applying_on_bank_site', 'Going to apply'], ['needs_time', 'Needs time'], ['other', 'Other']];
+  var STATUSES = ['New', 'Called', 'Applied', 'Closed'];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var get = function (k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  var status = get('cc_lead_status'), notes = get('cc_lead_notes');
+  var S = { leads: [], filter: 'all', open: null };
+  var oc = function (l) { return OUT[l.outcome] ? l.outcome : 'no_outcome'; };
+  var when = function (iso) { return iso ? new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '–'; };
+  var dash = '<span class="muted">–</span>';
+  function match(l, f) { f = f || S.filter; return f === 'all' || (f === 'other' ? ['callback_booked', 'applying_on_bank_site', 'needs_time'].indexOf(oc(l)) < 0 : oc(l) === f); }
+  function render() {
+    var L = S.leads, cb = L.filter(function (l) { return oc(l) === 'callback_booked'; }).length, ap = L.filter(function (l) { return oc(l) === 'applying_on_bank_site'; }).length;
+    $('t-calls').textContent = L.length; $('t-cb').textContent = cb; $('t-apply').textContent = ap;
+    $('t-rate').textContent = L.length ? Math.round(100 * (cb + ap) / L.length) + '%' : '–';
+    $('chips').innerHTML = FILTERS.map(function (f) { return '<button class="chip" type="button" data-f="' + f[0] + '" aria-pressed="' + (S.filter === f[0]) + '">' + f[1] + ' · ' + L.filter(function (l) { return match(l, f[0]); }).length + '</button>'; }).join('') +
+      '<button class="btn" type="button" id="refresh">Refresh</button>';
+    var rows = L.filter(function (l) { return match(l); });
+    $('rows').innerHTML = !L.length ? '<tr><td colspan="8" class="muted">No calls yet. Talk to Aparna on Card Compare, then press Refresh (Sarvam fills a call in a minute or two after it ends).</td></tr>'
+      : !rows.length ? '<tr><td colspan="8" class="muted">No calls with this outcome.</td></tr>'
+      : rows.map(function (l) {
+        var o = OUT[oc(l)], st = status[l.id] || 'New';
+        return '<tr data-id="' + esc(l.id) + '"><td>' + esc(when(l.at)) + (l.test ? '<span class="pill tag">test</span>' : '') + '</td>' +
+          '<td>' + (l.name ? esc(l.name) : dash) + (l.mobile ? '<br><span class="muted">' + esc(l.mobile) + '</span>' : '') + '</td>' +
+          '<td><span class="pill ' + o[1] + '">' + o[0] + '</span></td><td>' + (esc(l.card) || dash) + '</td><td>' + (esc(l.callback) || dash) + '</td>' +
+          '<td>' + (esc(l.held) || dash) + '</td><td>' + (esc(l.bank) || dash) + '</td>' +
+          '<td><select data-id="' + esc(l.id) + '" aria-label="Status">' + STATUSES.map(function (s) { return '<option' + (s === st ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></td></tr>';
+      }).join('');
+    var l = L.filter(function (x) { return x.id === S.open; })[0], d = $('detail');
+    d.hidden = !l;
+    if (l) d.innerHTML = '<b>' + (esc(l.name) || 'Caller') + ' · ' + OUT[oc(l)][0] + '</b><dl>' +
+      '<dt>What they want</dt><dd>' + (esc(l.need) || dash) + '</dd><dt>Call summary</dt><dd>' + (esc(l.summary) || dash) + '</dd>' +
+      '<dt>Language · length</dt><dd>' + (esc(l.language) || '–') + ' · ' + Math.floor(l.duration / 60) + 'm ' + (l.duration % 60) + 's</dd>' +
+      '<dt>Next step</dt><dd>' + (oc(l) === 'callback_booked' ? 'Call at the agreed time, between 10 am and 7 pm.' : oc(l) === 'applying_on_bank_site' ? 'Nothing to do: they apply on the bank\'s own page.' : oc(l) === 'do_not_call' ? 'Do not contact.' : 'No follow-up.') + '</dd>' +
+      '<dt>Call id</dt><dd class="muted">' + esc(l.id) + '</dd></dl>' +
+      '<p class="muted" style="margin:14px 0 4px">Notes (this browser only)</p><textarea data-note="' + esc(l.id) + '" style="width:100%;min-height:70px;font:inherit">' + esc(notes[l.id] || '') + '</textarea>';
+  }
+  function load() {
+    $('banner').hidden = true;
+    fetch('/api/leads?agent=compare').then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
+      .then(function (j) { S.leads = j.leads || []; $('days').textContent = j.days || 30; render(); })
+      .catch(function (e) { S.leads = []; $('banner').hidden = false; $('banner').textContent = 'Could not load calls from Sarvam (' + e.message + ').'; render(); });
+  }
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest('[data-f]'); if (f) { S.filter = f.dataset.f; render(); return; }
+    if (e.target.id === 'refresh') { load(); return; }
+    if (e.target.closest('select,textarea')) return;
+    var r = e.target.closest('tr[data-id]'); if (r) { S.open = S.open === r.dataset.id ? null : r.dataset.id; render(); }
+  });
+  document.addEventListener('change', function (e) { if (e.target.matches('select[data-id]')) { status[e.target.dataset.id] = e.target.value; localStorage.setItem('cc_lead_status', JSON.stringify(status)); } });
+  document.addEventListener('input', function (e) { if (e.target.dataset.note) { notes[e.target.dataset.note] = e.target.value; localStorage.setItem('cc_lead_notes', JSON.stringify(notes)); } });
+  load();
+})();
+</script>
+</body>
+</html>
