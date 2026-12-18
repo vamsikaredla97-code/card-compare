@@ -72,7 +72,9 @@
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
   var status = get('cc_lead_status'), notes = get('cc_lead_notes');
   var S = { leads: [], filter: 'all', open: null };
-  var oc = function (l) { return OUT[l.outcome] ? l.outcome : 'no_outcome'; };
+  // Calls before version 7 used older names for the same outcomes.
+  var OLD = { sent_to_bank: 'applying_on_bank_site', declined: 'just_browsing', no_decision: 'no_outcome' };
+  var oc = function (l) { var o = OLD[l.outcome] || l.outcome; return OUT[o] ? o : 'no_outcome'; };
   var when = function (iso) { return iso ? new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '–'; };
   var dash = '<span class="muted">–</span>';
   function match(l, f) { f = f || S.filter; return f === 'all' || (f === 'other' ? ['callback_booked', 'applying_on_bank_site', 'needs_time'].indexOf(oc(l)) < 0 : oc(l) === f); }
