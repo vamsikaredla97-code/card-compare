@@ -58,7 +58,7 @@ function bold(text, found) {
   return h.replace(/\n/g, '<br>');
 }
 function greeting() {
-  if (mode === 'find') return `Hi, I'm Aparna! I'll help you choose your next card. Just a few quick questions. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
+  if (mode === 'find') return `Hi, I'm Aparna, your AI card guide! We're not a bank, and no bank pays us, so I'll just tell you which card pays you the most. We've read every card's fees and rewards straight from the banks' own websites. A few quick questions, about two minutes. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
   return GREET;
 }
 async function connectLive(vars, greet) {
@@ -125,6 +125,10 @@ async function toShortlist() {
   F().showShortlist(false);
   if (!top.length) { await say('No card on Card Compare fits all of that. Want to relax the fee or the must-have?'); return chips([['__restart', 'Change my answers']]); }
   mode = 'shortlist'; chips([]);
+  // Say we're taking a moment, play back what we heard, then answer.
+  await say("Thanks, that's everything I need. Give me a few seconds: I'm checking your answers against every card's fees and rewards. I'd rather get this right than rush it.");
+  await new Promise((r) => setTimeout(r, 1400));
+  const rc = F().recap(); if (rc) await say(esc(rc) + ' If any of that is wrong, tap <b>Change my answers</b>.');
   const greet = `Based on what you told me, I've put ${top.length === 1 ? 'one card' : top.length + ' cards'} on your screen. The top match is the ${top[0].c.name}. Shall I tell you why it fits you, or compare the top two first?`;
   if (live) { try { await live.stop(); } catch (e) {} live = null; liveState = 'off'; }
   if (liveState !== 'failed') {

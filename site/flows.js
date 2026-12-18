@@ -104,51 +104,79 @@ function table(set, hiId) {
 }
 
 // ================= Flow B: Help me find a card =================
+// Aparna's interview. Buckets (for audit): A = how you spend, B = travel, C = what you value, D = what you already have.
+// Every question changes the ranking (see shortlist()); "when" questions are only asked if an earlier answer makes them matter.
 const Q = [
-  { k: 'spend', q: 'Where does most of your money go?', hi: 'आपका ज़्यादा ख़र्च कहाँ होता है?', opts: [
+  { k: 'spend', id: 'A1', q: 'Where does most of your money go?', hi: 'आपका ज़्यादा ख़र्च कहाँ होता है?', opts: [
     ['shopping', 'Online shopping', 'ऑनलाइन शॉपिंग', /amazon|flipkart|myntra|shopping|online|ऑनलाइन|शॉपिंग|अमेज़न|फ्लिपकार्ट/],
     ['food', 'Food delivery & dining', 'खाना और डाइनिंग', /swiggy|zomato|food|khana|dining|restaurant|खाना|फ़ूड|फूड|स्विगी|ज़ोमैटो|रेस्टोरेंट/],
     ['fuel', 'Fuel', 'पेट्रोल', /petrol|diesel|fuel|पेट्रोल|डीज़ल|डीजल/],
     ['travel', 'Travel', 'ट्रैवल', /travel|flight|hotel|trip|flying|ट्रैवल|फ़्लाइट|फ्लाइट|होटल|यात्रा/],
     ['everyday', 'UPI, bills & groceries', 'UPI, बिल और राशन', /upi|bill|grocer|kirana|ration|यूपीआई|बिल|राशन|किराना/]] },
-  { k: 'monthly', q: 'Roughly how much do you spend a month?', hi: 'महीने में लगभग कितना ख़र्च होता है?', opts: [
+  { k: 'brand', id: 'A2', q: 'Which of these do you use the most?', hi: 'इनमें से आप सबसे ज़्यादा किसका इस्तेमाल करते हैं?', opts: [
+    ['amazon', 'Amazon', 'अमेज़न', /amazon|अमेज़न|अमेजन/], ['flipkart', 'Flipkart', 'फ्लिपकार्ट', /flipkart|फ्लिपकार्ट|फ़्लिपकार्ट/],
+    ['swiggy', 'Swiggy', 'स्विगी', /swiggy|स्विगी/], ['tataneu', 'Tata Neu / BigBasket', 'टाटा न्यू / बिगबास्केट', /tata neu|neu|bigbasket|big basket|टाटा/],
+    ['phonepe', 'PhonePe', 'फ़ोनपे', /phone ?pe|फ़ोनपे|फोनपे/], ['gpay', 'Google Pay', 'गूगल पे', /google pay|gpay|गूगल पे/],
+    ['airtel', 'Airtel', 'एयरटेल', /airtel|एयरटेल/], ['irctc', 'IRCTC (trains)', 'IRCTC (ट्रेन)', /irctc|train|railway|ट्रेन|रेलवे/],
+    ['none', 'None of these', 'इनमें से कोई नहीं', /none|no ?one|nothing|koi nahi|कोई नहीं|नहीं/]] },
+  { k: 'pump', id: 'A2b', when: (A) => A.spend === 'fuel', q: 'Which fuel pump do you usually fill up at?', hi: 'आप आमतौर पर किस पंप पर पेट्रोल भरवाते हैं?', opts: [
+    ['iocl', 'IndianOil', 'इंडियन ऑयल', /indian ?oil|iocl|इंडियन/], ['bpcl', 'Bharat Petroleum (BPCL)', 'भारत पेट्रोलियम', /bpcl|bharat|भारत/],
+    ['hpcl', 'HP (HPCL)', 'एचपी', /\bhp\b|hpcl|hindustan|एचपी/], ['any', 'Any pump', 'कोई भी', /any|whichever|koi bhi|कोई भी/]] },
+  { k: 'monthly', id: 'A3', q: 'Roughly how much do you put on cards in a month?', hi: 'महीने में कार्ड पर लगभग कितना ख़र्च होता है?', opts: [
     ['10000', 'Under ₹10,000', '₹10,000 से कम'], ['20000', '₹10,000 – ₹25,000', '₹10,000 – ₹25,000'],
     ['40000', '₹25,000 – ₹50,000', '₹25,000 – ₹50,000'], ['80000', 'Above ₹50,000', '₹50,000 से ज़्यादा']] },
-  { k: 'fee', q: 'How do you feel about an annual fee?', hi: 'सालाना फ़ीस के बारे में क्या सोचते हैं?', opts: [
+  { k: 'fee', id: 'C1', q: 'How do you feel about a yearly fee?', hi: 'सालाना फ़ीस के बारे में क्या सोचते हैं?', opts: [
     ['free', 'Must be free', 'फ़्री ही चाहिए', /free|no fee|zero|muft|मुफ़्त|मुफ्त|फ़्री|फ्री|बिना फ़ीस/],
-    ['payback', 'Fine if it pays back', 'वसूल हो तो ठीक', /pay(s)? (for itself|back)|worth|fine|okay|ok|chalega|theek|ठीक|चलेगा|वसूल/],
+    ['payback', 'Fine if it pays for itself', 'वसूल हो तो ठीक', /pay(s)? (for itself|back)|worth|fine|okay|ok|chalega|theek|ठीक|चलेगा|वसूल/],
     ['premium', 'Happy to pay for premium perks', 'प्रीमियम फ़ायदों के लिए दूँगा', /premium|luxury|perks|प्रीमियम/]] },
-  { k: 'travel', q: 'How often do you travel?', hi: 'आप कितना ट्रैवल करते हैं?', opts: [
+  { k: 'travel', id: 'B1', when: (A) => A.spend === 'travel' || A.fee === 'premium', q: 'How often do you fly?', hi: 'आप कितनी बार हवाई यात्रा करते हैं?', opts: [
     ['rarely', 'Rarely', 'कम ही', /rarely|never|not much|hardly|kabhi kabhi|कम|कभी-कभी|कभी कभी|नहीं/],
-    ['india', 'Within India', 'भारत में', /india|domestic|within|देश|भारत|इंडिया/],
+    ['india', 'A few times a year, in India', 'साल में कुछ बार, भारत में', /india|domestic|within|देश|भारत|इंडिया/],
     ['abroad', 'Abroad too', 'विदेश भी', /abroad|international|foreign|videsh|विदेश|बाहर/]] },
-  { k: 'must', q: 'Anything you must have?', hi: 'कुछ ज़रूरी चाहिए?', opts: [
-    ['upi', 'Works on UPI (RuPay)', 'UPI पर चले (RuPay)', /upi|rupay|यूपीआई|रुपे/],
-    ['lounge', 'Airport lounges', 'एयरपोर्ट लाउंज', /lounge|लाउंज/],
-    ['none', 'Nothing in particular', 'कुछ ख़ास नहीं', /nothing|no$|none|kuch nahi|कुछ नहीं|कुछ ख़ास नहीं|नहीं/]] }
+  { k: 'loyal', id: 'B2', when: (A) => A.travel === 'india' || A.travel === 'abroad', q: 'Do you stick to one airline or hotel?', hi: 'क्या आप किसी एक एयरलाइन या होटल से ही जाते हैं?', opts: [
+    ['indigo', 'IndiGo', 'इंडिगो', /indigo|इंडिगो/], ['spicejet', 'SpiceJet', 'स्पाइसजेट', /spice ?jet|स्पाइस/],
+    ['marriott', 'Marriott hotels', 'मैरियट होटल', /marriott|bonvoy|मैरियट/], ['none', 'No, whatever is best', 'नहीं, जो अच्छा हो', /no|none|any|whatever|नहीं|कोई भी/]] },
+  { k: 'forex', id: 'B3', when: (A) => A.travel === 'abroad', q: 'Do you spend in foreign currency often, abroad or on foreign websites?', hi: 'क्या आप अक्सर विदेशी करेंसी में ख़र्च करते हैं?', opts: [
+    ['yes', 'Yes, often', 'हाँ, अक्सर', /yes|often|haan|हाँ|हां|अक्सर/], ['no', 'Not really', 'ज़्यादा नहीं', /no|not really|rarely|नहीं/]] },
+  { k: 'upi', id: 'A4', q: 'Would you like to pay by scanning UPI QR codes with this card?', hi: 'क्या आप इस कार्ड से UPI QR स्कैन करके पेमेंट करना चाहेंगे?', opts: [
+    ['yes', 'Yes, I use UPI a lot', 'हाँ, मैं UPI बहुत चलाता हूँ', /yes|haan|हाँ|हां|definitely|sure|upi/], ['no', "Doesn't matter", 'फ़र्क़ नहीं पड़ता', /no|doesn.?t matter|not needed|नहीं|फ़र्क/]] },
+  { k: 'style', id: 'C2', q: 'Simple cashback, or are you happy collecting points and miles for more value?', hi: 'सीधा कैशबैक चाहिए, या ज़्यादा फ़ायदे के लिए पॉइंट्स और माइल्स भी ठीक हैं?', opts: [
+    ['cash', 'Simple cashback', 'सीधा कैशबैक', /cash ?back|simple|सीधा|कैशबैक/], ['points', 'Points or miles are fine', 'पॉइंट्स या माइल्स ठीक हैं', /points?|miles?|पॉइंट|माइल/],
+    ['either', 'Either is fine', 'कोई भी', /either|any|both|dono|दोनों|कोई भी/]] },
+  { k: 'have', id: 'D1', q: 'Do you already have a credit card?', hi: 'क्या आपके पास पहले से क्रेडिट कार्ड है?', opts: [
+    ['first', 'No, this would be my first', 'नहीं, यह पहला होगा', /first|no|none|pehla|पहला|नहीं/],
+    ['hdfc', 'Yes, from HDFC', 'हाँ, HDFC का', /hdfc/], ['sbi', 'Yes, from SBI', 'हाँ, SBI का', /\bsbi\b/], ['icici', 'Yes, from ICICI', 'हाँ, ICICI का', /icici/],
+    ['axis', 'Yes, from Axis', 'हाँ, Axis का', /axis/], ['kotak', 'Yes, from Kotak', 'हाँ, Kotak का', /kotak/], ['other', 'Yes, another bank', 'हाँ, किसी और बैंक का', /other|another|yes|haan|हाँ/]] },
+  { k: 'salary', id: 'D2', q: 'Which bank is your salary or savings account with?', hi: 'आपका सैलरी या सेविंग्स अकाउंट किस बैंक में है?', opts: [
+    ['hdfc', 'HDFC', 'HDFC', /hdfc/], ['sbi', 'SBI', 'SBI', /\bsbi\b|state bank/], ['icici', 'ICICI', 'ICICI', /icici/],
+    ['axis', 'Axis', 'Axis', /axis/], ['kotak', 'Kotak', 'Kotak', /kotak/], ['other', 'Another bank', 'कोई और बैंक', /other|another|और/]] }
 ];
+// The questions that apply right now, given the answers so far.
+const QS = () => Q.filter((q) => !q.when || q.when(A));
 let A = {};
+// Drop answers to follow-up questions that no longer apply (e.g. they changed Travel to Fuel).
+function prune() { for (const q of Q) if (q.when && !q.when(A)) delete A[q.k]; }
 // Progressive disclosure: one question at a time. Answered ones fold into a "your profile" strip (tap to change);
 // the current one is large, with 3 to 5 options to tap; the rest stay hidden until she gets there.
 function paintQ() {
-  const hi = HI(), i = Q.findIndex((x) => !A[x.k]), done = Q.filter((x) => A[x.k]);
+  const hi = HI(), QQ = QS(), i = QQ.findIndex((x) => !A[x.k]), done = QQ.filter((x) => A[x.k]);
   const opt = (q) => q.opts.find((o) => o[0] === A[q.k]);
   const strip = done.length ? `<div class="prof"><span class="pl">${hi ? 'आपकी प्रोफ़ाइल' : 'Your profile'}</span>${done.map((q) =>
     `<button type="button" class="pchip" data-undo="${q.k}" title="Change"${hi ? ' lang="hi"' : ''}>${esc(hi ? opt(q)[2] : opt(q)[1])} <span aria-hidden="true">✎</span></button>`).join('')}</div>` : '';
   const cur = i < 0 ? `<div class="bq now done"><p>${hi ? 'बस! आपकी शॉर्टलिस्ट तैयार है।' : "That's everything. Your shortlist is ready."}</p></div>`
-    : `<div class="bq now"><p class="qn">${hi ? 'सवाल' : 'Question'} ${i + 1} ${hi ? 'में से' : 'of'} ${Q.length}</p><p class="qq"${hi ? ' lang="hi"' : ''}>${esc(hi ? Q[i].hi : Q[i].q)}</p>
+    : `<div class="bq now"><p class="qn">${hi ? 'सवाल' : 'Question'} ${i + 1} ${hi ? 'में से' : 'of'} ${QQ.length}</p><p class="qq"${hi ? ' lang="hi"' : ''}>${esc(hi ? QQ[i].hi : QQ[i].q)}</p>
       <p class="say">${inCall() ? (hi ? '🎙 बोलिए, या नीचे टैप करें' : '🎙 Say it, or tap below') : (hi ? 'अपर्णा से बोलकर बताइए, या टैप करें' : 'Tell Aparna, or tap')}</p><div class="chips">` +
-      Q[i].opts.map((o) => `<button type="button" data-k="${Q[i].k}" data-v="${o[0]}"${hi ? ' lang="hi"' : ''}>${esc(hi ? o[2] : o[1])}</button>`).join('') + '</div></div>';
-  $('b-qs').innerHTML = strip + cur + `<div class="dots">${Q.map((q, j) => `<span class="${A[q.k] ? 'd' : j === i ? 'c' : ''}"></span>`).join('')}</div>`;
+      QQ[i].opts.map((o) => `<button type="button" data-k="${QQ[i].k}" data-v="${o[0]}"${hi ? ' lang="hi"' : ''}>${esc(hi ? o[2] : o[1])}</button>`).join('') + '</div></div>';
+  $('b-qs').innerHTML = strip + cur + `<div class="dots">${QQ.map((q, j) => `<span class="${A[q.k] ? 'd' : j === i ? 'c' : ''}"></span>`).join('')}</div>`;
   const n = done.length, left = shortlist().pool;
   $('b-count').innerHTML = n ? `<b>${left}</b> of ${CARDS.length} cards fit so far` : `${CARDS.length} cards to choose from`;
   $('b-show').disabled = n < 3;
   $('b-show').classList.toggle('ready', i < 0);
 }
 $('b-qs').addEventListener('click', (e) => {
-  const u = e.target.closest('button[data-undo]'); if (u) { delete A[u.dataset.undo]; paintQ(); return; }
+  const u = e.target.closest('button[data-undo]'); if (u) { delete A[u.dataset.undo]; prune(); paintQ(); return; }
   const b = e.target.closest('button[data-k]'); if (!b) return;
-  A[b.dataset.k] = b.dataset.v; paintQ();
+  A[b.dataset.k] = b.dataset.v; prune(); paintQ();
   document.dispatchEvent(new CustomEvent('cc-answer', { detail: { k: b.dataset.k, label: b.textContent.trim() } }));  // Aparna's chat hears page taps
   // Tapping works, but talking is faster: offer it once.
   if (!inCall() && window.ccNudge) window.ccNudge('tap', "Quicker to just tell me. I'll ask the rest and you answer out loud.",
@@ -174,16 +202,16 @@ function amount(t) {
 function band(n) { return n < 10000 ? '10000' : n <= 25000 ? '20000' : n <= 50000 ? '40000' : '80000'; }
 // Fill answers from what the caller said: the question being asked first, then anything they volunteered.
 function hear(said) {
-  const t = said.toLowerCase(), active = Q.find((x) => !A[x.k]); let changed = false;
-  for (const q of Q) {
+  const t = said.toLowerCase(), active = QS().find((x) => !A[x.k]); let changed = false;
+  for (const q of QS()) {
     if (A[q.k]) continue;
     // Loose words like "no" only answer the question being asked; spend type and amount can be volunteered any time.
-    if (q !== active && q.k !== 'spend' && q.k !== 'monthly') continue;
+    if (q !== active && !['spend', 'monthly', 'brand', 'pump', 'loyal'].includes(q.k)) continue;
     if (q.k === 'monthly') { const n = amount(t); if (n) { A.monthly = band(n); changed = true; } continue; }
-    const hit = q.opts.find((o) => o[3] && o[3].test(t));
+    const hit = q.opts.find((o) => o[3] && o[3].test(t) && (q === active || !['none', 'any'].includes(o[0])));
     if (hit) { A[q.k] = hit[0]; changed = true; }
   }
-  if (changed) paintQ();
+  if (changed) { prune(); paintQ(); }
 }
 
 // Score every card against the answers. Only what the bank states is used; eligibility is never guessed.
@@ -191,46 +219,100 @@ const PRIMARY = { shopping: ['shopping', 'cashback'], food: ['dining & entertain
 const WORDS = { shopping: /amazon|flipkart|myntra|online|shopping/, food: /swiggy|zomato|dining|food|restaurant/, fuel: /fuel|indianoil|bpcl|hpcl|petrol/,
   travel: /lounge|air|miles|travel|hotel|flight|forex/, everyday: /upi|bill|utility|grocer|everyday/ };
 const LABEL = { shopping: 'online shopping', food: 'food delivery and dining', fuel: 'fuel', travel: 'travel', everyday: 'UPI and bills' };
+// Brand, pump and loyalty answers point at co-branded cards, matched on the card's name or its stated rewards.
+const BRAND = { amazon: /amazon/, flipkart: /flipkart/, swiggy: /swiggy/, tataneu: /tata neu|bigbasket/, phonepe: /phonepe/, gpay: /google pay/,
+  airtel: /airtel/, irctc: /irctc/, iocl: /indianoil|indian oil/, bpcl: /bpcl|bharat petroleum/, hpcl: /hpcl|hindustan petroleum/,
+  indigo: /indigo/, spicejet: /spicejet/, marriott: /marriott|bonvoy/ };
+const BRANDL = { amazon: 'Amazon', flipkart: 'Flipkart', swiggy: 'Swiggy', tataneu: 'Tata Neu and BigBasket', phonepe: 'PhonePe', gpay: 'Google Pay',
+  airtel: 'Airtel', irctc: 'IRCTC', iocl: 'IndianOil pumps', bpcl: 'BPCL pumps', hpcl: 'HP pumps', indigo: 'IndiGo', spicejet: 'SpiceJet', marriott: 'Marriott hotels' };
+const BANKL = { hdfc: 'HDFC Bank', sbi: 'SBI', icici: 'ICICI Bank', axis: 'Axis Bank', kotak: 'Kotak' };
+const CASHY = /statement|cash|amazon pay|payzapp|wallet/i;
+
+// Score every card against the answers. Only what the bank states is used; eligibility is never guessed.
+// Each reason shown to the customer names the question that produced it, so a pick can be audited back to answers.
 function shortlist() {
   const yearly = A.monthly ? +A.monthly * 12 : null;
   const scored = [];
   for (const c of CARDS) {
-    const t = text(c), fee = c.annual_fee_inr ?? 0, why = [];
-    let s = 0;
+    const t = text(c), nm = c.name.toLowerCase(), fee = c.annual_fee_inr ?? 0, why = [], rv = c.reward_value || {};
+    let s = 0, fit = false;
+    if (c.unconfirmed) continue;                                   // never recommend a card we can't confirm is still sold
     if (c.invite_only && A.fee !== 'premium') continue;
-    if (c.unconfirmed) continue; // never recommend a card we can't confirm is still sold
-    if (A.spend) {
-      const cats = PRIMARY[A.spend];
-      if (c.category === cats[0]) { s += 4; why.push(`Built for ${LABEL[A.spend]}`); }
-      else if (cats.includes(c.category)) s += 2;
-      if (WORDS[A.spend].test(t)) { s += 2; if (!why.length) why.push(`Rewards ${LABEL[A.spend]}`); }
-      if (s === 0) continue;
+    // A2 / A2b / B2: a co-brand match is the strongest signal we have
+    for (const k of ['brand', 'pump', 'loyal']) {
+      const v = A[k]; if (!v || !BRAND[v]) continue;
+      if (BRAND[v].test(nm)) { s += 7; fit = true; why.push(`Made for ${BRANDL[v]}: extra rewards there`); }
+      else if (BRAND[v].test(t)) { s += 3; fit = true; why.push(`Extra rewards on ${BRANDL[v]}`); }
     }
+    // A1: the main spending category
+    if (A.spend) {
+      const cats = PRIMARY[A.spend]; let m = 0;
+      if (c.category === cats[0]) { m += 4; why.push(`Built for ${LABEL[A.spend]}`); }
+      else if (cats.includes(c.category)) m += 2;
+      if (WORDS[A.spend].test(t)) { m += 2; if (!why.length) why.push(`Rewards ${LABEL[A.spend]}`); }
+      s += m; if (m) fit = true;
+      if (!fit) continue;
+    }
+    // C1: the yearly fee
     const waived = c.fee_waiver_spend_inr && yearly && yearly >= c.fee_waiver_spend_inr;
     if (A.fee === 'free') {
       if (fee > 0 && !waived) continue;
-      why.push(fee === 0 ? 'No annual fee' : `Fee ${rs(fee)} waived: you'd spend about ${amt(yearly)} a year, above the ${amt(c.fee_waiver_spend_inr)} needed`);
+      why.push(fee === 0 ? 'No annual fee' : `Fee ${rs(fee)} waived at your spend (about ${amt(yearly)} a year)`);
       s += fee === 0 ? 2 : 1;
     } else if (A.fee === 'payback') {
       if (fee > 5000) continue;
-      if (waived) { s += 2; why.push(`Fee ${rs(fee)} waived on your spend (about ${amt(yearly)} a year)`); }
+      if (waived) { s += 2; why.push(`Fee ${rs(fee)} waived at your spend`); }
       else if (fee === 0) { s += 1; why.push('No annual fee'); }
       else s += fee <= 1000 ? 1 : 0;
     } else if (A.fee === 'premium') {
-      if (fee >= 2500 || /lounge/.test(t)) { s += 2; } else s -= 1;
+      if (fee >= 2500 || /lounge/.test(t)) s += 2; else s -= 1;
       if (fee >= 10000) why.push('Premium card with top-tier perks');
     }
-    if (A.travel === 'abroad') { if (/international|forex|global/.test(t) || c.forex_markup_pct) { s += 2; why.push('Perks for travel abroad'); } }
-    else if (A.travel === 'india') { if (/lounge/.test(t) || c.lounges) { s += 1; } }
-    else if (A.travel === 'rarely' && A.spend !== 'travel' && c.category === 'travel') s -= 3;
-    if (A.must === 'upi') { if (!c.upi) continue; why.push('Works on UPI (RuPay)'); s += 1; }
-    if (A.must === 'lounge') { if (!(c.lounges || /lounge/.test(t))) continue; why.push(c.lounges ? `Airport lounges: ${c.lounges} a year` : 'Airport lounge access'); s += 1; }
-    scored.push({ c, s, why: [...new Set(why)].slice(0, 3) });
+    // A3: what the rewards are worth to this person in a year, after the fee (base rate only, so it's a floor)
+    if (yearly && rv.base_pct) {
+      const back = Math.round(yearly * rv.base_pct / 100), net = back - (waived ? 0 : fee);
+      s += Math.max(-3, Math.min(4, net / 1500));
+      if (back >= 500) why.push(`At least about ${rs(back)} back a year at your spend${!waived && fee ? `, before the ${rs(fee)} fee` : ''}`);
+    }
+    // B1 / B3: travel
+    if (A.travel === 'abroad') { if (/international|forex|global|foreign/.test(t) || c.forex_markup_pct != null) { s += 2; why.push('Perks for travel abroad'); } }
+    else if (A.travel === 'india') { if (/lounge/.test(t) || c.lounges) { s += 1; why.push('Airport lounge access'); } }
+    else if (A.travel === 'rarely' && c.category === 'travel' && !fit) s -= 3;
+    if (A.forex === 'yes') { if (c.forex_markup_pct != null && c.forex_markup_pct <= 2) { s += 3; why.push(`Low forex markup: ${c.forex_markup_pct}%`); } else if (/low forex|zero forex|forex/.test(t)) s += 1; }
+    // A4: UPI needs a RuPay card
+    // Our data marks UPI (RuPay) reliably only where the bank says so, so this boosts rather than filters out.
+    if (A.upi === 'yes') { if (c.upi || /rupay|\bupi\b|google pay/.test(t)) { s += 3; why.push('Works on UPI (RuPay)'); } }
+    // C2: cashback or points
+    if (A.style === 'cash') { if (rv.base_via && CASHY.test(rv.base_via)) { s += 1.5; why.push('Simple cashback, no points to manage'); } else if (!rv.base_pct) s -= 1; }
+    else if (A.style === 'points') { if (/miles|points|edge|neucoins|reward points/.test(t)) s += 1; }
+    // D1: first card, or one more
+    if (A.have === 'first') { if (fee > 2500 && !waived) s -= 2; else if (fee <= 1000) { s += 1; why.push('Easy first card: low or no fee'); } }
+    else if (A.have && A.have === c.bank) s -= 0.5;                // a second card from another bank spreads your options
+    // D2: a tie-breaker only, never a push
+    if (A.salary && A.salary === c.bank) { s += 0.75; why.push(`You already bank with ${BANKL[c.bank]}, which can make applying simpler`); }
+    scored.push({ c, s, why: [...new Set(why)].slice(0, 4) });
   }
   scored.sort((a, b) => b.s - a.s || (a.c.annual_fee_inr ?? 0) - (b.c.annual_fee_inr ?? 0));
   const top = []; const perBank = {};
   for (const x of scored) { if (top.length >= 6) break; if ((perBank[x.c.bank] = (perBank[x.c.bank] || 0) + 1) > 2) continue; top.push(x); }
   return { pool: scored.length, top };
+}
+
+// A one-line playback of the answers, so the customer can catch a mistake before the result.
+function recap() {
+  const L = (k) => { const q = Q.find((x) => x.k === k), o = q && q.opts.find((x) => x[0] === A[k]); return o ? o[1] : null; };
+  const bits = [];
+  if (A.spend) bits.push('mostly ' + LABEL[A.spend]);
+  if (A.brand && A.brand !== 'none') bits.push('you use ' + L('brand') + ' a lot');
+  if (A.pump && A.pump !== 'any') bits.push('you fill up at ' + L('pump'));
+  if (A.monthly) bits.push(L('monthly').replace('Under ', 'under ').replace('Above ', 'over ') + ' a month on cards');
+  if (A.fee) bits.push({ free: 'no yearly fee', payback: 'a fee is fine if it pays for itself', premium: 'happy to pay for premium perks' }[A.fee]);
+  if (A.travel && A.travel !== 'rarely') bits.push(A.travel === 'abroad' ? 'you fly abroad too' : 'you fly within India');
+  if (A.loyal && A.loyal !== 'none') bits.push('you stick with ' + L('loyal'));
+  if (A.upi === 'yes') bits.push('it must work on UPI');
+  if (A.style && A.style !== 'either') bits.push(A.style === 'cash' ? 'simple cashback' : 'points and miles are fine');
+  if (A.have) bits.push(A.have === 'first' ? 'this is your first card' : 'you already have a card');
+  return bits.length ? 'So: ' + bits.join(', ') + '.' : '';
 }
 
 function showShortlist(thenTalk) {
@@ -258,7 +340,7 @@ $('sl-close').addEventListener('click', () => { $('sl').hidden = true; document.
 $('sl-talk').addEventListener('click', () => { const { top } = shortlist(); if (top.length && !inCall()) talkShortlist(top); });
 
 function answersText() {
-  return Q.filter((q) => A[q.k]).map((q) => q.q.replace('?', '') + ': ' + q.opts.find((o) => o[0] === A[q.k])[1]).join('; ');
+  return QS().filter((q) => A[q.k]).map((q) => q.id + ' ' + q.q.replace('?', '') + ': ' + q.opts.find((o) => o[0] === A[q.k])[1]).join('; ');
 }
 function talkShortlist(top) {
   const first = top[0].c, hi = HI();
@@ -283,8 +365,8 @@ $('b-talk').addEventListener('click', () => {
   const hi = HI();
   startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
     vars: { entry_source: 'find', answers: answersText() },
-    greet: hi ? `नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। आपका अगला कार्ड चुनने में मैं मदद करूँगी। बस कुछ छोटे सवाल, बोलकर या टैप करके जवाब दें। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
-      : `Hi, I'm Aparna, your AI card guide. I'll help you choose your next card. Just a few quick questions; talk or tap, whatever's easier. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
+    greet: hi ? `नमस्ते, मैं अपर्णा हूँ, Card Compare पर आपकी AI कार्ड गाइड। हमारे बारे में: हम बैंक नहीं हैं, और कोई बैंक हमें अपना कार्ड बेचने के पैसे नहीं देता। हमने हर कार्ड की फ़ीस और रिवॉर्ड्स सीधे बैंक की वेबसाइट से पढ़े हैं। मैं आपके ख़र्च के बारे में कुछ छोटे सवाल पूछूँगी, फिर बताऊँगी कि कौन सा कार्ड आपको सबसे ज़्यादा पैसे वापस देगा, रुपयों में। बस दो मिनट लगेंगे। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
+      : `Hi, I'm Aparna, your AI card guide here on Card Compare. Quick bit about us: we're not a bank, and no bank pays us to push their card. We've read the fees and rewards of every card here straight from each bank's own website, so you don't have to. I'll ask a few quick questions about how you spend, then tell you which card puts the most money back in your pocket, in rupees, not jargon. It takes about two minutes. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
     onTranscript: (role, said) => { if (role === 'user') hear(said); else if (HANDOFF.test(said)) setTimeout(handoff, 2500); },
     onEnd: () => { if (interviewing) { interviewing = false; if (Object.keys(A).length >= 3) showShortlist(false); } } });
 });
@@ -297,8 +379,8 @@ window.ccHear = hear;
 
 // What Aparna's chat (chat.js) needs from this journey: the questions, the answers so far, the shortlist.
 window.ccFind = {
-  Q, answers: () => A, set: (k, v) => { A[k] = v; paintQ(); }, hear, shortlist, showShortlist, answersText,
-  next: () => Q.find((q) => !A[q.k]) || null, done: () => Q.every((q) => A[q.k]),
+  Q, answers: () => A, set: (k, v) => { A[k] = v; prune(); paintQ(); }, hear, shortlist, showShortlist, answersText,
+  next: () => QS().find((q) => !A[q.k]) || null, done: () => QS().every((q) => A[q.k]), recap,
   shortlistVar: (top) => top.map((x, i) => `${i + 1}. ${facts(x.c)}. Why it fits: ${x.why.join(', ') || 'matches the answers'}`).join(' | '),
   reset: () => { A = {}; paintQ(); }
 };
