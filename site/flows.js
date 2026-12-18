@@ -272,7 +272,7 @@ function shortlist() {
     if (yearly && rv.base_pct) {
       const back = Math.round(yearly * rv.base_pct / 100), net = back - (waived ? 0 : fee);
       s += Math.max(-3, Math.min(4, net / 1500));
-      if (back >= 500) why.push(`At least about ${rs(back)} back a year at your spend${!waived && fee ? `, before the ${rs(fee)} fee` : ''}`);
+      if (back >= 500) why.push(`About ${rs(back)} a year from the base rate alone${!waived && fee ? `, before the ${rs(fee)} fee` : ''}; bonus categories add more`);
     }
     // B1 / B3: travel
     if (A.travel === 'abroad') { if (/international|forex|global|foreign/.test(t) || c.forex_markup_pct != null) { s += 2; why.push('Perks for travel abroad'); } }
