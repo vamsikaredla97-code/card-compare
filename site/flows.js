@@ -281,7 +281,7 @@ function shortlist() {
     if (A.forex === 'yes') { if (c.forex_markup_pct != null && c.forex_markup_pct <= 2) { s += 3; why.push(`Low forex markup: ${c.forex_markup_pct}%`); } else if (/low forex|zero forex|forex/.test(t)) s += 1; }
     // A4: UPI needs a RuPay card
     // Our data marks UPI (RuPay) reliably only where the bank says so, so this boosts rather than filters out.
-    if (A.upi === 'yes') { if (c.upi || /rupay|\bupi\b|google pay/.test(t)) { s += 3; why.push('Works on UPI (RuPay)'); } }
+    if (A.upi === 'yes') { if (c.upi || /rupay|\bupi\b/.test(t) || /google pay flex/.test(nm)) { s += 3; why.push('Works on UPI (RuPay)'); } }
     // C2: cashback or points
     if (A.style === 'cash') { if (rv.base_via && CASHY.test(rv.base_via)) { s += 1.5; why.push('Simple cashback, no points to manage'); } else if (!rv.base_pct) s -= 1; }
     else if (A.style === 'points') { if (/miles|points|edge|neucoins|reward points/.test(t)) s += 1; }
