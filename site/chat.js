@@ -58,7 +58,7 @@ function bold(text, found) {
   return h.replace(/\n/g, '<br>');
 }
 function greeting() {
-  if (mode === 'find') return `Hi, I'm Aparna, your AI card guide! We're not a bank, and no bank pays us, so I'll just tell you which card pays you the most. We've read every card's fees and rewards straight from the banks' own websites. A few quick questions, about two minutes. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
+  if (mode === 'find') return `Hi, I'm Aparna, your AI card guide! I'll tell you which card pays you the most. We've read every card's fees and rewards straight from the banks' own websites. A few quick questions, about two minutes. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
   return GREET;
 }
 async function connectLive(vars, greet) {
