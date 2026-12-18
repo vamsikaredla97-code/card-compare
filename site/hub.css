@@ -248,3 +248,5 @@ th, td { padding-top: var(--s4); padding-bottom: var(--s4); }
 .spendbox input { width: 9rem; padding: .35rem .5rem; border: 1px solid var(--line, #d0d5dd); font: inherit; }
 .cvt small { color: var(--muted); }
 .cvt small.chk { color: #7a4300; }
+
+.cm.guided{font-size:12px;color:#7a4300;background:#fff4e5;border:1px solid #f0b46a;padding:6px 10px;margin:6px 0}

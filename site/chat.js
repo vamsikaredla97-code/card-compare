@@ -73,7 +73,12 @@ async function connectLive(vars, greet) {
     });
     liveState = 'on'; console.log('[chat] live Aparna connected');
     live.waitForDisconnect && live.waitForDisconnect().then(() => { live = null; liveState = 'off'; });
-  } catch (e) { console.warn('[chat] live Aparna unavailable, using the on-page script', e); live = null; liveState = 'failed'; }
+  } catch (e) {
+    console.warn('[chat] live Aparna unavailable, using the on-page script', e); live = null; liveState = 'failed';
+    // Be upfront: typed replies are now the guided script, not the live AI. Voice is the live Aparna.
+    if (!window.__ccGuidedNote) { window.__ccGuidedNote = 1; const n = document.createElement('p'); n.className = 'cm note guided';
+      n.innerHTML = 'Typed chat is in <b>guided mode</b> right now. To talk to the live AI Aparna, press <b>🎙</b>.'; $('ch-log').appendChild(n); }
+  }
 }
 let lastGreet = '';
 function onAparna(text) {
