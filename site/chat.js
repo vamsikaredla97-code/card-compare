@@ -1,9 +1,11 @@
 // "I know what I want, let me compare": Aparna pops up as a chat, asks which card the customer has in mind,
 // and builds the comparison on the page from the conversation.
 //
-// For now the chat is scripted on the page (it recognises card names from the card data, so it can't invent one).
-// The real Sarvam Aparna will take over the replies later; the mic already hands over to her voice with the same picks.
-import { startCall } from '/call.js';
+// The replies come from the real Aparna on Sarvam (a text chat with the same agent as the voice call).
+// The page listens to the conversation: any card named by the customer or by Aparna, written as in our data,
+// goes onto the comparison canvas, so the screen follows the chat. If the chat can't connect, a scripted
+// fallback (below) keeps the journey working on the page's own data.
+import { startCall, startChat } from '/call.js';
 
 const CARDS = window.CC_CARDS || [];
 const $ = (id) => document.getElementById(id);
@@ -15,6 +17,7 @@ const all = (c) => (c.name + ' ' + c.rewards.join(' ') + ' ' + c.benefits.join('
 const FINE = { English: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', Hindi: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।' };
 
 let picks = [], stage = 'ask', focus = null, opened = false;
+let live = null, liveState = 'off', typing = null;  // liveState: off | connecting | on | failed
 
 // ---------- Recognising cards in what people type ----------
 const STOP = new Set(['credit', 'card', 'cards', 'bank', 'the', 'a', 'an', 'and', 'with', 'one', 'my', 'i', 'have', 'want', 'in', 'mind', 'of', 'for', 'me', 'is', 'it', 'to', 'compare', 'vs', 'versus', 'or', 'also', 'plus', 'wala', 'vala', 'ka', 'ki', 'ke', 'hai']);
@@ -35,6 +38,56 @@ function findCards(text) {
   return best.length === 1 && top >= 2 ? { one: best[0].c } : { hits: scored.slice(0, 4).map((x) => x.c) };
 }
 
+// ---------- Live Aparna (Sarvam chat) ----------
+const GREET = "Hi! I'm Aparna. Tell me which card you have in mind, and I'll compare it for you.";
+const norm = (t) => t.toLowerCase().replace(/®|™/g, '').replace(/[^a-z0-9+ ]/g, ' ').replace(/\s+/g, ' ').trim();
+const NAMES = CARDS.map((c) => {
+  const full = norm(c.name), core = norm(c.name.replace(/credit card/i, ''));
+  return { c, keys: [full, core.length >= 8 ? core : null].filter(Boolean) };
+}).sort((a, b) => b.keys[0].length - a.keys[0].length);
+function cardsIn(text) {            // full card names Aparna (or the customer) wrote, longest first
+  let t = ' ' + norm(text) + ' '; const out = [];
+  for (const { c, keys } of NAMES) for (const k of keys) if (t.includes(' ' + k + ' ')) { out.push(c); t = t.split(' ' + k + ' ').join(' | '); break; }
+  return out;
+}
+function bold(text, found) {
+  let h = esc(text);
+  for (const c of found) h = h.replace(new RegExp(esc(c.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), (m) => '<b>' + m + '</b>');
+  return h.replace(/\n/g, '<br>');
+}
+async function connectLive() {
+  if (liveState !== 'off') return;
+  liveState = 'connecting';
+  try {
+    live = await startChat({
+      lang: localStorage.getItem('cc_lang') || 'English', greet: GREET,
+      vars: { entry_source: 'compare', compare_list: picks.map((c) => c.name).join('; ') || 'none' },
+      onText: onAparna
+    });
+    liveState = 'on'; console.log('[chat] live Aparna connected');
+    live.waitForDisconnect && live.waitForDisconnect().then(() => { live = null; liveState = 'off'; });
+  } catch (e) { console.warn('[chat] live Aparna unavailable, using the on-page script', e); live = null; liveState = 'failed'; }
+}
+function onAparna(text) {
+  if (norm(text) === norm(GREET)) return;            // the greeting is already on screen
+  if (typing) { typing.remove(); typing = null; }
+  const found = cardsIn(text), added = [];
+  for (const c of found) if (picks.length < 3 && !picks.some((p) => p.id === c.id)) { picks.push(c); added.push(c); }
+  if (added.length) paint();
+  msg('ap', bold(text, found), added.map(tile).join(''));
+  chips(picks.length >= 2 ? [['Which has the lowest fee?', 'Lowest fee'], ['Which gives better rewards for how I spend?', 'Rewards on my spending'], ['Which is better for travel?', 'Travel perks'], ['__voice', '🎙 Talk it through']]
+    : picks.length === 1 ? [['Pick the closest options from other banks for me', 'You pick the closest ones'], ['__voice', '🎙 Talk it through']] : []);
+}
+async function sendLive(text, shown) {
+  msg('me', esc(shown || text));
+  const mine = findCards(text);              // what the customer named goes on the canvas straight away
+  if (mine.one && picks.length < 3 && !picks.some((p) => p.id === mine.one.id)) { picks.push(mine.one); paint(); }
+  if (typing) typing.remove();
+  typing = msg('ap typing', '<span class="dots3"><i></i><i></i><i></i></span>');
+  try { await live.sendText(text); }
+  catch (e) { console.warn(e); typing.remove(); typing = null; live = null; liveState = 'failed'; return handle(text, shown, true); }
+}
+
 // ---------- Chat window ----------
 function msg(who, html, extra) {
   const d = document.createElement('div');
@@ -53,7 +106,8 @@ export function openChat() {
   $('chat').hidden = false; document.body.classList.add('chat-on');
   if (opened) { $('ch-in').focus(); return; }
   opened = true;
-  say("Hi! I'm Aparna. Tell me which card you have in mind, and I'll compare it for you.", '', 500).then(() => {
+  connectLive();
+  say(GREET, '', 500).then(() => {
     chips([['hdfc millennia', 'HDFC Millennia'], ['axis ace', 'Axis ACE'], ['amazon pay icici', 'Amazon Pay ICICI'], ['sbi cashback', 'SBI Cashback']]);
     $('ch-in').focus();
   });
@@ -133,10 +187,13 @@ async function afterVerdict() {
 }
 
 // ---------- Input ----------
-async function handle(text, fromChip) {
+async function handle(text, fromChip, echoed) {
   text = text.trim(); if (!text) return;
   $('ch-chips').innerHTML = '';
-  msg('me', esc(fromChip || text));
+  if (text === '__voice') { msg('me', esc(fromChip || text)); return talk(); }
+  if (liveState === 'connecting') await new Promise((r) => { const w = setInterval(() => { if (liveState !== 'connecting') { clearInterval(w); r(); } }, 150); });
+  if (live && liveState === 'on' && !echoed) return sendLive(text, fromChip);
+  if (!echoed) msg('me', esc(fromChip || text));
   const t = text.toLowerCase();
   if (text === '__rivals' || /you pick|suggest|closest|alternative|aap (hi )?(bata|chun)|koi bhi/.test(t)) { if (!picks.length) return say('First tell me one card you have in mind.'); return addRivals(); }
   if (text === '__another') return say('Sure, which one?');
@@ -162,7 +219,7 @@ $('ch-form').addEventListener('submit', (e) => { e.preventDefault(); const v = $
 $('ch-chips').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const v = b.dataset.v;
-  if (v.startsWith('#')) { const c = CARDS.find((x) => x.id === v.slice(1)); $('ch-chips').innerHTML = ''; msg('me', esc(c.name)); return addCard(c); }
+  if (v.startsWith('#')) { const c = CARDS.find((x) => x.id === v.slice(1)); $('ch-chips').innerHTML = ''; if (live) return sendLive(c.name); msg('me', esc(c.name)); return addCard(c); }
   handle(v, b.textContent);
 });
 $('ch-close').addEventListener('click', closeChat);
@@ -201,7 +258,9 @@ function paint() {
 $('cv-table').addEventListener('click', (e) => {
   const b = e.target.closest('[data-rm]'); if (!b) return;
   const c = picks.find((p) => p.id === b.dataset.rm); picks = picks.filter((p) => p !== c); paint();
-  openChat(); say(`Removed the ${esc(c.name)}. Which card should take its place?`);
+  openChat();
+  if (live) { live.sendText(`I removed the ${c.name} from my comparison. The cards on my screen now: ${picks.map((p) => p.name).join(', ') || 'none'}.`).catch(() => {}); typing = msg('ap typing', '<span class="dots3"><i></i><i></i><i></i></span>'); }
+  else say(`Removed the ${esc(c.name)}. Which card should take its place?`);
 });
 
 // Opening the "compare" journey opens the chat.

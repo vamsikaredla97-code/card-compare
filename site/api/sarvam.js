@@ -11,7 +11,7 @@
 const ORG = '01a27b51-040c-75f2-8996-6869a7cd893f';
 const WORKSPACE = '01a27b51-0411-7351-9fd5-83ff2cb37ca5';
 // Exactly one agent: Aparna, Card Compare's advisor. Empty until she is created in Sarvam, so every request is refused.
-const AGENTS = [].filter(Boolean);
+const AGENTS = ['card-compar-8c831198-fdce'];
 const ALLOWED_PATHS = AGENTS.map((a) => `orgs/${ORG}/workspaces/${WORKSPACE}/apps/${a}/url`);
 const RUNTIME = 'https://apps.sarvam.ai/api/app-runtime/';
 const INTERACTION_TYPES = ['call', 'chat'];

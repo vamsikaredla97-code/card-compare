@@ -9,8 +9,8 @@ import { createConversation, BrowserAudioInterface, InteractionType } from 'http
 
 const ORG = '01a27b51-040c-75f2-8996-6869a7cd893f';
 const WORKSPACE = '01a27b51-0411-7351-9fd5-83ff2cb37ca5';
-// Aparna's Sarvam agent id. Empty until the agent is created; the page then says she is being set up.
-export const AGENTS = { compare: '' };
+// Aparna's Sarvam agent id (card-compare-aparna, created 18 Dec 2026).
+export const AGENTS = { compare: 'card-compar-8c831198-fdce' };
 const HINDI_NAME = { Aparna: 'अपर्णा' };
 
 let uid = localStorage.getItem('cc_uid');
@@ -144,3 +144,23 @@ export async function endCall(opts) {
   setTimeout(() => { if (!agent) panel().hidden = true; }, 1500);
 }
 export const inCall = () => !!agent;
+
+// A text chat with the same agent (Sarvam's CHAT interaction): the page sends what the customer types
+// and gets Aparna's replies back through onText. Returns the live conversation, or throws.
+export async function startChat({ vars, greet, lang, onText }) {
+  if (!AGENTS.compare) throw new Error('No agent');
+  const config = {
+    user_identifier_type: 'custom', user_identifier: uid,
+    org_id: ORG, workspace_id: WORKSPACE, app_id: AGENTS.compare,
+    interaction_type: InteractionType.CHAT,
+    agent_variables: vars, initial_bot_message: greet, initial_language_name: lang || 'English'
+  };
+  const a = await createConversation(config, '', {
+    platform: 'browser', baseUrl: '/api/sarvam/',
+    eventCallback: async () => {},
+    textCallback: async (m) => { const t = m && (m.text || m.content); if (t) onText(String(t)); },
+    transcriptCallback: async () => {}
+  });
+  if (!(await a.waitForConnect(8.0))) throw new Error('Could not connect');
+  return a;
+}
