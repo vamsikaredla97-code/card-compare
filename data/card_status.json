@@ -26,6 +26,29 @@
   "CASHBACK SBI Card": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
   "SBI Card ELITE": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
   "SBI Card PRIME": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
-  "SimplySAVE SBI Card": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html"
+  "SimplySAVE SBI Card": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+  "Airtel Axis Bank Credit Card": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+  "Axis Bank ACE Credit Card": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+  "Axis Bank Atlas Credit Card": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+  "Axis Bank Cashback Credit Card": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
+  "Axis Bank MY Zone Easy Credit Card (secured)": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card",
+  "Axis Bank Magnus Credit Card": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+  "Axis Bank Neo Credit Card": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+  "Flipkart Axis Bank Credit Card": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+  "IndianOil Axis Bank Credit Card": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
+  "Scapia Axis Bank Credit Card": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
+  "IndianOil HDFC Bank Credit Card": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+  "Tata Neu Plus HDFC Bank Credit Card": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+  "Kotak Air Credit Card": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+  "Kotak Air+ Credit Card": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+  "Kotak Cashback+ Credit Card": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
+  "Kotak White Reserve Credit Card": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
+  "ICICI Bank Emeralde Credit Card": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
+  "ICICI Bank Platinum Chip Credit Card": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
+  "ICICI Bank Rubyx Credit Card": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card"
+ },
+ "cannot_confirm_on_sale": {
+  "IndianOil Easy Axis Bank Credit Card": "No page for this card on axis.bank.in, and it is not linked from Axis Bank's credit card list (checked 18 Dec 2026).",
+  "SimplySAVE UPI SBI Card": "No product page on sbicard.com; our only source was SBI's terms document (checked 18 Dec 2026)."
  }
 }

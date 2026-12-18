@@ -1,0 +1,1487 @@
+{
+ "run_on": "2026-12-18",
+ "rows": [
+  {
+   "bank": "axis",
+   "name": "Airtel Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 3000,
+     "waiver": 200000
+    },
+    "joining": {
+     "ours": 500,
+     "page": 3000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank ACE Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 499,
+     "waiver": 200000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Atlas Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 5000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Cashback Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 1000,
+     "waiver": 400000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Freecharge Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 250
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Freecharge Plus Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-plus-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-plus-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 350,
+     "waiver": 50000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Horizon Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 10000
+    },
+    "joining": {
+     "ours": 3000,
+     "page": 10000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank MY Zone Easy Credit Card (secured)",
+   "url": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card",
+   "issues": [
+    "joining_fee_differs",
+    "waiver_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500,
+     "waiver": 50000
+    },
+    "joining": {
+     "ours": 0,
+     "page": 500
+    },
+    "waiver": {
+     "ours": null,
+     "page": 50000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Magnus Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 12500,
+     "renew": 12500,
+     "waiver": 2500000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank My Zone Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500
+    },
+    "joining": {
+     "ours": 0,
+     "page": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Neo Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 250
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Pride Platinum Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/pride-platinum-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/pride-platinum-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 0
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Pride Signature Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/pride-signature-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/pride-signature-credit-card",
+   "issues": [
+    "joining_fee_differs",
+    "waiver_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 10000,
+     "waiver": 50000
+    },
+    "joining": {
+     "ours": 0,
+     "page": 10000
+    },
+    "waiver": {
+     "ours": 40000,
+     "page": 50000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Privilege Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 0,
+     "waiver": 500000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Privilege Easy Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/privilege-easy-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/privilege-easy-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 1500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Reserve Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card",
+   "issues": [
+    "joining_fee_differs",
+    "annual_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 0,
+     "renew": 0,
+     "ltf": true
+    },
+    "joining": {
+     "ours": 50000,
+     "page": 0
+    },
+    "annual": {
+     "ours": 50000,
+     "page": 0
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Rewards Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 1000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Select Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 3000,
+     "waiver": 800000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Shoppers Stop Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-shoppers-stop-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-shoppers-stop-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Axis Bank Supermoney RuPay Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/supermoney-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/supermoney-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500
+    },
+    "joining": {
+     "ours": 0,
+     "page": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Fibe Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/fibe-axis-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/fibe-axis-bank-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500
+    },
+    "joining": {
+     "ours": 0,
+     "page": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Flipkart Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 500,
+     "waiver": 350000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Flipkart Axis Bank Super Elite Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 500,
+     "waiver": 200000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Google Pay Flex Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/google-pay-flex-axis-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/google-pay-flex-axis-bank-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 1000
+    },
+    "joining": {
+     "ours": 0,
+     "page": 1000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "IndiGo Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500
+    },
+    "joining": {
+     "ours": 799,
+     "page": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "IndiGo Axis Bank Premium Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-premium-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-premium-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 0
+    },
+    "joining": {
+     "ours": 5000,
+     "page": 0
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "IndianOil Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "IndianOil Axis Bank Premium Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500,
+     "waiver": 30000
+    },
+    "joining": {
+     "ours": 1000,
+     "page": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Kwik Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-kwik-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-kwik-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 3500
+    },
+    "joining": {
+     "ours": 0,
+     "page": 3500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "LIC Axis Bank Platinum Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-platinum-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-platinum-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 0
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "LIC Axis Bank RuPay Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-rupay-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-rupay-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 0
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "LIC Axis Bank Signature Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-signature-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-signature-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500
+    },
+    "joining": {
+     "ours": 0,
+     "page": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Miles and More Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/miles-more-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/miles-more-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 3500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Samsung Axis Bank Infinite Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500,
+     "waiver": 700000
+    },
+    "joining": {
+     "ours": 5000,
+     "page": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Samsung Axis Bank Signature Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-signature-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-signature-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 0,
+     "waiver": 200000
+    },
+    "joining": {
+     "ours": 500,
+     "page": 0
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "Scapia Axis Bank Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 500
+    },
+    "joining": {
+     "ours": 0,
+     "page": 500
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "SpiceJet Axis Bank Voyage Black Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-black-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-black-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 2000
+    }
+   }
+  },
+  {
+   "bank": "axis",
+   "name": "SpiceJet Axis Bank Voyage Credit Card",
+   "url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-credit-card",
+   "http": "200",
+   "final_url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 750
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Diners Club Black METAL HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 10000,
+     "renew": 10000,
+     "join": 10000,
+     "waiver": 800000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Diners Club Privilege HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 1000,
+     "renew": 1000,
+     "join": 1000,
+     "waiver": 300000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Doctor's Regalia HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "renew": 2500,
+     "waiver": 300000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Doctor's Superia HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/doctors-superia-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/doctors-superia-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 1000,
+     "renew": 1000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Freedom HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 500,
+     "renew": 500,
+     "join": 500,
+     "waiver": 50000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "HDFC Bank INFINIA Metal Edition",
+   "url": "https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition",
+   "issues": [
+    "joining_fee_differs",
+    "annual_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 0,
+     "renew": 0,
+     "ltf": true
+    },
+    "joining": {
+     "ours": 12500,
+     "page": 0
+    },
+    "annual": {
+     "ours": 12500,
+     "page": 0
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "HDFC Bank Millennia Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 1000,
+     "renew": 1000,
+     "join": 1000,
+     "waiver": 100000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "HDFC Bank MoneyBack+ Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 500,
+     "renew": 500,
+     "join": 500,
+     "waiver": 50000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "HDFC Bank PIXEL Play Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition",
+   "issues": [
+    "joining_fee_differs",
+    "annual_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 0,
+     "renew": 0,
+     "ltf": true
+    },
+    "joining": {
+     "ours": 500,
+     "page": 0
+    },
+    "annual": {
+     "ours": 500,
+     "page": 0
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "HDFC Bank Regalia Gold Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 2500,
+     "renew": 2500,
+     "join": 2500,
+     "waiver": 400000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "IRCTC HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/irctc-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/irctc-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 500,
+     "join": 500,
+     "renew": 500,
+     "waiver": 150000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "IndianOil HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 500,
+     "join": 500,
+     "renew": 500
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Marriott Bonvoy HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 3000,
+     "renew": 3000,
+     "join": 3000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "PIXEL Go HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 250,
+     "renew": 250,
+     "join": 250,
+     "waiver": 50000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "PhonePe HDFC Bank Ultimo Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 999
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "PhonePe HDFC Bank Uno Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 499
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Regalia Activ HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 2500,
+     "renew": 2500,
+     "join": 2500,
+     "waiver": 300000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Regalia First HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 1000,
+     "join": 1000,
+     "renew": 1000,
+     "waiver": 100000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Shoppers Stop BLACK HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 4500,
+     "renew": 4500,
+     "join": 4500
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Shoppers Stop HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 299,
+     "renew": 299,
+     "join": 299
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Swiggy BLCK HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 1000,
+     "join": 1000,
+     "renew": 1000,
+     "waiver": 200000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Swiggy HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 500,
+     "renew": 500,
+     "join": 500,
+     "waiver": 200000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Swiggy Ornge HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 500,
+     "renew": 500,
+     "join": 500,
+     "waiver": 150000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Tata Neu Infinity HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 1499,
+     "renew": 1499,
+     "join": 1499,
+     "waiver": 300000
+    }
+   }
+  },
+  {
+   "bank": "hdfc",
+   "name": "Tata Neu Plus HDFC Bank Credit Card",
+   "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+   "http": "200",
+   "final_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "both": 499,
+     "renew": 499,
+     "join": 499,
+     "waiver": 100000
+    }
+   }
+  },
+  {
+   "bank": "icici",
+   "name": "Amazon Pay ICICI Bank Credit Card",
+   "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+   "http": "200",
+   "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "icici",
+   "name": "ICICI Bank Coral Credit Card",
+   "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+   "http": "200",
+   "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 500,
+     "waiver": 150000
+    }
+   }
+  },
+  {
+   "bank": "icici",
+   "name": "ICICI Bank Emeralde Credit Card",
+   "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
+   "http": "200",
+   "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 12000,
+     "waiver": 1000000
+    }
+   }
+  },
+  {
+   "bank": "icici",
+   "name": "ICICI Bank HPCL Super Saver Credit Card",
+   "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+   "http": "200",
+   "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 500,
+     "waiver": 150000
+    }
+   }
+  },
+  {
+   "bank": "icici",
+   "name": "ICICI Bank Platinum Chip Credit Card",
+   "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
+   "http": "200",
+   "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "icici",
+   "name": "ICICI Bank Rubyx Credit Card",
+   "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card",
+   "http": "200",
+   "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 3000,
+     "waiver": 300000
+    }
+   }
+  },
+  {
+   "bank": "icici",
+   "name": "ICICI Bank Sapphiro Credit Card",
+   "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
+   "http": "200",
+   "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 6500,
+     "waiver": 600000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "811 Dream Different Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "issues": [
+    "not_card_page"
+   ],
+   "evidence": {}
+  },
+  {
+   "bank": "kotak",
+   "name": "IndianOil Kotak Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "issues": [
+    "not_card_page"
+   ],
+   "evidence": {}
+  },
+  {
+   "bank": "kotak",
+   "name": "Indigo Kotak Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-credit-card.html",
+   "issues": [
+    "waiver_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 1500,
+     "renew": 1500,
+     "waiver": 50000
+    },
+    "waiver": {
+     "ours": null,
+     "page": 50000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "Indigo Kotak Premium Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-xl-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-xl-credit-card.html",
+   "issues": [
+    "waiver_fee_differs",
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {
+     "waiver": 50000
+    },
+    "waiver": {
+     "ours": null,
+     "page": 50000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "Kotak Air Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 999
+    },
+    "joining": {
+     "ours": 0,
+     "page": 999
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "Kotak Air+ Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 3000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "Kotak Air+ Prime Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card.html",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 3000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "Kotak Cashback+ Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 750,
+     "waiver": 200000
+    },
+    "joining": {
+     "ours": 0,
+     "page": 750
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "Kotak Cashback+ Prime Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-prime-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-prime-credit-card.html",
+   "issues": [],
+   "evidence": {
+    "page_fees": {
+     "join": 750
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "Kotak UPI RuPay Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "issues": [
+    "not_card_page"
+   ],
+   "evidence": {}
+  },
+  {
+   "bank": "kotak",
+   "name": "Kotak White Reserve Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "League Platinum Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
+   "issues": [
+    "says_discontinued"
+   ],
+   "evidence": {
+    "discontinued": "ess Credit Card Shopping Credit Card Travel Credit Card Corporate Credit Card Fuel Credit Card View all Credit Cards Related Products Mojo Platinum Credit Card (Discontinued) Discontinued for new applications Earn unlimited 2.5 Mojo p",
+    "page_fees": {
+     "join": 499,
+     "waiver": 50000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "NRI Royale Signature Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/nri-royale-signature-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/nri-royale-signature-card.html",
+   "issues": [
+    "joining_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 1000,
+     "renew": 1000,
+     "waiver": 50000
+    },
+    "joining": {
+     "ours": 0,
+     "page": 1000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "PVR INOX Kotak Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card.html",
+   "issues": [
+    "waiver_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 0,
+     "waiver": 50000
+    },
+    "waiver": {
+     "ours": null,
+     "page": 50000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "White Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html",
+   "issues": [
+    "waiver_fee_differs"
+   ],
+   "evidence": {
+    "page_fees": {
+     "join": 3000,
+     "waiver": 50000
+    },
+    "waiver": {
+     "ours": 500000,
+     "page": 50000
+    }
+   }
+  },
+  {
+   "bank": "kotak",
+   "name": "Zen Credit Card",
+   "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card.html",
+   "http": "200",
+   "final_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card.html",
+   "issues": [
+    "says_discontinued"
+   ],
+   "evidence": {
+    "discontinued": "nly be earned on spends up to ₹40,000 per statement cycle Wallet Load, Fuel, Rent, Online skill based gaming Zen points earnings against these spend categories will be discontinued Kindly note: a. Spends on above categories will not be cons",
+    "page_fees": {
+     "join": 1500,
+     "waiver": 150000
+    }
+   }
+  },
+  {
+   "bank": "sbi",
+   "name": "BPCL SBI Card",
+   "url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html",
+   "http": "200",
+   "final_url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "sbi",
+   "name": "BPCL SBI Card OCTANE",
+   "url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
+   "http": "200",
+   "final_url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "sbi",
+   "name": "CASHBACK SBI Card",
+   "url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+   "http": "200",
+   "final_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "sbi",
+   "name": "SBI Card ELITE",
+   "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
+   "http": "200",
+   "final_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "sbi",
+   "name": "SBI Card PRIME",
+   "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
+   "http": "200",
+   "final_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "sbi",
+   "name": "SimplyCLICK SBI Card",
+   "url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
+   "http": "200",
+   "final_url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
+   "issues": [
+    "name_not_found",
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  },
+  {
+   "bank": "sbi",
+   "name": "SimplySAVE SBI Card",
+   "url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+   "http": "200",
+   "final_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+   "issues": [
+    "fee_not_found_on_page"
+   ],
+   "evidence": {
+    "page_fees": {}
+   }
+  }
+ ]
+}

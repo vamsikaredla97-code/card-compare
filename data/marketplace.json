@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-16",
- "count": 95,
+ "count": 93,
  "note": "Every figure was read on the issuing bank's own website (source_url). null = the bank does not state it there.",
  "cards": [
   {
@@ -10,7 +10,7 @@
    "name": "Airtel Axis Bank Credit Card",
    "joining_fee_inr": 500,
    "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 200000,
    "rewards": [
     "10% cashback on utility bills such as gas and electricity; 25% on Airtel mobile, broadband and DTH"
    ],
@@ -24,10 +24,11 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_ace",
@@ -36,7 +37,7 @@
    "name": "Axis Bank ACE Credit Card",
    "joining_fee_inr": 499,
    "annual_fee_inr": 499,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 200000,
    "rewards": [
     "5% cashback on utility bills and recharges paid via Google Pay",
     "4% cashback on Swiggy, Zomato and Ola",
@@ -53,10 +54,11 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_atlas",
@@ -79,7 +81,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel"
@@ -108,7 +110,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "cashback"
@@ -202,7 +204,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "secured"
@@ -214,7 +216,7 @@
    "name": "Axis Bank Magnus Credit Card",
    "joining_fee_inr": 12500,
    "annual_fee_inr": 12500,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 2500000,
    "rewards": [],
    "benefits": [
     "Choice of voucher worth ₹12,500",
@@ -227,10 +229,11 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "premium"
+   "category": "premium",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_my_zone",
@@ -262,11 +265,12 @@
    "bank": "axis",
    "bank_name": "Axis Bank",
    "name": "Axis Bank Neo Credit Card",
-   "joining_fee_inr": 0,
+   "joining_fee_inr": 250,
    "annual_fee_inr": 0,
    "fee_waiver_spend_inr": null,
    "rewards": [],
    "benefits": [
+    "Joining fee ₹250; lifetime free when applied through select channels, per the bank's page",
     "Lifetime free",
     "₹120 off on Zomato twice a month",
     "10% off on Blinkit and BookMyShow",
@@ -277,10 +281,11 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_pride_platinum",
@@ -312,7 +317,7 @@
    "name": "Axis Bank Pride Signature Credit Card",
    "joining_fee_inr": 0,
    "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 40000,
    "rewards": [],
    "benefits": [
     "Personalised card with shades of tricolour for defence personnel",
@@ -326,7 +331,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/pride-signature-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_privilege",
@@ -335,9 +341,10 @@
    "name": "Axis Bank Privilege Credit Card",
    "joining_fee_inr": 0,
    "annual_fee_inr": 0,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 500000,
    "rewards": [],
    "benefits": [
+    "The bank's page shows a limited-period nil fee on the Visa network; otherwise ₹1,500 a year, reversed on ₹5 lakh spend",
     "12,500 EDGE REWARD Points redeemable against vouchers worth ₹2,500 upon levy of joining fees",
     "Get additional 10,000 EDGE REWARD Points on spends of ₹2.5 lakhs",
     "Buy one get one offer on movie tickets booked via District app. Up to ₹250 off, valid once a month",
@@ -351,7 +358,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_privilege_easy",
@@ -428,7 +436,7 @@
    "name": "Axis Bank Select Credit Card",
    "joining_fee_inr": 3000,
    "annual_fee_inr": 3000,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 800000,
    "rewards": [],
    "benefits": [
     "Get 10,000 EDGE REWARD Points worth ₹2,000 on the activation of the card within 30 days of issuance (not applicable for free cards)",
@@ -442,7 +450,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_shoppers_stop",
@@ -473,7 +482,7 @@
    "bank_name": "Axis Bank",
    "name": "Axis Bank Supermoney RuPay Credit Card",
    "joining_fee_inr": 0,
-   "annual_fee_inr": 500,
+   "annual_fee_inr": 0,
    "fee_waiver_spend_inr": null,
    "rewards": [],
    "benefits": [
@@ -488,7 +497,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/supermoney-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "upi & everyday"
+   "category": "upi & everyday",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_fibe_axis_bank",
@@ -520,7 +530,7 @@
    "name": "Flipkart Axis Bank Credit Card",
    "joining_fee_inr": 500,
    "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 350000,
    "rewards": [],
    "benefits": [
     "Cashback on Flipkart, Myntra and Cleartrip",
@@ -534,10 +544,11 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_flipkart_axis_bank_super_elite",
@@ -653,7 +664,7 @@
    "forex_markup_pct": null,
    "upi": true,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "fuel"
@@ -665,7 +676,7 @@
    "name": "IndianOil Axis Bank Premium Credit Card",
    "joining_fee_inr": 1000,
    "annual_fee_inr": 1000,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 30000,
    "rewards": [],
    "benefits": [
     "Earn 6X EDGE Miles on fuel spends & 2X EDGE Miles on grocery spends",
@@ -679,29 +690,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "fuel"
-  },
-  {
-   "id": "axis_indianoil_easy_axis_bank",
-   "bank": "axis",
-   "bank_name": "Axis Bank",
-   "name": "IndianOil Easy Axis Bank Credit Card",
-   "joining_fee_inr": 0,
-   "annual_fee_inr": 0,
-   "fee_waiver_spend_inr": null,
-   "rewards": [],
-   "benefits": [
-    "Up to 1250 EDGE REWARD Points on 1st Fuel transaction",
-    "4% value back on fuel spends at Indian Oil outlets"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": false,
-   "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
-   "detail": "listing page",
-   "as_of": "2026-12-16",
-   "category": "fuel"
+   "category": "fuel",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_kwik_axis_bank",
@@ -825,7 +815,7 @@
    "name": "Samsung Axis Bank Infinite Credit Card",
    "joining_fee_inr": 5000,
    "annual_fee_inr": 5000,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 700000,
    "rewards": [],
    "benefits": [
     "30,000 EDGE REWARD Points on 3 transactions within 30 days of card issuance",
@@ -838,7 +828,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_samsung_axis_bank_signature",
@@ -847,7 +838,7 @@
    "name": "Samsung Axis Bank Signature Credit Card",
    "joining_fee_inr": 500,
    "annual_fee_inr": 500,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 200000,
    "rewards": [],
    "benefits": [
     "2,500 EDGE REWARD Points on completing 3 transactions within 30 days",
@@ -860,7 +851,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-signature-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "verified": "2026-12-18"
   },
   {
    "id": "axis_scapia",
@@ -883,7 +875,7 @@
    "forex_markup_pct": 0,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.axis.bank.in/cards/credit-card",
+   "source_url": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel"
@@ -1224,7 +1216,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards",
+   "source_url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "fuel"
@@ -1541,7 +1533,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.hdfc.bank.in/credit-cards",
+   "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "shopping"
@@ -1602,7 +1594,7 @@
    "name": "ICICI Bank Emeralde Credit Card",
    "joining_fee_inr": 12000,
    "annual_fee_inr": 12000,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 1000000,
    "rewards": [],
    "benefits": [
     "Super-premium travel and lifestyle benefits"
@@ -1611,10 +1603,11 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.icici.bank.in/personal-banking/blogs/card/credit-card/best-credit-card-in-india",
+   "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "premium"
+   "category": "premium",
+   "verified": "2026-12-18"
   },
   {
    "id": "icici_hpcl_super_saver",
@@ -1654,7 +1647,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.icici.bank.in/personal-banking/blogs/card/credit-card/best-credit-card-in-india",
+   "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "rewards"
@@ -1666,7 +1659,7 @@
    "name": "ICICI Bank Rubyx Credit Card",
    "joining_fee_inr": 3000,
    "annual_fee_inr": 2000,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 300000,
    "rewards": [],
    "benefits": [
     "Travel, movie and golf benefits"
@@ -1675,10 +1668,11 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.icici.bank.in/personal-banking/blogs/card/credit-card/best-credit-card-in-india",
+   "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "verified": "2026-12-18"
   },
   {
    "id": "icici_sapphiro",
@@ -1753,8 +1747,8 @@
    "bank": "kotak",
    "bank_name": "Kotak Mahindra Bank",
    "name": "Indigo Kotak Credit Card",
-   "joining_fee_inr": 0,
-   "annual_fee_inr": 0,
+   "joining_fee_inr": 1500,
+   "annual_fee_inr": 1500,
    "fee_waiver_spend_inr": null,
    "rewards": [],
    "benefits": [
@@ -1769,7 +1763,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-credit-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "verified": "2026-12-18"
   },
   {
    "id": "kotak_indigo_kotak_premium",
@@ -1815,7 +1810,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel"
@@ -1825,7 +1820,7 @@
    "bank": "kotak",
    "bank_name": "Kotak Mahindra Bank",
    "name": "Kotak Air+ Credit Card",
-   "joining_fee_inr": 0,
+   "joining_fee_inr": 3000,
    "annual_fee_inr": 3000,
    "fee_waiver_spend_inr": null,
    "rewards": [],
@@ -1841,10 +1836,11 @@
    "forex_markup_pct": 2,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "verified": "2026-12-18"
   },
   {
    "id": "kotak_kotak_air_prime",
@@ -1877,7 +1873,7 @@
    "name": "Kotak Cashback+ Credit Card",
    "joining_fee_inr": 0,
    "annual_fee_inr": 750,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 200000,
    "rewards": [
     "5% cashback on online food delivery",
     "5% cashback on groceries",
@@ -1894,10 +1890,11 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "verified": "2026-12-18"
   },
   {
    "id": "kotak_kotak_cashback_prime",
@@ -1970,7 +1967,7 @@
    "forex_markup_pct": null,
    "upi": false,
    "invite_only": false,
-   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "premium"
@@ -1980,11 +1977,12 @@
    "bank": "kotak",
    "bank_name": "Kotak Mahindra Bank",
    "name": "League Platinum Credit Card",
-   "joining_fee_inr": 0,
-   "annual_fee_inr": 0,
+   "joining_fee_inr": 499,
+   "annual_fee_inr": 499,
    "fee_waiver_spend_inr": 50000,
    "rewards": [],
    "benefits": [
+    "The bank's page shows the fee as ₹499/Nil: nil for some customers",
     "Get 4 free PVR tickets or 10,000 Reward Points on spends of Rs.1,25,000 every 6 months",
     "Earn up to 8 Reward Points on every Rs. 150 spent across all categories",
     "Enjoy Annual Fee waiver on annual retail spends of Rs.50,000"
@@ -1996,7 +1994,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "verified": "2026-12-18"
   },
   {
    "id": "kotak_nri_royale_signature",
@@ -2005,7 +2004,7 @@
    "name": "NRI Royale Signature Credit Card",
    "joining_fee_inr": 0,
    "annual_fee_inr": 1000,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 50000,
    "rewards": [],
    "benefits": [
     "2 rewards on spends outside India where 1 reward point = Re 1/",
@@ -2020,7 +2019,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/nri-royale-signature-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "verified": "2026-12-18"
   },
   {
    "id": "kotak_pvr_inox_kotak",
@@ -2052,7 +2052,7 @@
    "name": "White Credit Card",
    "joining_fee_inr": 3000,
    "annual_fee_inr": 3000,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 500000,
    "rewards": [],
    "benefits": [
     "Earn vouchers that can be redeemed on premium brands on meeting spend milestones",
@@ -2067,7 +2067,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "verified": "2026-12-18"
   },
   {
    "id": "kotak_zen",
@@ -2076,7 +2077,7 @@
    "name": "Zen Credit Card",
    "joining_fee_inr": 1500,
    "annual_fee_inr": 1500,
-   "fee_waiver_spend_inr": null,
+   "fee_waiver_spend_inr": 150000,
    "rewards": [],
    "benefits": [
     "Earn 10 Zen Points for every 150 spent on shopping",
@@ -2091,7 +2092,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "verified": "2026-12-18"
   },
   {
    "id": "sbi_bpcl",
@@ -2255,27 +2257,6 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment"
-  },
-  {
-   "id": "sbi_simplysave_upi",
-   "bank": "sbi",
-   "bank_name": "SBI Card",
-   "name": "SimplySAVE UPI SBI Card",
-   "joining_fee_inr": 499,
-   "annual_fee_inr": 499,
-   "fee_waiver_spend_inr": 100000,
-   "rewards": [],
-   "benefits": [
-    "RuPay card usable on UPI"
-   ],
-   "lounges": null,
-   "forex_markup_pct": null,
-   "upi": true,
-   "invite_only": false,
-   "source_url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
-   "detail": "product page",
-   "as_of": "2026-12-16",
-   "category": "upi & everyday"
   }
  ]
 }

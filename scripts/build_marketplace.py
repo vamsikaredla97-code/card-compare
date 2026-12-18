@@ -106,10 +106,20 @@ for o in out:
 st = json.load(open(root / 'data/card_status.json'))
 gone = st['not_on_sale']
 dropped = [o['name'] for o in out if any(o.get('source_url', '').rstrip('/').split('?')[0].endswith(k.split('/')[-1] + '.html') or o.get('source_url', '').rstrip('/').endswith(k) for k in gone)]
+dropped += [n for n in st.get('cannot_confirm_on_sale', {}) if any(o['name'] == n for o in out)]
 out = [o for o in out if o['name'] not in dropped]
 for o in out:
     if o['name'] in st['moved_pages']: o['source_url'] = st['moved_pages'][o['name']]
 print('left off (bank not selling):', len(dropped), dropped)
+
+# Hand-confirmed corrections from the audit (data/card_corrections.json), each quoting the bank's page.
+for o in out:
+    fix = json.load(open(root / 'data/card_corrections.json')).get(o['name'])
+    if not fix: continue
+    for f in ('joining_fee_inr', 'annual_fee_inr', 'fee_waiver_spend_inr'):
+        if f in fix: o[f] = fix[f]
+    if fix.get('note') and fix['note'] not in o['benefits']: o['benefits'].insert(0, fix['note'])
+    o['verified'] = '2026-12-18'
 
 out.sort(key=lambda r: (r['bank'], r['name']))
 (root / 'data/marketplace.json').write_text(json.dumps({'as_of': '2026-12-16', 'count': len(out),

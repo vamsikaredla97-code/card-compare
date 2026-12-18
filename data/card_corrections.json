@@ -1,0 +1,116 @@
+{
+ "_about": "Fee corrections confirmed by hand on each card's own bank page (browser, 18 Dec 2026), from scripts/audit_cards.py flags. Each quotes the bank. Applied last by build_marketplace.py.",
+ "Indigo Kotak Credit Card": {
+  "joining_fee_inr": 1500,
+  "annual_fee_inr": 1500,
+  "quote": "Joining/Annual fee will be Rs.1500."
+ },
+ "Axis Bank Supermoney RuPay Credit Card": {
+  "joining_fee_inr": 0,
+  "annual_fee_inr": 0,
+  "quote": "Joining/annual Fee NIL"
+ },
+ "Axis Bank Select Credit Card": {
+  "fee_waiver_spend_inr": 800000,
+  "quote": "annual fee waiver on spending of ₹8 lakhs in a card anniversary year"
+ },
+ "Axis Bank Privilege Credit Card": {
+  "fee_waiver_spend_inr": 500000,
+  "note": "The bank's page shows a limited-period nil fee on the Visa network; otherwise ₹1,500 a year, reversed on ₹5 lakh spend",
+  "quote": "Annual fees of ₹1500 will be reversed on achieving spending of ₹5 lakhs in the previous card anniversary year"
+ },
+ "Axis Bank Pride Signature Credit Card": {
+  "fee_waiver_spend_inr": 40000,
+  "quote": "Annual Fee 1st Year: Nil, 500 (Waived on spends of 40,000 in the preceding year)"
+ },
+ "IndianOil Axis Bank Premium Credit Card": {
+  "fee_waiver_spend_inr": 30000,
+  "quote": "Annual fee waived off on spends of ₹30,000 and above"
+ },
+ "Samsung Axis Bank Infinite Credit Card": {
+  "fee_waiver_spend_inr": 700000,
+  "quote": "Annual fee waived off on annual spends greater than ₹7,00,000"
+ },
+ "Samsung Axis Bank Signature Credit Card": {
+  "fee_waiver_spend_inr": 200000,
+  "quote": "Annual fee waived off on annual spends greater than ₹2,00,000"
+ },
+ "NRI Royale Signature Credit Card": {
+  "fee_waiver_spend_inr": 50000,
+  "quote": "Annual Fee waived on spending ₹50,000 in previous anniversary year"
+ },
+ "White Credit Card": {
+  "fee_waiver_spend_inr": 500000,
+  "quote": "Condition for waiver of Annual Fees: Annual retail spends of ₹500,000"
+ },
+ "Zen Credit Card": {
+  "fee_waiver_spend_inr": 150000,
+  "quote": "Annual Fee waiver on annual retail spends of ₹1,50,000"
+ },
+ "League Platinum Credit Card": {
+  "joining_fee_inr": 499,
+  "annual_fee_inr": 499,
+  "fee_waiver_spend_inr": 50000,
+  "note": "The bank's page shows the fee as ₹499/Nil: nil for some customers",
+  "quote": "Joining fee ₹ 499/Nil Annual fees ₹ 499/ Nil ... waiver of Annual Fees Minimum retail spends of ₹ 50,000 in a year"
+ },
+ "Airtel Axis Bank Credit Card": {
+  "fee_waiver_spend_inr": 200000,
+  "quote": "Annual fee waived off on annual spends greater than ₹2,00,000"
+ },
+ "Axis Bank ACE Credit Card": {
+  "fee_waiver_spend_inr": 200000,
+  "quote": "2nd year onward: Annual fee waived off on annual spends greater than ₹2,00,000"
+ },
+ "Axis Bank Magnus Credit Card": {
+  "fee_waiver_spend_inr": 2500000,
+  "quote": "Annual fee of ₹12,500 + Taxes waived off on spend of ₹25 Lakhs in preceding year"
+ },
+ "Flipkart Axis Bank Credit Card": {
+  "fee_waiver_spend_inr": 350000,
+  "quote": "Annual fee waived off on annual spends greater than ₹3,50,000"
+ },
+ "Axis Bank Neo Credit Card": {
+  "joining_fee_inr": 250,
+  "note": "Joining fee ₹250; lifetime free when applied through select channels, per the bank's page",
+  "quote": "Joining Fee ₹250 Lifetime Free for select* channels"
+ },
+ "Kotak Air+ Credit Card": {
+  "joining_fee_inr": 3000,
+  "annual_fee_inr": 3000,
+  "quote": "Joining fee ₹ 3,000 + GST Annual fees ₹ 3,000 + GST"
+ },
+ "Kotak Cashback+ Credit Card": {
+  "fee_waiver_spend_inr": 200000,
+  "quote": "Annual Fee Waiver (on anniversary spends of ₹2 lakhs or above)"
+ },
+ "ICICI Bank Emeralde Credit Card": {
+  "fee_waiver_spend_inr": 1000000,
+  "quote": "Annual Fee- ₹12,000 + GST (Spend over ₹10 lakh and get your Annual Fee waived for the next year)"
+ },
+ "ICICI Bank Rubyx Credit Card": {
+  "fee_waiver_spend_inr": 300000,
+  "quote": "Annual fee- ₹2,000 + GST (Spend over ₹3 lakh and get annual fee waived off for the next year)"
+ },
+ "_checked_in_browser_no_change": [
+  "Amazon Pay ICICI Bank Credit Card",
+  "ICICI Bank Platinum Chip Credit Card",
+  "CASHBACK SBI Card",
+  "SBI Card ELITE",
+  "SBI Card PRIME",
+  "SimplySAVE SBI Card",
+  "SimplyCLICK SBI Card",
+  "BPCL SBI Card",
+  "BPCL SBI Card OCTANE",
+  "Axis Bank Horizon Credit Card",
+  "Axis Bank Reserve Credit Card",
+  "IndiGo Axis Bank Credit Card",
+  "IndiGo Axis Bank Premium Credit Card",
+  "Fibe Axis Bank Credit Card",
+  "Google Pay Flex Axis Bank Credit Card",
+  "Kwik Axis Bank Credit Card",
+  "Scapia Axis Bank Credit Card",
+  "PVR INOX Kotak Credit Card",
+  "HDFC Bank INFINIA Metal Edition"
+ ]
+}
