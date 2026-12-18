@@ -295,7 +295,7 @@
   <nav>
     <a href="#know">Browse cards</a>
     <a href="#discover">Help me choose</a>
-    <button class="btn small" type="button" id="talk-top">Talk to Aparna</button>
+    <button class="btn small" type="button" id="talk-top"><span class="mic" aria-hidden="true"></span>&nbsp;Talk to Aparna</button>
   </nav>
 </div></header>
 
@@ -303,11 +303,17 @@
   <!-- Arrival: one fork, two very different journeys -->
   <section class="view" id="home">
     <div class="fork">
-      <h1>Help us find the right card for you.</h1>
-      <p class="ask">Where would you like to start?</p>
+      <h1>Find your next credit card. Just ask.</h1>
+      <p class="ask">Talk to Aparna, our AI card guide. Tell her how you spend, and she'll tell you which card pays you the most, in rupees.</p>
+      <button class="voice-cta" type="button" id="home-talk" aria-label="Talk to Aparna, start a voice conversation">
+        <span class="orb" aria-hidden="true"><span class="mic"></span><i></i><i></i></span>
+        <span class="vc-t"><b>Tap to talk to Aparna</b><small>Free · about 2 minutes · English or Hindi</small></span>
+      </button>
+      <p class="vc-note">Uses your microphone. Aparna is an AI, not a bank, and will never ask for an OTP or PIN.</p>
+      <p class="or-line"><span>or, if you'd rather not talk</span></p>
       <div class="doors">
-        <a class="door" href="#know">I know what I want, let me compare <span aria-hidden="true">→</span></a>
-        <a class="door voice" href="#discover"><span class="mic" aria-hidden="true"></span> Recommend a card for me <span aria-hidden="true">→</span></a>
+        <a class="door" href="#discover">Answer a few questions by tapping <span aria-hidden="true">→</span></a>
+        <a class="door" href="#know">I know my card, let me compare <span aria-hidden="true">→</span></a>
       </div>
       <div class="stats" id="stats" hidden></div>
     </div>
@@ -380,7 +386,7 @@
       <div class="b-wrap">
         <div class="b-side">
           <p class="b-say">Aparna asks a few quick questions in the chat. Answer in your own words or tap an option; your answers build up here and the cards narrow down live.</p>
-          <button class="btn ghost" type="button" id="b-talk"><span class="mic" aria-hidden="true"></span>&nbsp; Prefer to talk? Call Aparna</button>
+          <button class="btn" type="button" id="b-talk"><span class="mic" aria-hidden="true"></span>&nbsp; Talk to Aparna instead</button>
           <p class="b-count" id="b-count" aria-live="polite"></p>
           <button class="btn ghost" type="button" id="b-show" disabled>Show my shortlist</button>
           <button class="linkish" type="button" id="b-reset">Start over</button>
@@ -399,7 +405,7 @@
   <div class="ch-chips" id="ch-chips"></div>
   <form class="ch-in" id="ch-form" autocomplete="off">
     <input id="ch-in" type="text" placeholder="Type a card, e.g. Millennia or Axis ACE" aria-label="Message Aparna">
-    <button type="button" class="mic-b" id="ch-mic" aria-label="Talk to Aparna"><span class="mic"></span></button>
+    <button type="button" class="mic-b" id="ch-mic" aria-label="Talk to Aparna" title="Talk instead of typing"><span class="mic"></span><span class="mic-l">Talk</span></button>
     <button type="submit" class="send" aria-label="Send">→</button>
   </form>
 </section>
@@ -694,6 +700,8 @@
   }));
   $('fab-talk').addEventListener('click', () => general());
   $('talk-top').addEventListener('click', () => general());
+  // The home page's big voice button starts Aparna's voice interview straight away (the click is the browser's mic gesture).
+  $('home-talk').addEventListener('click', () => { sessionStorage.setItem('aparna_greeted', '1'); location.hash = '#discover'; $('b-talk').click(); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button.askk'); if (!b) return;
     const c = byId(b.dataset.id); if (!c) return;

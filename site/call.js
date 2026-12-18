@@ -58,9 +58,9 @@ let agent = null, timer = null, started = 0, muted = false;
 // Panel words follow the conversation language; Hindi is shown in Devanagari.
 const WORDS = {
   English: { connecting: 'Connecting…', on: 'On call', ended: 'Call ended', mute: 'Mute', unmute: 'Unmute', end: 'End call',
-             fine: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', fail: 'Could not start the call. Please allow the microphone and try again.' },
+             fine: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', fail: 'Could not connect to Aparna. Please try again in a moment.', nomic: 'Aparna needs your microphone. Click the icon left of the web address, allow the microphone, then try again.' },
   Hindi:   { connecting: 'जुड़ रहा है…', on: 'कॉल चालू है', ended: 'कॉल समाप्त', mute: 'म्यूट', unmute: 'अनम्यूट', end: 'कॉल समाप्त करें',
-             fine: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।', fail: 'कॉल शुरू नहीं हो सकी। कृपया माइक्रोफ़ोन की अनुमति दें और फिर से कोशिश करें।' }
+             fine: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।', fail: 'अपर्णा से कनेक्ट नहीं हो सका। थोड़ी देर में फिर कोशिश करें।', nomic: 'अपर्णा को आपके माइक्रोफ़ोन की ज़रूरत है। वेब पते के बाईं ओर के आइकन से माइक्रोफ़ोन की अनुमति दें, फिर कोशिश करें।' }
 };
 let W = WORDS.English;
 const q = (s) => panel().querySelector(s);
@@ -130,7 +130,7 @@ export async function startCall(ctx) {
     timer = setInterval(() => { const s = Math.floor((Date.now() - started) / 1000); q('.tm').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
     agent.waitForDisconnect().then(() => { status(W.ended, false); stopTimer(); agent = null; if (ctx.onEnd) ctx.onEnd(); });
   } catch (e) {
-    console.error(e); status(W.fail, false); agent = null; stopTimer();
+    console.error(e); status(/NotAllowed|Permission|NotFoundError: Requested device/i.test(String(e && (e.name + ': ' + e.message))) ? W.nomic : W.fail, false); agent = null; stopTimer();
   }
 }
 
