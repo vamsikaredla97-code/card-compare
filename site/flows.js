@@ -17,6 +17,54 @@ const feeTxt = (n) => n == null ? 'Not stated' : (n ? rs(n) : 'Free');
 const lang = () => localStorage.getItem('cc_lang') || 'English';
 const HI = () => lang() === 'Hindi';
 const FINE = { English: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', Hindi: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।' };
+// ---------- Memory of the conversation ----------
+// Aparna's interview and her shortlist explanation are two separate calls (see above), so everything the caller
+// says is kept here, on the page, and handed to every later call: the tapped answers, the cards they say they
+// already hold, and their own words. Saved in sessionStorage, so a page refresh mid-way does not lose it either.
+function makeHeld(CARDS) {
+  const GENERIC = new Set(['credit','card','bank','the','of','by','and','metal','edition','signature','platinum','select','world','plus','rupay','visa','classic','gold','titanium','pro','secured','hdfc','icici','axis','sbi','kotak','mahindra','state','india','811','doctor','s','club']);
+  const BRANDW = /^(amazon|flipkart|swiggy|airtel|indianoil|irctc|indigo|spicejet|phonepe|samsung|lic|tata|bpcl|hpcl|marriott|shoppers|google|pvr|kwik|fibe|scapia|miles|freecharge|supermoney)$/;
+  const COMMON = /^(my|prime|cashback|rewards|white|freedom|privilege|reserve|air|horizon|league|dream|pride|zen|neo|elite|ultimo|uno|play|go|easy|infinite|voyage|black|blck)$/;
+  const ASR = [[/infinix|infiniya|infinity card|infinia's/g, 'infinia'], [/millenia|millenium|milenia/g, 'millennia'], [/emerald\b/g, 'emeralde'], [/\bsapphire\b/g, 'sapphiro'], [/rubix|rubics/g, 'rubyx']];
+  const bankRe = { hdfc: /hdfc/, icici: /icici/, axis: /axis/, sbi: /\bsbi\b|state bank/, kotak: /kotak/ };
+  const core = (c) => c.name.toLowerCase().replace(/[^a-z0-9+ ]/g, ' ').replace(/\+/g, ' plus').split(/\s+/).filter((w) => w && !GENERIC.has(w));
+  const groups = new Map();
+  for (const c of CARDS) { const k = core(c); if (!k.length) continue; if (!groups.has(k[0])) groups.set(k[0], []); groups.get(k[0]).push({ c, k }); }
+  return function held(lines) {
+    const out = new Map();
+    for (let s of lines) {
+      s = ' ' + String(s).toLowerCase().replace(/[^a-z0-9+ ]/g, ' ') + ' '; for (const [a, b] of ASR) s = s.replace(a, b);
+      if (!/\b(i have|i ve got|i ve|i already|already have|i hold|i use|i got|i own|i m using|my )/.test(s)) continue;
+      const hasCard = /\bcard\b/.test(s);
+      for (const [w, members] of groups) {
+        if (!new RegExp('\\b' + w + '\\b').test(s)) continue;
+        let pool = members.filter((x) => x.k.length > 1 && s.includes(' ' + x.k[0] + ' ' + x.k[1] + ' '));
+        const two = pool.length > 0; if (!two) pool = members;
+        const banked = pool.filter((x) => bankRe[x.c.bank] && bankRe[x.c.bank].test(s));
+        if (banked.length) pool = banked;
+        else if (new Set(pool.map((x) => x.c.bank)).size > 1) continue;            // e.g. "IndianOil" with no bank named
+        if (COMMON.test(w) && !two && !banked.length) continue;                         // "prime", "my", "air": everyday words
+        if ((BRANDW.test(w) || w.length < 4) && !two && !banked.length && !hasCard) continue;  // "I have Amazon Prime" is not a card
+        pool.sort((a, b) => a.c.name.length - b.c.name.length);
+        out.set(pool[0].c.id, pool[0].c);
+      }
+    }
+    return [...out.values()];
+  };
+}
+
+const heldIn = makeHeld(CARDS);
+let said = []; try { said = JSON.parse(sessionStorage.getItem('cc_said') || '[]'); } catch (e) { said = []; }
+// Voice transcripts arrive as growing partials of the same sentence: replace those, append anything new.
+function remember(role, t) {
+  t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t) return;
+  const last = said[said.length - 1];
+  if (last && last.r === role && (t.startsWith(last.t.slice(0, 15)) || last.t.startsWith(t.slice(0, 15)))) { if (t.length >= last.t.length) last.t = t; }
+  else said.push({ r: role, t });
+  if (said.length > 80) said = said.slice(-80);
+  try { sessionStorage.setItem('cc_said', JSON.stringify(said)); } catch (e) { /* storage full or blocked: memory still works for this page */ }
+}
+const held = () => heldIn(said.filter((x) => x.r === 'user').map((x) => x.t));
 const text = (c) => (c.name + ' ' + c.rewards.join(' ') + ' ' + c.benefits.join(' ')).toLowerCase();
 
 // ---------- Tabs ----------
@@ -153,12 +201,13 @@ const Q = [
 ];
 // The questions that apply right now, given the answers so far.
 const QS = () => Q.filter((q) => !q.when || q.when(A));
-let A = {};
+let A = {}, savedA = {}; try { savedA = JSON.parse(sessionStorage.getItem('cc_answers') || '{}'); } catch (e) { savedA = {}; }
 // Drop answers to follow-up questions that no longer apply (e.g. they changed Travel to Fuel).
 function prune() { for (const q of Q) if (q.when && !q.when(A)) delete A[q.k]; }
 // Progressive disclosure: one question at a time. Answered ones fold into a "your profile" strip (tap to change);
 // the current one is large, with 3 to 5 options to tap; the rest stay hidden until she gets there.
 function paintQ() {
+  try { sessionStorage.setItem('cc_answers', JSON.stringify(A)); } catch (e) { /* ignore */ }
   const hi = HI(), QQ = QS(), i = QQ.findIndex((x) => !A[x.k]), done = QQ.filter((x) => A[x.k]);
   const opt = (q) => q.opts.find((o) => o[0] === A[q.k]);
   const strip = done.length ? `<div class="prof"><span class="pl">${hi ? 'आपकी प्रोफ़ाइल' : 'Your profile'}</span>${done.map((q) =>
@@ -201,7 +250,9 @@ function amount(t) {
 }
 function band(n) { return n < 10000 ? '10000' : n <= 25000 ? '20000' : n <= 50000 ? '40000' : '80000'; }
 // Fill answers from what the caller said: the question being asked first, then anything they volunteered.
-function hear(said) {
+function hear(words) {
+  remember('user', words);
+  const said = String(words);
   const t = said.toLowerCase(), active = QS().find((x) => !A[x.k]); let changed = false;
   for (const q of QS()) {
     if (A[q.k]) continue;
@@ -231,12 +282,14 @@ const CASHY = /statement|cash|amazon pay|payzapp|wallet/i;
 // Score every card against the answers. Only what the bank states is used; eligibility is never guessed.
 // Each reason shown to the customer names the question that produced it, so a pick can be audited back to answers.
 function shortlist() {
+  const HELD = new Set(held().map((c) => c.id));
   const yearly = A.monthly ? +A.monthly * 12 : null;
   const scored = [];
   for (const c of CARDS) {
     const t = text(c), nm = c.name.toLowerCase(), fee = c.annual_fee_inr ?? 0, why = [], rv = c.reward_value || {};
     let s = 0, fit = false;
     if (c.unconfirmed) continue;                                   // never recommend a card we can't confirm is still sold
+    if (HELD.has(c.id)) continue;                                  // or one they told Aparna they already have
     if (c.invite_only && A.fee !== 'premium') continue;
     // A2 / A2b / B2: a co-brand match is the strongest signal we have
     for (const k of ['brand', 'pump', 'loyal']) {
@@ -339,15 +392,28 @@ document.addEventListener('change', (e) => { if (e.target.classList.contains('sl
 $('sl-close').addEventListener('click', () => { $('sl').hidden = true; document.body.classList.remove('modal'); });
 $('sl-talk').addEventListener('click', () => { const { top } = shortlist(); if (top.length && !inCall()) talkShortlist(top); });
 
-function answersText() {
+function tapped() {
   return QS().filter((q) => A[q.k]).map((q) => q.id + ' ' + q.q.replace('?', '') + ': ' + q.opts.find((o) => o[0] === A[q.k])[1]).join('; ');
 }
+// What every call is given: the answers, the cards they already hold, and the caller's own words so far.
+function answersText() {
+  const h = held(), own = said.filter((x) => x.r === 'user').map((x) => x.t);
+  let out = tapped() || 'none yet';
+  if (h.length) out += ' || ALREADY HOLDS (never recommend these; suggest what adds to them): ' + h.map((c) => c.name).join('; ');
+  if (own.length) {
+    let words = own.map((t) => '"' + t + '"').join(' ');
+    if (words.length > 1800) words = '...' + words.slice(-1800);
+    out += ' || THE CALLER\'S OWN WORDS SO FAR (this same conversation; use them, never say you cannot see them): ' + words;
+  }
+  return out;
+}
 function talkShortlist(top) {
-  const first = top[0].c, hi = HI();
+  const first = top[0].c, hi = HI(), h = held().map((c) => c.name);
+  const left = !h.length ? '' : hi ? `आपने बताया कि आपके पास ${h.join(' और ')} पहले से है, इसलिए वो मैंने छोड़ दिए हैं। ` : `You told me you already have the ${h.join(' and the ')}, so I've left those out. `;
   startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
     vars: { entry_source: 'shortlist', answers: answersText(), shortlist: top.map((x, i) => `${i + 1}. ${facts(x.c)}. Why it fits: ${x.why.join(', ') || 'matches the answers'}`).join(' | ') },
-    greet: hi ? `आपकी बातों के हिसाब से मैंने ${top.length} कार्ड आपकी स्क्रीन पर रखे हैं। सबसे अच्छा मेल ${first.name} है। क्या मैं बताऊँ यह आपके लिए क्यों सही है, या पहले टॉप दो की तुलना करें?`
-      : `Based on what you told me, I've put ${top.length} cards on your screen. The top match is the ${first.name}. Shall I tell you why it fits you, or compare the top two first?` });
+    greet: hi ? left + `आपकी बातों के हिसाब से मैंने ${top.length} कार्ड आपकी स्क्रीन पर रखे हैं। सबसे अच्छा मेल ${first.name} है। क्या मैं बताऊँ यह आपके लिए क्यों सही है, या पहले टॉप दो की तुलना करें?`
+      : left + `Based on what you told me, I've put ${top.length} cards on your screen. The top match is the ${first.name}. Shall I tell you why it fits you, or compare the top two first?` });
 }
 
 // Aparna's interview (call 1). The page follows along and fills the answers; when she says the hand-off line, or the
@@ -367,20 +433,24 @@ $('b-talk').addEventListener('click', () => {
     vars: { entry_source: 'find', answers: answersText() },
     greet: hi ? `नमस्ते, मैं अपर्णा हूँ, Card Compare पर आपकी AI कार्ड गाइड। हमारे बारे में: हम बैंक नहीं हैं। हमने हर कार्ड की फ़ीस और रिवॉर्ड्स सीधे बैंक की वेबसाइट से पढ़े हैं। मैं आपके ख़र्च के बारे में कुछ छोटे सवाल पूछूँगी, फिर बताऊँगी कि कौन सा कार्ड आपको सबसे ज़्यादा पैसे वापस देगा, रुपयों में। बस दो मिनट लगेंगे। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
       : `Hi, I'm Aparna, your AI card guide here on Card Compare. Quick bit about us: we're not a bank. We've read the fees and rewards of every card here straight from each bank's own website, so you don't have to. I'll ask a few quick questions about how you spend, then tell you which card puts the most money back in your pocket, in rupees, not jargon. It takes about two minutes. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
-    onTranscript: (role, said) => { if (role === 'user') hear(said); else if (HANDOFF.test(said)) setTimeout(handoff, 2500); },
+    onTranscript: (role, line) => { if (role === 'user') hear(line); else { remember('bot', line); if (HANDOFF.test(line)) setTimeout(handoff, 2500); } },
     onEnd: () => { if (interviewing) { interviewing = false; if (Object.keys(A).length >= 3) showShortlist(false); } } });
 });
 // The click is the browser's required gesture, so Aparna can start talking the moment the shortlist opens.
 $('b-show').addEventListener('click', () => { if (interviewing) handoff(); else showShortlist(true); });
-$('b-reset').addEventListener('click', () => { A = {}; paintQ(); });
+function forget() { A = {}; said = []; try { sessionStorage.removeItem('cc_said'); } catch (e) { /* ignore */ } paintQ(); }
+$('b-reset').addEventListener('click', forget);
 
 // For testing the interview without a microphone: ccHear("mostly petrol, about 15 hazaar a month")
 window.ccHear = hear;
+
+// After a refresh, bring back the answers given so far (done last, once everything above is defined).
+if (Object.keys(savedA).length) { A = savedA; prune(); paintQ(); }
 
 // What Aparna's chat (chat.js) needs from this journey: the questions, the answers so far, the shortlist.
 window.ccFind = {
   Q, answers: () => A, set: (k, v) => { A[k] = v; prune(); paintQ(); }, hear, shortlist, showShortlist, answersText,
   next: () => QS().find((q) => !A[q.k]) || null, done: () => QS().every((q) => A[q.k]), recap,
   shortlistVar: (top) => top.map((x, i) => `${i + 1}. ${facts(x.c)}. Why it fits: ${x.why.join(', ') || 'matches the answers'}`).join(' | '),
-  reset: () => { A = {}; paintQ(); }
+  reset: forget, held
 };
