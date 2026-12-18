@@ -19,7 +19,7 @@ CATS = [  # first match wins; keywords from the card's own name and listed benef
     ('upi & everyday', r'\bupi\b|rupay|google pay|bill|utility|everyday'),
 ]
 def norm(n):
-    n = n.lower().replace('credit card', '').replace('(secured)', '').replace('millenia', 'millennia')
+    n = n.lower().replace('credit card', '').replace('(secured)', '').replace('millenia', 'millennia').replace(' plus', '+').replace('edition', '')
     n = re.sub(r'\b(bank|axis|kotak|hdfc|icici|sbi|card)\b', '', n)
     return re.sub(r'[^a-z0-9+]', '', n)
 def category(c):
@@ -68,6 +68,27 @@ for c in raw['cards']:
     if c.get('offer_note'): rec['benefits'] = rec['benefits'] + [c['offer_note'][0].upper() + c['offer_note'][1:]]
     rec['category'] = category(rec)
     out.append(rec); seen[key] = rec; added += 1
+# 3. data/bank_pages.json: cards read strictly from each card's own page (scripts/read_card_pages.py).
+#    Skipped: cards the bank says are discontinued, and pages that state no fee at all (legacy pages).
+DISCONTINUED = r'intermiles|jetprivilege|^regalia credit card$'
+bp = json.load(open(root / 'data/bank_pages.json')) if (root / 'data/bank_pages.json').exists() else {}
+for bank, recs in bp.items():
+    for c in recs:
+        if re.search(DISCONTINUED, c['name'], re.I) or (c['joining_fee_inr'] is None and c['annual_fee_inr'] is None): continue
+        name = c['name'] if re.search(bank, c['name'], re.I) else c['name'].replace('Credit Card', '').strip() + ' ' + {'hdfc': 'HDFC Bank', 'sbi': 'SBI', 'icici': 'ICICI Bank'}[bank] + ' Credit Card'
+        name = re.sub(r'\s+', ' ', name).replace('®', '')
+        key = (bank, norm(name))
+        if key in seen: continue
+        bens = [b for b in c['benefits'] if '<' not in b and len(b) < 160]
+        rec = {'id': bank + '_' + re.sub(r'[^a-z0-9]+', '_', name.lower().replace('credit card', '')).strip('_'),
+               'bank': bank, 'bank_name': BANKS[bank], 'name': name,
+               'joining_fee_inr': c['joining_fee_inr'], 'annual_fee_inr': c['annual_fee_inr'], 'fee_waiver_spend_inr': c['fee_waiver_spend_inr'],
+               'rewards': [], 'benefits': bens, 'lounges': None, 'forex_markup_pct': None,
+               'upi': bool(re.search(r'rupay|upi', name, re.I)), 'invite_only': False,
+               'source_url': c['source_url'], 'detail': 'product page', 'as_of': '2026-12-18'}
+        rec['category'] = category(rec)
+        out.append(rec); seen[key] = rec; added += 1
+
 out.sort(key=lambda r: (r['bank'], r['name']))
 (root / 'data/marketplace.json').write_text(json.dumps({'as_of': '2026-12-16', 'count': len(out),
     'note': 'Every figure was read on the issuing bank\'s own website (source_url). null = the bank does not state it there.',

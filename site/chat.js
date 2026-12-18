@@ -1,7 +1,7 @@
 // "I know what I want, let me compare": Aparna pops up as a chat, asks which card the customer has in mind,
 // and builds the comparison on the page from the conversation.
 //
-// For now the chat is scripted on the page (it recognises card names from the 89-card data, so it can't invent one).
+// For now the chat is scripted on the page (it recognises card names from the card data, so it can't invent one).
 // The real Sarvam Aparna will take over the replies later; the mic already hands over to her voice with the same picks.
 import { startCall } from '/call.js';
 
@@ -156,7 +156,7 @@ async function handle(text, fromChip) {
   const f = findCards(text);
   if (f.one) return addCard(f.one);
   if (f.hits.length) { await say('Which one did you mean?'); return chips(f.hits.map((c) => ['#' + c.id, c.name])); }
-  return say("I couldn't find that card on Card Compare. We cover 89 cards from HDFC, SBI, ICICI, Axis and Kotak. Could you try its name again?");
+  return say(`I couldn't find that card on Card Compare. We cover ${CARDS.length} cards from HDFC, SBI, ICICI, Axis and Kotak. Could you try its name again?`);
 }
 $('ch-form').addEventListener('submit', (e) => { e.preventDefault(); const v = $('ch-in').value; $('ch-in').value = ''; handle(v); });
 $('ch-chips').addEventListener('click', (e) => {
@@ -207,3 +207,5 @@ $('cv-table').addEventListener('click', (e) => {
 // Opening the "compare" journey opens the chat.
 function route() { if ((location.hash || '').startsWith('#know')) setTimeout(openChat, 300); else closeChat(); }
 window.addEventListener('hashchange', route); route();
+
+document.querySelectorAll('.ncards').forEach((e) => { e.textContent = CARDS.length; });

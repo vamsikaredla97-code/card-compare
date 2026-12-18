@@ -1,0 +1,677 @@
+{
+ "hdfc": [
+  {
+   "bank": "hdfc",
+   "name": "All Miles Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Miles Credit Card - Get 2 X Reward Points on Transactions | HDFC Bank",
+    "1% Fuel Surcharge waived off on fuel transactions*",
+    "3X Reward Points for every ₹150 you spend.",
+    "2X Reward Points for hotel bookings, mobile recharge and shopping."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Bharat Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "5% CashBack every month on ticket bookings via IRCTC.",
+    "5% CashBack monthly on fuel, grocery, bill payments, and mobile recharge",
+    "Combined CashBack is capped at ₹150 per month for the mentioned categories.",
+    "Only eligible MCCs by RuPay for select categories earn 5% rewards.",
+    "Get up to 10% CashBack on Flight and Hotel bookings, Gift Vouchers and more via SmartBuy ."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/bharat-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Diners Club Black Credit Card",
+   "joining_fee_inr": 10000,
+   "annual_fee_inr": 10000,
+   "fee_waiver_spend_inr": 500000,
+   "benefits": [
+    "Complimentary Annual memberships of Club Marriott, Times Prime, Amazon Prime, Swiggy One (3 months), MMT BLACK on 8 Lac spends in anniversary year.",
+    "Earn 2X Reward Points on Weekend Dining on participating restaurants",
+    "6 Complimentary Golf games every quarter across the finest courses in the world",
+    "Unlimited lounge access to 1,300+ lounges in India and abroad for primary and add-on card members.",
+    "Spend INR 80,000 or more to avail 2 voucher worth INR 500 from Tata Cliq, Uber, Book My Show or Cult Fit."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Diners Club Black METAL Credit Card",
+   "joining_fee_inr": 10000,
+   "annual_fee_inr": 10000,
+   "fee_waiver_spend_inr": 800000,
+   "benefits": [
+    "2X Rewards on Weekend Dining",
+    "6 Complimentary golf games per quarter",
+    "Hotel booking 10X reward points via SmartBUY",
+    "Flight booking 5X reward points via SmartBUY",
+    "Get 10X rewards on hotels and 5X on flights when you book via SmartBUY ."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Diners Club Miles Credit Card",
+   "joining_fee_inr": 1000,
+   "annual_fee_inr": 1000,
+   "fee_waiver_spend_inr": 100000,
+   "benefits": [
+    "4 Reward Points for every ₹200 spent, redeem them for flight tickets and hotel stays, and cover up to 70% of purchase value.",
+    "6 complimentary lounge access annually and access to concierge services.",
+    "Earn 1 mile per Reward Point and use them for flight and hotel bookings",
+    "Interest: 3.6% per month on outstanding amounts past the due date.",
+    "Renewal fee waiver on spending ₹1lakh or more in a year."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Diners Club Rewardz Credit Card",
+   "joining_fee_inr": 1000,
+   "annual_fee_inr": 1000,
+   "fee_waiver_spend_inr": 100000,
+   "benefits": [
+    "1,000 Reward Points on card activation and renewal.",
+    "3 Reward Points for every ₹200 spent.",
+    "Earn up to 5% CashBack for spends via SmartBuy",
+    "1 Reward point Equivalent to",
+    "Redeem Reward Points for up to 70% of flight and hotel bookings."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Diners Club Privilege Credit Card",
+   "joining_fee_inr": 1000,
+   "annual_fee_inr": 1000,
+   "fee_waiver_spend_inr": 300000,
+   "benefits": [
+    "5x Reward Points On Swiggy & Zomato",
+    "5X Reward Points on online food orders on Swiggy, Zomato, 4 points for every ₹200 spent elsewhere, and up to 10X points on spends via SmartBuy.",
+    "Enjoy 2 domestic and 1 international lounge visits per calendar quarter by spending Rs. 60,000 in the previous quarter.",
+    "5X Reward Points on online food orders on Swiggy and Zomato, additional 4X RP capped at 2500 Reward points per calendar month",
+    "Complimentary Annual Memberships of Swiggy One & Times Prime as Welcome Benefit on Rs. 75,000 spends in first 90 days of card issuance"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Doctor's Regalia Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": 2500,
+   "fee_waiver_spend_inr": 300000,
+   "benefits": [
+    "12 complimentary access per calendar year within India (both at domestic and international terminals)",
+    "Use Priority Pass to avail up to 6 Complimentary Lounge Access per calendar year, outside India.",
+    "4 reward points on ₹ 150, on all retail* spends including Insurance, Utilities, Education and Rent Pay.",
+    "Enjoy foreign currency mark up of 2% on all your foreign currency spends.",
+    "1% fuel surcharge waiver at all fuel stations across India on transactions between ₹400 and ₹5000."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Doctor's Superia Credit Card",
+   "joining_fee_inr": 1000,
+   "annual_fee_inr": 1000,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Get 3 Reward Points for every ₹200 you spend",
+    "Redeem Reward Points for air miles on more than 20 international airlines or on any major domestic airline.",
+    "Enjoy 50% more reward points* when you dine out.",
+    "1% fuel surcharge waiver at all fuel stations across India on transaction between ₹ 400 and ₹ 5,000. Max waiver of ₹ 250 per statement cycle.",
+    "Get 1,000 Reward Points on Joining"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/doctors-superia-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Freedom Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 50000,
+   "benefits": [
+    "10X CashPoints on select merchants",
+    "Get additional 10% off on Swiggy Dineout",
+    "500 Reward Points on fee realisation.",
+    "10X CashPoints on your favourite merchants - Big Basket, BookMyshow, OYO, Swiggy & Uber",
+    "10X Reward Points on your favourite merchants- Big Basket, BookMyShow, OYO, Swiggy & Uber"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Indian Oil HDFC Bank Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Earn 5% of your spends as Fuel Points at IndianOil outlets*",
+    "Earn 5% of your spends as Fuel Points on Groceries and Bill Payments*",
+    "INR 250 worth of voucher upon card activation and completion of at least one transaction within 37 days from card issuance date",
+    "Earn 5% Fuel Points on Groceries & Bill Payments (POS & online; max 100 points/month per category*).",
+    "Applicable on card swipes, Max 250 Fuel Points per month in first 6 months, Max 150 Fuel Points post 6 months from card issuance*"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Infinia Metal Credit Card",
+   "joining_fee_inr": 12500,
+   "annual_fee_inr": 12500,
+   "fee_waiver_spend_inr": 1000000,
+   "benefits": [
+    "5 Reward Points for every ₹ 150 spent",
+    "Welcome benefit of 12,500 reward points*​",
+    "Earn 5 Reward Points on every Rs.150 spent*​",
+    "Earn up to 10x Reward Points on Smartbuy spends*",
+    "Up to 50% off on Dining & Stay across Asia Pacific with Club Marriott Membership. Here ."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Diners Club Intermiles Credit Card For Diverse Discoveries",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Fees: 1% fee will be applicable on Rental transactions from the second rental transactions of the calendar month.",
+    "1% mark-up will be applicable on DCC transactions",
+    "Grocery capping to 1000 Reward points in a month",
+    "8 InterMiles on every ₹150 spent on retail purchases.",
+    "Up to 10X reward points on select partner platforms like SmartBuy and weekend dining."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/intermiles-diners-club-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Intermiles Platinum Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": 250000,
+   "benefits": [
+    "Earn 4 InterMiles for every ₹150 spent on retail purchases.",
+    "Earn 8 InterMiles for every ₹150 spent on flight tickets booked here",
+    "Earn 8 InterMiles on every Rs. 150 spent on every Hotel https://interbook.intermiles.com/",
+    "Up to 3,000 bonus InterMiles.",
+    "1,500 InterMiles upon spending ₹3,000 within the first 30 days."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/intermiles-platinum-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "InterMiles Signature Credit Card",
+   "joining_fee_inr": 2500,
+   "annual_fee_inr": 2500,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Up to 8,000 Bonus InterMiles.",
+    "3,000 InterMiles upon spending ₹6,000 within the first 30 days.",
+    "5,000 InterMiles on total retail spends of ₹90,000 and above.",
+    "₹750 flight and ₹2000 hotel discount vouchers* for the first year.",
+    "10% discount* on Etihad Airways Business Class tickets booked here ."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/intermiles-signature-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "IRCTC HDFC Bank Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 150000,
+   "benefits": [
+    "5X Reward Points on ticket booking via IRCTC app/ website",
+    "Additional 5% CashBack on IRCTC spends via SmartBuy",
+    "₹500 worth Gift Voucher* as Welcome Benefit",
+    "<span class=\"card-subtitle\"><span class=\"section-title\"><span class=\"pd-millennia_title\">More rewards than ever before</span></span> </span></h3>",
+    "5 Reward Point for every ₹100 spent on IRCTC ticketing website and Rail Connect App."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/irctc-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "JetPrivilege Titanium Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 200000,
+   "benefits": [
+    "5% discount* on Etihad Airways Economy Class tickets booked here .",
+    "2.5X bonus InterMiles for Etihad Airways tickets booked here . ",
+    "Discount voucher worth ₹250 on return flights booked here *.",
+    "2 InterMiles on every ₹150 spent on retail spends. ",
+    "4 InterMiles on every ₹150 spent on every flight and hotel booked here . "
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/jetprivilege-titanium-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Marriott Bonvoy® HDFC Bank Credit Card",
+   "joining_fee_inr": 3000,
+   "annual_fee_inr": 3000,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Earn 8 points on every Rs.150 spent at hotels participating in Marriott Bonvoy",
+    "Annual savings on achieving a spends milestone of ₹6L.",
+    "Annual savings on achieving a spends milestone of ₹9L.",
+    "Annual savings on achieving a spends milestone of ₹15L.",
+    "1 Free Night Award (valued at 15,000 Marriott Bonvoy Points)"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Millennia Credit Card",
+   "joining_fee_inr": 1000,
+   "annual_fee_inr": 1000,
+   "fee_waiver_spend_inr": 100000,
+   "benefits": [
+    "5% Cashback on Amazon, Flipkart, Myntra, Swiggy, Zomato and more",
+    "₹1000 worth gift voucher on spends of ₹1 Lakh per calendar quarter",
+    "1% CashBack on other spend",
+    "5% CashBack on leading brands - Amazon, Flipkart, Myntra, Tata CLiQ, Swiggy, Zomato, Uber, BookMyShow, Sony LIV and Cult.fit",
+    "Get either ₹1,000 worth gift voucher or 1 domestic lounge access on spends of ₹1,00,000 and above in each calendar quarter"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "MoneyBack Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 50000,
+   "benefits": [
+    "2X Reward Points on every ₹200 spent online.",
+    "Reward points are capped at 500/statement cycle, starting 15th July 2020.",
+    "500 reward points upon card activation.",
+    "Dining privileges with Good Food Trail for max. 20% off on Swiggy Dineout.",
+    "1% fuel surcharge waiver on ₹400-₹5,000 transaction amount."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "MoneyBack Plus Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 50000,
+   "benefits": [
+    "10X CashPoints at select merchants",
+    "2 CashPoints on every Rs. 200 spent on other spends",
+    "₹500 worth Gift voucher on Quarterly spends of ₹50,000 or more",
+    "<span class=\"card-subtitle\"><span class=\"section-title\"><span class=\"pd-millennia_title\">More rewards than ever before </span></span></span></h2>",
+    "Get additional 10% off on Swiggy Dineout"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "PhonePe HDFC Bank Ultimo Credit Card",
+   "joining_fee_inr": 999,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Get 10% Reward Points on select PhonePe Categories Spends.",
+    "Get 5% Reward Points on select online brands Spends.",
+    "Get 1% Reward Points on UPI Scan & Pay.",
+    "Enjoy 8 complimentary domestic airport lounge visits every year (2 per quarter)*",
+    "Save 1% on fuel surcharge at fuel stations when you pay with your card."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "PhonePe HDFC Bank Uno Credit Card",
+   "joining_fee_inr": 499,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Get 2% Reward Points on select PhonePe Categories Spends.",
+    "Get 1% Reward Points on select online brands Spends.",
+    "Get 1% Reward Points on UPI Scan & Pay.",
+    "Save 1% on fuel surcharge at fuel stations when you pay with your card.",
+    "2% Reward Points on Select PhonePe categories* (Recharges, Utilities, Bill Payments and Travel) - Capped at 500 reward points per calendar month."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "PIXEL Go Credit Card",
+   "joining_fee_inr": 250,
+   "annual_fee_inr": 250,
+   "fee_waiver_spend_inr": 50000,
+   "benefits": [
+    "1% CashBack on eligible transactions",
+    "1% Cashback on UPI spends",
+    "Get a joining fee waiver by spending ₹10,000 within 90 days of issuance",
+    "1% fuel surcharge waiver at all fuel stations across India on transactions of ₹400- ₹5,000. Maximum waiver of ₹250 per statement cycle.",
+    "5% CashBack on eligible transactions via SmartBuy"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "PIXEL Play Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 100000,
+   "benefits": [
+    "Up to 5% CashBack on select categories",
+    "5% CashBack on choice of any two following packs:",
+    "3% CashBack on Amazon, Flipkart or PayZapp",
+    "Get a joining fee waiver by spending ₹20,000 within 90 days of issuance",
+    "<li><span class=\"item-heading\"><span class=\"icon-right-tick icon\"></span>Get up to 90% of your FD value as Credit Limit</span></li>"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "PIXEL TIMES Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": 100000,
+   "benefits": [
+    "Up to 10X rewards on the brands you choose.",
+    "25% discount on BookMyShow and Cinepolis",
+    "Enjoy 25% OFF on BookMyShow and Cinepolis​",
+    "Earn upto 10X Reward Points on your choice of brands such as Amazon, Flipkart 5X Rewards on SmartBuy and 2 Rewards per Rs 200 on other eligible spends.",
+    "Up to 10X Reward Points on choice of any Two Brand Packs (E-commerce, Food & Grocery, Travel and Lifestyle)​."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Platinum Edge Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": 50000,
+   "benefits": [
+    "2 Reward Points for every ₹200 spent",
+    "Fuel Surcharge waiver up to ₹250 per month",
+    "Get ₹1,000 CashBack on Shopping in-app over 200+ brands",
+    "On annual spends of ₹50,000 or more, get the renewal fee waived off on your HDFC Bank Platinum Edge Credit Card.",
+    "An interest at the rate of 3.49% will be charged on any outstanding amount carried forward beyond the bill's due date."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/platinum-edge-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Platinum Plus Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "4 Reward Points for every ₹ 200 spent",
+    "On crossing spends of ₹50,000 every month, get 50% more Reward Points on every ₹ 200 spent.",
+    "Get ₹1,000 CashBack on Shopping in-app over 200 plus brands",
+    "An interest at the rate of 3.49% will be charged on any outstanding amount carried forward beyond the bill's due date.",
+    "A 2.5% fee with a minimum of ₹500 will be applicable on all cash withdrawals from the card."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/platinum-plus-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Regalia Activ Credit Card",
+   "joining_fee_inr": 2500,
+   "annual_fee_inr": 2500,
+   "fee_waiver_spend_inr": 300000,
+   "benefits": [
+    "Up to 12 complimentary airport lounge access within India and 6 outside India.*",
+    "10,000 Bonus Reward Points on spends of ₹5 lakh, and an additional 5,000",
+    "Reward Points on spends of ₹8 lakh in an anniversary year.*",
+    "4 Reward Points for every ₹200 spent (On all eligible retails spends.*)",
+    "Cashback Benefit - 1% Cashback on all International transactions (upto Rs. 1,000/- per statement cycle)"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Regalia Credit Card",
+   "joining_fee_inr": 2500,
+   "annual_fee_inr": 2500,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "Get ₹1,000 CashBack on Shopping in-app over 200 plus brands",
+    "Earn up to 5x Reward Points on booking flight tickets, hotel stays, gift vouchers and more via SmartBuy",
+    "Earn 4 Reward Points on every ₹200 spent",
+    "Cashback Benefit - 1% Cashback on all International transactions (upto Rs. 1,000/- per statement cycle)",
+    "Welcome benefit of 2500 reward points"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Regalia First Credit Card",
+   "joining_fee_inr": 1000,
+   "annual_fee_inr": 1000,
+   "fee_waiver_spend_inr": 100000,
+   "benefits": [
+    "Earn 3 Reward points per 200 spent",
+    "Dining Benefits up to 20% savings via Swiggy Dineout (20,000+ restaurants).",
+    "Renewal Fee Waiver on annual spends above ₹1 lakh",
+    "5% CashBack on electricity, telecom, tax payments (₹500 max, first year only)",
+    "Cashback Benefit - 1% Cashback on all International transactions (upto Rs. 1,000/- per statement cycle)"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Regalia Gold Credit Card",
+   "joining_fee_inr": 2500,
+   "annual_fee_inr": 2500,
+   "fee_waiver_spend_inr": 400000,
+   "benefits": [
+    "Rs. 5,000 worth flight vouchers on spends of Rs. 5 lakh and",
+    "Rs. 1,500 worth Myntra/Nykaa vouchers on quarterly",
+    "Lifestyle brands 5X rewards on select brands",
+    "Fee waiver on annual spends of ₹ 4,00,000",
+    "12 Complimentary domestic lounge visits within India"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Shoppers Stop BLACK Credit Card",
+   "joining_fee_inr": 4500,
+   "annual_fee_inr": 4500,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "7% Reward Points On Shoppers Stop Purchases",
+    "Welcome Voucher Worth ₹1,500",
+    "Get 16 complimentary domestic lounge accesses.",
+    "Get 8 complimentary international lounge accesses.",
+    "Shoppers Stop voucher worth ₹1500 as welcome benefit on any transaction at Shoppers Stop"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Shoppers Stop HDFC Bank Credit Card",
+   "joining_fee_inr": 299,
+   "annual_fee_inr": 299,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "3% Reward Points On Shoppers Stop Purchases",
+    "Welcome Voucher Worth ₹500",
+    "Reward Points worth ₹500 per month for a purchase of ₹15,000 or above on weekends at Shoppers Stop.",
+    "3% Reward Points on every Shopper Stop purchase",
+    "₹500 worth of Shoppers Stop voucher from Shoppers Stop, redeemable on any transaction at Shoppers Stop store* via your Shoppers Stop HDFC Bank Credit Card"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Solitaire Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": null,
+   "benefits": [
+    "3 Reward Points for every ₹200 spent.",
+    "50% more Reward Points on dining and grocery expenses",
+    "On crossing spends of ₹75,000 in 6 months, get a Gift Voucher worth ₹1,000.",
+    "Get up to 2 vouchers in a year.",
+    "Redeem 100 Reward Points as ₹20 cashback against your Credit Card's outstanding amount."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Superia Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": 1000,
+   "fee_waiver_spend_inr": 75000,
+   "benefits": [
+    "Get a 1% fuel surcharge waiver on a minimum transaction of ₹400. Max waiver: ₹500/cycle.",
+    "3 Reward Points for every ₹200 spent.",
+    "Enjoy 1000 Reward Points as welcome benefit.",
+    "Get ₹1,000 CashBack on shopping in-app over 200+ brands via PayZapp",
+    "1 Reward Point = 0.7 AirMiles"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Swiggy BLCK HDFC Bank Credit Card",
+   "joining_fee_inr": 1000,
+   "annual_fee_inr": 1000,
+   "fee_waiver_spend_inr": 200000,
+   "benefits": [
+    "<span class=\"card-subtitle\"><span class=\"section-title\"><span class=\"pd-millennia_title\">More rewards than ever before</span></span> </span></h3>",
+    "Complimentary Swiggy BLCK membership for 3 months as a welcome benefit.*",
+    "10% CashBack on spends across Swiggy app transactions.*",
+    "5% CashBack on select online spends.*",
+    "Get 4 complimentary rounds of green fees per calendar year."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Swiggy HDFC Bank Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 200000,
+   "benefits": [
+    "10% cashback on Swiggy food order",
+    "5% Cashback on online spends",
+    "1% Cashback on all other categories",
+    "<span class=\"card-subtitle\"><span class=\"section-title\"><span class=\"pd-millennia_title\">More rewards than ever before</span></span> </span></h3>",
+    "Complimentary 3 Months Swiggy One Membership, on activating your card within first 30 days of card issuance."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Swiggy Ornge HDFC Bank Credit Card",
+   "joining_fee_inr": 500,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 150000,
+   "benefits": [
+    "5% Cashback across Swiggy and select online spends*.",
+    "1% CashBack on other spends*",
+    "<span class=\"card-subtitle\"><span class=\"section-title\"><span class=\"pd-millennia_title\">More rewards than ever before</span></span> </span></h3>",
+    "Complimentary Swiggy One Membership for 12 months as a welcome benefit.*",
+    "5% Cashback across Swiggy and select online spends*"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Tata Neu Infinity Credit Card",
+   "joining_fee_inr": 1499,
+   "annual_fee_inr": 1499,
+   "fee_waiver_spend_inr": 300000,
+   "benefits": [
+    "5% back as NeuCoins on Tata Neu and partner Tata Brand Spends",
+    "Additional 5% back as NeuCoins on selected Tata Neu Spends",
+    "1.5% back as NeuCoins on other Non-UPI spends",
+    "Earn additional 5% back as NeuCoins on selected categories on Tata Neu App/Website",
+    "Earn up to 1.5% back as NeuCoins on eligible UPI spends"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Tata Neu Plus Credit Card",
+   "joining_fee_inr": 499,
+   "annual_fee_inr": 499,
+   "fee_waiver_spend_inr": 100000,
+   "benefits": [
+    "2% back as NeuCoins on Tata Neu and partner Tata Brand Spends",
+    "1% back as NeuCoins on other Non-UPI spends",
+    "Earn additional 5% back as NeuCoins on selected categories on Tata Neu App/Website",
+    "Earn up to 1% back as NeuCoins on eligible UPI spends.",
+    "Currently, Bill Payment (Tata Pay), Tanishq, Cult.fit, Air India, Tata Play spends are not eligible for additional 5% NeuCoins on Tata Neu."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Teachers Platinum Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": 500,
+   "fee_waiver_spend_inr": 50000,
+   "benefits": [
+    "500 Reward Points on Teacher’s Day (05th September) every year.",
+    "Up to 3X Reward Points on spends of ₹200 with an annual capping of 2,400 Reward Points.",
+    "Get a 1% fuel surcharge waiver on transactions from ₹400 to ₹5,000. Max waiver: ₹250/cycle.",
+    "Get ₹1,000 CashBack on shopping in-app over 200+ brands via PayZapp",
+    "With effect from 15 th February 2019, on annual spends of ₹50,000 or more, get ₹500 renewal fee waived off on your HDFC Bank Teachers Platinum Credit Card."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/teachers-platinum-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Titanium Edge Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": 50000,
+   "benefits": [
+    "100% fuel surcharge waiver",
+    "(Maximum waiver of ₹250 per statement cycle)",
+    "100 Reward Points = ₹ 10 for CashBack redemption against outstanding Credit Card amount.",
+    "2 Reward Points for every ₹ 200 spent",
+    "50% more Reward Points on Dining expenses"
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/titanium-edge-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "Visa Signature Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": 75000,
+   "benefits": [
+    "2 Reward Points for every ₹200 spent.",
+    "Save up to ₹8,300 yearly on lounge access (Priority Pass, $99 value).",
+    "Renewal fee waiver on spending ₹ 75,000 in a year.",
+    "Interest: 3.49% will be charged on any outstanding amount carried beyond the bill due date."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/visa-signature-credit-card"
+  },
+  {
+   "bank": "hdfc",
+   "name": "World MasterCard Credit Card",
+   "joining_fee_inr": null,
+   "annual_fee_inr": null,
+   "fee_waiver_spend_inr": 75000,
+   "benefits": [
+    "2 Reward Points for every ₹ 200 spent.",
+    "Save up to ₹8,300 yearly on lounge access (Priority Pass, $99 value).",
+    "Enjoy free access to 600+ global airport lounges with a complimentary Priority Pass.",
+    "Renewal fee waiver on spending ₹ 75,000 in a year.",
+    "Interest: 3.49% will be charged on any outstanding amount carried beyond the bill due date."
+   ],
+   "source_url": "https://www.hdfc.bank.in/credit-cards/world-mastercard-credit-card"
+  }
+ ]
+}

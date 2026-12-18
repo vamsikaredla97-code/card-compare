@@ -1,7 +1,7 @@
 // The two ways into Card Compare, each led by Aparna by voice and by what's on screen.
 //   A. "I know the card I want": pick a card, press Compare, see it against its closest rivals while Aparna explains.
 //   B. "Help me find a card": Aparna asks five questions; the answers fill in on screen as they are spoken (or tapped),
-//      the 89 cards narrow live, and a shortlist of up to 6 opens with why each one fits. Aparna then walks through it.
+//      the cards narrow live, and a shortlist of up to 6 opens with why each one fits. Aparna then walks through it.
 //
 // Why two calls in flow B: during a voice call the page can hear the conversation (live transcripts) but cannot speak
 // into it. So the page follows the interview, and when it is done it starts a second short call that already carries
