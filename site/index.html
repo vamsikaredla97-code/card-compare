@@ -310,6 +310,7 @@
         <span class="vc-t"><b>Tap to talk to Aparna</b><small>Free · about 2 minutes · English or Hindi</small></span>
       </button>
       <p class="vc-note">Uses your microphone. Aparna is an AI, not a bank, and will never ask for an OTP or PIN.</p>
+      <p class="first-line">Getting your first credit card? <a href="#discover" id="home-first">Start here, it's made for you&nbsp;→</a></p>
       <p class="or-line"><span>or, if you'd rather not talk</span></p>
       <div class="doors">
         <a class="door" href="#discover">Answer a few questions by tapping <span aria-hidden="true">→</span></a>
@@ -701,6 +702,8 @@
   $('fab-talk').addEventListener('click', () => general());
   $('talk-top').addEventListener('click', () => general());
   // The home page's big voice button starts Aparna's voice interview straight away (the click is the browser's mic gesture).
+  // First-timers: the same Help me choose flow, with "first card" already answered so every question and pick adapts.
+  $('home-first').addEventListener('click', () => { window.ccFirstCard && window.ccFirstCard(); });
   $('home-talk').addEventListener('click', () => { sessionStorage.setItem('aparna_greeted', '1'); location.hash = '#discover'; $('b-talk').click(); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button.askk'); if (!b) return;

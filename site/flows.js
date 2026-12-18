@@ -161,6 +161,10 @@ const Q = [
     ['fuel', 'Fuel', 'पेट्रोल', /petrol|diesel|fuel|पेट्रोल|डीज़ल|डीजल/],
     ['travel', 'Travel', 'ट्रैवल', /travel|flight|hotel|trip|flying|ट्रैवल|फ़्लाइट|फ्लाइट|होटल|यात्रा/],
     ['everyday', 'UPI, bills & groceries', 'UPI, बिल और राशन', /upi|bill|grocer|kirana|ration|यूपीआई|बिल|राशन|किराना/]] },
+  { k: 'have', id: 'D1', q: 'Do you already have a credit card?', hi: 'क्या आपके पास पहले से क्रेडिट कार्ड है?', opts: [
+    ['first', 'No, this would be my first', 'नहीं, यह पहला होगा', /first|no|none|pehla|पहला|नहीं/],
+    ['hdfc', 'Yes, from HDFC', 'हाँ, HDFC का', /hdfc/], ['sbi', 'Yes, from SBI', 'हाँ, SBI का', /\bsbi\b/], ['icici', 'Yes, from ICICI', 'हाँ, ICICI का', /icici/],
+    ['axis', 'Yes, from Axis', 'हाँ, Axis का', /axis/], ['kotak', 'Yes, from Kotak', 'हाँ, Kotak का', /kotak/], ['other', 'Yes, another bank', 'हाँ, किसी और बैंक का', /other|another|yes|haan|हाँ/]] },
   { k: 'brand', id: 'A2', q: 'Which of these do you use the most?', hi: 'इनमें से आप सबसे ज़्यादा किसका इस्तेमाल करते हैं?', opts: [
     ['amazon', 'Amazon', 'अमेज़न', /amazon|अमेज़न|अमेजन/], ['flipkart', 'Flipkart', 'फ्लिपकार्ट', /flipkart|फ्लिपकार्ट|फ़्लिपकार्ट/],
     ['swiggy', 'Swiggy', 'स्विगी', /swiggy|स्विगी/], ['tataneu', 'Tata Neu / BigBasket', 'टाटा न्यू / बिगबास्केट', /tata neu|neu|bigbasket|big basket|टाटा/],
@@ -170,7 +174,7 @@ const Q = [
   { k: 'pump', id: 'A2b', when: (A) => A.spend === 'fuel', q: 'Which fuel pump do you usually fill up at?', hi: 'आप आमतौर पर किस पंप पर पेट्रोल भरवाते हैं?', opts: [
     ['iocl', 'IndianOil', 'इंडियन ऑयल', /indian ?oil|iocl|इंडियन/], ['bpcl', 'Bharat Petroleum (BPCL)', 'भारत पेट्रोलियम', /bpcl|bharat|भारत/],
     ['hpcl', 'HP (HPCL)', 'एचपी', /\bhp\b|hpcl|hindustan|एचपी/], ['any', 'Any pump', 'कोई भी', /any|whichever|koi bhi|कोई भी/]] },
-  { k: 'monthly', id: 'A3', q: 'Roughly how much do you put on cards in a month?', hi: 'महीने में कार्ड पर लगभग कितना ख़र्च होता है?', opts: [
+  { k: 'monthly', id: 'A3', q: 'Roughly how much do you spend in a month, on UPI, cards or cash?', hi: 'महीने में UPI, कार्ड या कैश से लगभग कितना ख़र्च होता है?', opts: [
     ['10000', 'Under ₹10,000', '₹10,000 से कम'], ['20000', '₹10,000 – ₹25,000', '₹10,000 – ₹25,000'],
     ['40000', '₹25,000 – ₹50,000', '₹25,000 – ₹50,000'], ['80000', 'Above ₹50,000', '₹50,000 से ज़्यादा']] },
   { k: 'fee', id: 'C1', q: 'How do you feel about a yearly fee?', hi: 'सालाना फ़ीस के बारे में क्या सोचते हैं?', opts: [
@@ -191,10 +195,6 @@ const Q = [
   { k: 'style', id: 'C2', q: 'Simple cashback, or are you happy collecting points and miles for more value?', hi: 'सीधा कैशबैक चाहिए, या ज़्यादा फ़ायदे के लिए पॉइंट्स और माइल्स भी ठीक हैं?', opts: [
     ['cash', 'Simple cashback', 'सीधा कैशबैक', /cash ?back|simple|सीधा|कैशबैक/], ['points', 'Points or miles are fine', 'पॉइंट्स या माइल्स ठीक हैं', /points?|miles?|पॉइंट|माइल/],
     ['either', 'Either is fine', 'कोई भी', /either|any|both|dono|दोनों|कोई भी/]] },
-  { k: 'have', id: 'D1', q: 'Do you already have a credit card?', hi: 'क्या आपके पास पहले से क्रेडिट कार्ड है?', opts: [
-    ['first', 'No, this would be my first', 'नहीं, यह पहला होगा', /first|no|none|pehla|पहला|नहीं/],
-    ['hdfc', 'Yes, from HDFC', 'हाँ, HDFC का', /hdfc/], ['sbi', 'Yes, from SBI', 'हाँ, SBI का', /\bsbi\b/], ['icici', 'Yes, from ICICI', 'हाँ, ICICI का', /icici/],
-    ['axis', 'Yes, from Axis', 'हाँ, Axis का', /axis/], ['kotak', 'Yes, from Kotak', 'हाँ, Kotak का', /kotak/], ['other', 'Yes, another bank', 'हाँ, किसी और बैंक का', /other|another|yes|haan|हाँ/]] },
   { k: 'salary', id: 'D2', q: 'Which bank is your salary or savings account with?', hi: 'आपका सैलरी या सेविंग्स अकाउंट किस बैंक में है?', opts: [
     ['hdfc', 'HDFC', 'HDFC', /hdfc/], ['sbi', 'SBI', 'SBI', /\bsbi\b|state bank/], ['icici', 'ICICI', 'ICICI', /icici/],
     ['axis', 'Axis', 'Axis', /axis/], ['kotak', 'Kotak', 'Kotak', /kotak/], ['other', 'Another bank', 'कोई और बैंक', /other|another|और/]] }
@@ -296,6 +296,8 @@ const BRANDL = { amazon: 'Amazon', flipkart: 'Flipkart', swiggy: 'Swiggy', tatan
   airtel: 'Airtel', irctc: 'IRCTC', iocl: 'IndianOil pumps', bpcl: 'BPCL pumps', hpcl: 'HP pumps', indigo: 'IndiGo', spicejet: 'SpiceJet', marriott: 'Marriott hotels' };
 const BANKL = { hdfc: 'HDFC Bank', sbi: 'SBI', icici: 'ICICI Bank', axis: 'Axis Bank', kotak: 'Kotak' };
 const CASHY = /statement|cash|amazon pay|payzapp|wallet/i;
+// A card issued against a fixed deposit: the usual way in with no credit history (only where the bank says so).
+const SECURED = (c) => /secured/i.test(c.name) || /secured card|against (a |your )?fixed deposit|fd[- ]backed/i.test(text(c));
 
 // Score every card against the answers. Only what the bank states is used; eligibility is never guessed.
 // Each reason shown to the customer names the question that produced it, so a pick can be audited back to answers.
@@ -308,7 +310,7 @@ function shortlist() {
     let s = 0, fit = false;
     if (c.unconfirmed) continue;                                   // never recommend a card we can't confirm is still sold
     if (HELD.has(c.id)) continue;                                  // or one they told Aparna they already have
-    if (c.invite_only && A.fee !== 'premium') continue;
+    if (c.invite_only && (A.fee !== 'premium' || A.have === 'first')) continue;
     // A2 / A2b / B2: a co-brand match is the strongest signal we have
     for (const k of ['brand', 'pump', 'loyal']) {
       const v = A[k]; if (!v || !BRAND[v]) continue;
@@ -322,7 +324,7 @@ function shortlist() {
       else if (cats.includes(c.category)) m += 2;
       if (WORDS[A.spend].test(t)) { m += 2; if (!why.length) why.push(`Rewards ${LABEL[A.spend]}`); }
       s += m; if (m) fit = true;
-      if (!fit) continue;
+      if (!fit && !(A.have === 'first' && SECURED(c))) continue;   // a first-timer still sees the FD-backed route
     }
     // C1: the yearly fee
     const waived = c.fee_waiver_spend_inr && yearly && yearly >= c.fee_waiver_spend_inr;
@@ -357,10 +359,20 @@ function shortlist() {
     if (A.style === 'cash') { if (rv.base_via && CASHY.test(rv.base_via)) { s += 1.5; why.push('Simple cashback, no points to manage'); } else if (!rv.base_pct) s -= 1; }
     else if (A.style === 'points') { if (/miles|points|edge|neucoins|reward points/.test(t)) s += 1; }
     // D1: first card, or one more
-    if (A.have === 'first') { if (fee > 2500 && !waived) s -= 2; else if (fee <= 1000) { s += 1; why.push('Easy first card: low or no fee'); } }
+    // A first card should be cheap, simple and realistic to get: never an expensive one, lifetime-free first.
+    if (A.have === 'first') {
+      if (fee > 2500 && !waived) s -= 4;
+      else if (fee === 0) { s += 2; why.push('No annual fee: nothing to lose while you build your credit history'); }
+      else if (fee <= 1000) { s += 1; why.push('Low fee for a first card'); }
+      if (SECURED(c)) { s += 2.5; why.push('Issued against a fixed deposit: the easiest way in with no credit history'); }
+      if (!A.style && rv.base_via && CASHY.test(rv.base_via)) s += 0.5;   // simple cashback suits a first card
+    }
     else if (A.have && A.have === c.bank) s -= 0.5;                // a second card from another bank spreads your options
     // D2: a tie-breaker only, never a push
-    if (A.salary && A.salary === c.bank) { s += 0.75; why.push(`You already bank with ${BANKL[c.bank]}, which can make applying simpler`); }
+    if (A.salary && A.salary === c.bank) {
+      if (A.have === 'first') { s += 1.75; why.push(`Your salary bank, ${BANKL[c.bank]}: usually the easiest place to get a first card`); }
+      else { s += 0.75; why.push(`You already bank with ${BANKL[c.bank]}, which can make applying simpler`); }
+    }
     scored.push({ c, s, why: [...new Set(why)].slice(0, 4) });
   }
   scored.sort((a, b) => b.s - a.s || (a.c.annual_fee_inr ?? 0) - (b.c.annual_fee_inr ?? 0));
@@ -389,7 +401,13 @@ function recap() {
 function showShortlist(thenTalk) {
   const { pool, top } = shortlist();
   const hi = HI();
-  $('sl-body').innerHTML = top.length ? `<p class="lede-s">${pool} of ${CARDS.length} cards fit what you told us. ${pool > top.length ? `Here are the ${top.length} strongest, with at most 2 from any one bank.` : ''}</p>
+  const fd = CARDS.find((c) => !c.unconfirmed && SECURED(c));
+  // First-timers get the three rules that matter and the honest route in with no credit history. We never predict approval.
+  const tips = A.have === 'first' ? `<div class="first-tips"><b>Your first credit card: three things that matter</b><ul>
+      <li>Pay the <b>full</b> bill by the due date every month. Unpaid amounts usually cost around 3–4% a month.</li>
+      <li>Using it well builds your credit score from the first month, which helps with loans later.</li>
+      <li>The bank decides approval. The easiest routes are usually your salary bank${fd ? `, or a card against a fixed deposit such as the <a href="${esc(fd.source_url)}" target="_blank" rel="noopener">${esc(fd.name)}</a>` : ''}.</li></ul></div>` : '';
+  $('sl-body').innerHTML = top.length ? tips + `<p class="lede-s">${pool} of ${CARDS.length} cards fit what you told us. ${pool > top.length ? `Here are the ${top.length} strongest, with at most 2 from any one bank.` : ''}</p>
     <div class="sl-grid">${top.map((x, i) => `<article class="sl"><span class="rank">${i === 0 ? 'Top match' : '#' + (i + 1)}</span><span class="bk">${esc(x.c.bank_name)}</span><h3>${esc(x.c.name)}</h3>
       <p class="fee">${feeTxt(x.c.annual_fee_inr)}${x.c.annual_fee_inr ? ' a year' : ' · no annual fee'}${x.c.fee_waiver_spend_inr ? ` · waived on ${amt(x.c.fee_waiver_spend_inr)}` : ''}</p>
       <p class="whyh">Why it fits you</p><ul>${(x.why.length ? x.why : ['Matches your answers']).map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
@@ -459,7 +477,10 @@ $('b-talk').addEventListener('click', () => {
   const hi = HI();
   startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
     vars: { entry_source: 'find', answers: answersText() },
-    greet: hi ? `नमस्ते, मैं अपर्णा हूँ, Card Compare पर आपकी AI कार्ड गाइड। हमारे बारे में: हम बैंक नहीं हैं। हमने हर कार्ड की फ़ीस और रिवॉर्ड्स सीधे बैंक की वेबसाइट से पढ़े हैं। मैं आपके ख़र्च के बारे में कुछ छोटे सवाल पूछूँगी, फिर बताऊँगी कि कौन सा कार्ड आपको सबसे ज़्यादा पैसे वापस देगा, रुपयों में। बस दो मिनट लगेंगे। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
+    greet: A.have === 'first' ? (hi
+        ? `नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। पहला क्रेडिट कार्ड, बढ़िया! मैं कुछ छोटे सवाल पूछूँगी, फिर बताऊँगी कि कौन सा कार्ड शुरुआत के लिए आसान है और आपको सबसे ज़्यादा बचत देगा। रास्ते में क्रेडिट कार्ड की ज़रूरी बातें भी समझा दूँगी। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
+        : `Hi, I'm Aparna, your AI card guide. Your first credit card, nice! I'll ask a few quick questions, then show you which card is easy to start with and saves you the most, and I'll explain the few things that matter with a first card along the way. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`)
+      : hi ? `नमस्ते, मैं अपर्णा हूँ, Card Compare पर आपकी AI कार्ड गाइड। हमारे बारे में: हम बैंक नहीं हैं। हमने हर कार्ड की फ़ीस और रिवॉर्ड्स सीधे बैंक की वेबसाइट से पढ़े हैं। मैं आपके ख़र्च के बारे में कुछ छोटे सवाल पूछूँगी, फिर बताऊँगी कि कौन सा कार्ड आपको सबसे ज़्यादा पैसे वापस देगा, रुपयों में। बस दो मिनट लगेंगे। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
       : `Hi, I'm Aparna, your AI card guide here on Card Compare. Quick bit about us: we're not a bank. We've read the fees and rewards of every card here straight from each bank's own website, so you don't have to. I'll ask a few quick questions about how you spend, then tell you which card puts the most money back in your pocket, in rupees, not jargon. It takes about two minutes. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
     onTranscript: (role, line) => { if (role === 'user') hear(line); else { remember('bot', line); heardAparna(line); if (HANDOFF.test(line)) setTimeout(handoff, 2500); } },
     onEnd: () => { if (interviewing) { interviewing = false; if (Object.keys(A).length >= 3) showShortlist(false); } } });
@@ -471,6 +492,8 @@ $('b-reset').addEventListener('click', forget);
 
 // For testing the interview without a microphone: ccHear("mostly petrol, about 15 hazaar a month")
 window.ccHear = hear;
+// "Getting your first credit card?" on the home page: start Help me choose with the first-card answer already set.
+window.ccFirstCard = () => { A.have = 'first'; prune(); paintQ(); };
 window.ccAparna = (line) => { remember('bot', line); heardAparna(line); };
 
 // After a refresh, bring back the answers given so far (done last, once everything above is defined).

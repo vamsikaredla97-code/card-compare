@@ -201,3 +201,11 @@ body:has(#home:not([hidden])) #fab { display: none; }
   .fork .ask b { font-size: 19px; }
 }
 @media (max-width: 420px) { .voice-cta .vc-t small { font-size: 12px; white-space: nowrap; } .voice-cta { padding-right: 18px; } }
+
+/* "Getting your first credit card?" under the voice button */
+.first-line { margin: 22px auto 0; font-size: 16px; color: var(--ink); }
+.first-line a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; }
+.first-line a:hover { opacity: .8; }
+
+.first-tips { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 16px; padding: 14px 18px; margin: 0 0 16px; font-size: 14px; }
+.first-tips ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
