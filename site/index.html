@@ -57,8 +57,27 @@
   #tray.on { transform: none; }
   #tray .wrap { display: flex; align-items: center; gap: var(--s4); padding-top: var(--s3); padding-bottom: var(--s3); border-color: #2a2a2e; }
   #tray .picks { display: flex; gap: var(--s2); flex: 1; flex-wrap: wrap; font-size: var(--fs-small); }
-  #tray .picks span { border: 1px solid #555; padding: var(--s1) var(--s2); }
-  #tray .btn { background: #fff; color: var(--ink); }
+  #tray .picks span { border: 1px solid #555; padding: var(--s1) var(--s2); display: inline-flex; gap: var(--s2); align-items: center; }
+  #tray .picks span button { border: 0; background: none; color: #aaa; cursor: pointer; font-size: 16px; padding: 0; line-height: 1; }
+  #tray .picks .ghost { border-style: dashed; color: #999; }
+  #tray .tc { font-size: var(--fs-small); color: #aaa; white-space: nowrap; }
+  #tray .btn { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #tray .btn:disabled { opacity: .45; cursor: not-allowed; }
+  #tray .tlink { background: none; border: 0; color: #ccc; font: 500 var(--fs-small)/1 var(--font); cursor: pointer; text-decoration: underline; white-space: nowrap; }
+  body:not(.v-know) #tray { display: none; }
+  .row h3 button { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+  .row h3 button:hover { color: var(--accent); text-decoration: underline; }
+  #dd { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--surface); z-index: 37; box-shadow: -16px 0 48px rgba(19,19,21,.18); overflow-y: auto; padding: var(--s6); transform: translateX(105%); transition: transform .25s; }
+  #dd.on { transform: none; }
+  #dd .x { position: absolute; top: var(--s4); right: var(--s4); border: 0; background: none; font-size: 26px; color: var(--muted); cursor: pointer; }
+  #dd .bk { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  #dd h2 { font-size: var(--fs-h); margin: var(--s1) 0 var(--s3); padding-right: var(--s6); }
+  #dd .fees { grid-template-columns: 130px 1fr; margin: var(--s4) 0; }
+  #dd h4 { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: var(--s5) 0 var(--s2); font-weight: 400; }
+  #dd ul { padding-left: 18px; margin: 0; }
+  #dd .acts2 { display: grid; gap: var(--s2); margin-top: var(--s6); }
+  #dd .acts2 .btn { justify-content: center; }
+  #dd .src { font-size: var(--fs-small); color: var(--muted); margin-top: var(--s4); }
   #cmp[hidden] { display: none; }
   .ctable { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-small); table-layout: fixed; }
   .ctable th, .ctable td { text-align: left; vertical-align: top; padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
@@ -333,11 +352,13 @@
   </section>
 </main>
 
+<aside id="dd" role="dialog" aria-labelledby="dd-h" aria-hidden="true"><button class="x" type="button" aria-label="Close">×</button><div id="dd-body"></div></aside>
 <div id="tray" aria-live="polite"><div class="wrap">
+  <span class="tc" id="tray-count"></span>
   <div class="picks" id="picks"></div>
-  <a class="btn small" href="#cmp-anchor" id="go-cmp">Compare now</a>
-  <button class="btn small" type="button" id="ask-cmp" style="background:var(--accent);color:#fff;border-color:var(--accent)">Ask Aparna which is better</button>
-  <button type="button" id="clear-cmp" style="background:none;border:1px solid #666;color:#fff;padding:8px 12px;font:500 14px/1 var(--font);cursor:pointer">Clear</button>
+  <button class="btn small" type="button" id="ask-cmp"><span class="mic" aria-hidden="true"></span>&nbsp; Compare with Aparna</button>
+  <a class="tlink" href="#cmp-anchor" id="go-cmp">Just show the table</a>
+  <button type="button" class="tlink" id="clear-cmp">Clear</button>
 </div></div>
 
 <footer><div class="wrap">
@@ -412,7 +433,7 @@
     $('list').innerHTML = list.map(function (c) {
       var pts = (c.rewards.length ? c.rewards : []).concat(c.benefits).filter(Boolean).slice(0, 3);
       var on = st.picks.indexOf(c.id) >= 0;
-      return '<article class="row" id="' + c.id + '"><div><span class="bk">' + esc(c.bank_name) + '</span><h3>' + esc(c.name) + '</h3><span class="tag">' + esc(LABEL(c.category)) + '</span>' +
+      return '<article class="row" id="' + c.id + '"><div><span class="bk">' + esc(c.bank_name) + '</span><h3><button type="button" class="open-dd" data-id="' + c.id + '">' + esc(c.name) + '</button></h3><span class="tag">' + esc(LABEL(c.category)) + '</span>' +
         (c.invite_only ? ' <span class="tag">Invite only</span>' : '') +
         '<ul>' + pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
         '<dl class="fees">' + feeRow('Joining fee', c.joining_fee_inr, function (v) { return v ? r(v) : 'Free'; }) + feeRow('Annual fee', c.annual_fee_inr, function (v) { return v ? r(v) : 'Free'; }) +
@@ -427,7 +448,11 @@
   }
   function renderCompare() {
     var picks = st.picks.map(function (id) { return CARDS.find(function (c) { return c.id === id; }); }).filter(Boolean);
-    $('picks').innerHTML = picks.map(function (c) { return '<span>' + esc(c.name) + '</span>'; }).join('');
+    $('picks').innerHTML = picks.map(function (c) { return '<span>' + esc(c.name) + ' <button type="button" data-unpick="' + c.id + '" aria-label="Remove">×</button></span>'; }).join('') +
+      (picks.length < 3 ? '<span class="ghost">' + (picks.length < 2 ? '+ pick ' + (2 - picks.length) + ' more' : '+ 1 more (optional)') + '</span>' : '');
+    $('tray-count').textContent = picks.length + ' of 3 picked';
+    $('ask-cmp').disabled = picks.length < 2;
+    window.ccPicks = st.picks.slice();
     $('tray').classList.toggle('on', picks.length > 0);
     $('cmp').hidden = picks.length < 2; $('cmp-hint').hidden = picks.length >= 2;
     if (picks.length < 2) return;
@@ -480,6 +505,39 @@
   });
   function alertTray() { $('picks').insertAdjacentHTML('beforeend', '<span style="border-color:#f87171">Up to 3 cards</span>'); setTimeout(renderCompare, 1500); }
   $('clear-cmp').addEventListener('click', function () { st.picks = []; renderCompare(); render(); });
+  function togglePick(id, on) {
+    if (on && st.picks.indexOf(id) < 0) { if (st.picks.length >= 3) { alertTray(); return false; } st.picks.push(id); }
+    if (!on) st.picks = st.picks.filter(function (x) { return x !== id; });
+    renderCompare(); render(); return true;
+  }
+  $('picks').addEventListener('click', function (e) { var b = e.target.closest('button[data-unpick]'); if (b) { togglePick(b.dataset.unpick, false); if (window.ccDDRefresh) window.ccDDRefresh(); } });
+  // Card deep-dive: everything the bank states about one card, with Ask Aparna, Add to compare and the bank's page.
+  var ddId = null;
+  function openDD(id) {
+    var c = CARDS.find(function (x) { return x.id === id; }); if (!c) return; ddId = id;
+    var on = st.picks.indexOf(id) >= 0;
+    var li = function (a) { return a.length ? '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Not stated on the bank\'s page.</p>'; };
+    $('dd-body').innerHTML = '<span class="bk">' + esc(c.bank_name) + ' · ' + esc(LABEL(c.category)) + '</span><h2 id="dd-h">' + esc(c.name) + '</h2>' +
+      '<dl class="fees">' + feeRow('Joining fee', c.joining_fee_inr, function (v) { return v ? r(v) : 'Free'; }) + feeRow('Annual fee', c.annual_fee_inr, function (v) { return v ? r(v) : 'Free'; }) +
+      feeRow('Fee waiver', c.fee_waiver_spend_inr, function (v) { return 'On ' + amt(v) + ' spend a year'; }) + feeRow('Lounges', c.lounges, function (v) { return esc(v) + ' a year'; }) +
+      feeRow('Forex markup', c.forex_markup_pct, function (v) { return v + '%'; }) + '<dt>UPI (RuPay)</dt><dd>' + (c.upi ? 'Yes' : 'No') + '</dd></dl>' +
+      (c.rewards.length ? '<h4>Rewards</h4>' + li(c.rewards) : '') + '<h4>Benefits the bank lists</h4>' + li(c.benefits) +
+      (c.invite_only ? '<p class="note">Invite only: the bank offers it to selected customers.</p>' : '') +
+      '<div class="acts2"><button class="btn askk" type="button" data-id="' + c.id + '"><span class="mic" aria-hidden="true"></span>&nbsp; Ask Aparna if it suits me</button>' +
+      '<button class="btn ghost" type="button" id="dd-pick">' + (on ? '✓ In your compare list (remove)' : '+ Add to compare') + '</button>' +
+      '<a class="btn ghost" href="' + esc(c.source_url) + '" target="_blank" rel="noopener">View on ' + esc(c.bank_name) + '</a></div>' +
+      '<p class="src">Source: ' + esc(c.bank_name) + ' website, read 16 December 2026. Fees are plus 18% GST. Income and age criteria are on the bank\'s page.</p>';
+    $('dd').classList.add('on'); $('dd').setAttribute('aria-hidden', 'false'); $('dd').querySelector('.x').focus();
+  }
+  function closeDD() { $('dd').classList.remove('on'); $('dd').setAttribute('aria-hidden', 'true'); ddId = null; }
+  window.ccDDRefresh = function () { if (ddId) openDD(ddId); };
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('.open-dd'); if (o) { openDD(o.dataset.id); return; }
+    if (e.target.id === 'dd-pick') { togglePick(ddId, st.picks.indexOf(ddId) < 0); openDD(ddId); return; }
+    if (e.target.closest('#dd .askk')) closeDD();
+  });
+  $('dd').querySelector('.x').addEventListener('click', closeDD);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ddId) closeDD(); });
   render(); renderCompare();
 })();
 </script>
@@ -593,11 +651,13 @@
       : "Hi! I'm Aparna, an AI card advisor on Card Compare. I see you're looking at the " + c.name + ". I can tell you what it's good for, and check in a couple of questions whether it suits you or another card does better. Shall I start?");
   });
   $('ask-cmp').addEventListener('click', () => {
-    const picks = [...document.querySelectorAll('.pick:checked')].map(i => byId(i.value)).filter(Boolean);
-    if (!picks.length) return;
+    const picks = (window.ccPicks || []).map(byId).filter(Boolean);
+    if (picks.length < 2) return;
+    document.getElementById('cmp-anchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
     const names = picks.map(c => c.name);
     const list = names.length > 1 ? names.slice(0, -1).join(', ') + (lang === 'Hindi' ? ' और ' : ' and ') + names[names.length - 1] : names[0];
-    call({ entry_source: 'compare', compare_list: picks.map(c => c.name + ' (' + c.bank_name + ')').join('; ') }, lang === 'Hindi'
+    const fact = (c) => `${c.name} (${c.bank_name}): annual fee ${c.annual_fee_inr == null ? 'not stated' : c.annual_fee_inr ? c.annual_fee_inr + ' rupees' : 'free'}${c.fee_waiver_spend_inr ? ', waived on ' + c.fee_waiver_spend_inr + ' rupees spend a year' : ''}; ${c.rewards.concat(c.benefits).slice(0, 3).join('; ')}`;
+    call({ entry_source: 'compare', compare_list: picks.map(c => c.name + ' (' + c.bank_name + ')').join('; '), compare_facts: picks.map(fact).join(' | ') }, lang === 'Hindi'
       ? 'नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। आप ' + list + ' की तुलना कर रहे हैं। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?'
       : "Hi! I'm Aparna, an AI card advisor on Card Compare. You're comparing " + list + ". What matters most to you: a low fee, rewards on your spending, or travel perks?");
   });
@@ -610,6 +670,7 @@
       if (['home', 'know', 'discover'].indexOf(v) < 0) v = 'home';
       ['home', 'know', 'discover'].forEach(function (id) { document.getElementById(id).hidden = id !== v; });
       if (window.ccHideNudge) window.ccHideNudge();
+      document.body.className = document.body.className.replace(/\bv-\w+/g, '').trim() + ' v-' + v;
       window.scrollTo(0, 0);
     }
     window.addEventListener('hashchange', show); show();
