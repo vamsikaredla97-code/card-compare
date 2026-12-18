@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Compare · Compare credit cards from India's top banks</title>
+<meta name="description" content="Card Compare: credit cards from HDFC Bank, SBI Card, ICICI Bank, Axis Bank and Kotak side by side. Fees, waivers and benefits as each bank states them. A demo comparison site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hub.css">
+<style>
+  .cc-top .logo .mark { background: var(--ink); }
+  .cc-top nav { border: 0; gap: var(--s1); }
+  .cc-top nav a { border: 0; padding: var(--s2) var(--s3); }
+
+  .cc-hero { padding: var(--s7) 0 var(--s6); }
+  .cc-hero h1 { font-size: 48px; max-width: 16em; }
+  .search { display: flex; gap: var(--s2); margin-top: var(--s5); max-width: 640px; }
+  .search input { flex: 1; font: inherit; font-size: var(--fs-body); padding: var(--s3) var(--s4); border: 1px solid var(--line); background: var(--surface); }
+  .quick { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
+  .quick button { border: 1px solid var(--line); background: var(--surface); padding: var(--s2) var(--s3); font: 500 var(--fs-small)/1 var(--font); cursor: pointer; color: var(--ink); }
+  .quick button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stats { display: flex; gap: var(--s6); margin-top: var(--s6); flex-wrap: wrap; }
+  .stats div b { display: block; font-size: var(--fs-h); font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; }
+  .stats div span { color: var(--muted); font-size: var(--fs-small); }
+
+  .layout { display: grid; grid-template-columns: 240px 1fr; gap: var(--s6); align-items: start; padding-top: var(--s6); }
+  .filters { position: sticky; top: 88px; background: var(--surface); border: 1px solid var(--line); padding: var(--s4); font-size: var(--fs-small); }
+  .filters h3 { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 400; margin: var(--s4) 0 var(--s2); }
+  .filters h3:first-child { margin-top: 0; }
+  .filters label { display: flex; gap: var(--s2); align-items: center; padding: 3px 0; cursor: pointer; }
+  .filters label span { margin-left: auto; color: var(--muted); font-size: var(--fs-label); }
+  .filters .reset { margin-top: var(--s4); background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font: inherit; }
+
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); margin-bottom: var(--s4); flex-wrap: wrap; }
+  .bar select { font: inherit; padding: var(--s2) var(--s3); border: 1px solid var(--line); background: var(--surface); }
+  .list { display: grid; gap: var(--s3); }
+  .row { background: var(--surface); border: 1px solid var(--line); display: grid; grid-template-columns: minmax(0,1fr) 250px 176px; gap: var(--s5); padding: var(--s5); }
+  .row .bk { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .row h3 { font-size: var(--fs-body); margin: var(--s1) 0 var(--s2); }
+  .row .tag { display: inline-block; font-size: var(--fs-label); border: 1px solid var(--accent); color: var(--accent); padding: 2px var(--s2); }
+  .row ul { margin: var(--s3) 0 0; padding-left: 18px; font-size: var(--fs-small); color: var(--ink2); }
+  .row ul li { margin: 2px 0; }
+  .fees { font-size: var(--fs-small); display: grid; grid-template-columns: 96px 1fr; margin: 0; gap: var(--s1) var(--s3); align-content: start; }
+  .fees dt { color: var(--muted); }
+  .fees dd { margin: 0; font-weight: 500; }
+  .fees dd.ns { color: var(--muted); font-weight: 400; }
+  .acts { display: flex; flex-direction: column; gap: var(--s2); }
+  .acts .btn { justify-content: center; }
+  .acts label { font-size: var(--fs-small); display: flex; gap: var(--s2); align-items: center; cursor: pointer; }
+  .src { font-size: var(--fs-label); color: var(--muted); margin-top: var(--s2); }
+  .empty { padding: var(--s7); text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line2); }
+
+  /* Compare tray + table */
+  #tray { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; z-index: 30; transform: translateY(100%); transition: transform .2s; }
+  #tray.on { transform: none; }
+  #tray .wrap { display: flex; align-items: center; gap: var(--s4); padding-top: var(--s3); padding-bottom: var(--s3); border-color: #2a2a2e; }
+  #tray .picks { display: flex; gap: var(--s2); flex: 1; flex-wrap: wrap; font-size: var(--fs-small); }
+  #tray .picks span { border: 1px solid #555; padding: var(--s1) var(--s2); }
+  #tray .btn { background: #fff; color: var(--ink); }
+  #cmp[hidden] { display: none; }
+  .ctable { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-small); table-layout: fixed; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
+  .ctable thead th { border-top: 0; font-weight: 500; font-size: var(--fs-body); color: var(--ink); text-transform: none; letter-spacing: -0.01em; }
+  .ctable thead th .note { text-transform: none; letter-spacing: 0; }
+  .ctable tbody th { text-transform: none; letter-spacing: 0; font-size: var(--fs-small); }
+  .ctable tbody th { color: var(--muted); font-weight: 400; width: 160px; }
+  .ctable td.best { background: var(--good-soft); }
+  .ctable ul { margin: 0; padding-left: 16px; }
+  #fab { position: fixed; right: 24px; bottom: 24px; z-index: 35; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s3); }
+  body:has(#kcall:not([hidden])) #fab { display: none; }
+  /* Collapsed: a small launcher */
+  #fab .pill { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s5) var(--s3) var(--s3); background: var(--ink); color: #fff; border: 0; cursor: pointer;
+               font: 500 var(--fs-body)/1 var(--font); box-shadow: 0 10px 30px rgba(19,19,21,.22); }
+  #fab .av { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none; }
+  #fab .av svg { width: 22px; height: 22px; }
+  #fab.open .pill { display: none; }
+  /* Open: Kavya greets */
+  #fab .card { display: none; width: 420px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 16px 48px rgba(19,19,21,.18); }
+  #fab.open .card { display: block; animation: rise .35s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  #fab .fh { display: flex; gap: var(--s4); align-items: center; padding: var(--s5) var(--s5) var(--s4); }
+  #fab .card .av { width: 52px; height: 52px; } #fab .card .av svg { width: 26px; height: 26px; }
+  #fab .fh b { display: block; font-weight: 500; font-size: var(--fs-sub); line-height: 1.3; }
+  #fab .fh .fs { color: var(--muted); font-size: var(--fs-small); }
+  #fab .fh .on { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--good); margin-right: var(--s1); vertical-align: middle; }
+  #fab .x { margin-left: auto; align-self: start; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 20px; line-height: 1; padding: 0 var(--s1); }
+  #fab .bubble { margin: 0 var(--s5); padding: var(--s4) var(--s5); background: var(--accent-soft); border-left: 3px solid var(--accent); font-size: var(--fs-sub); line-height: 1.45; letter-spacing: -0.01em; }
+  #fab .quick { display: grid; gap: var(--s2); padding: var(--s4) var(--s5) 0; }
+  #fab .quick button { border: 1px solid var(--accent); background: var(--surface); color: var(--accent); padding: var(--s3) var(--s4); font: 500 var(--fs-body)/1.2 var(--font); cursor: pointer; text-align: left; display: flex; justify-content: space-between; }
+  #fab .quick button::after { content: "→"; }
+  #fab .quick button:hover { background: var(--accent-soft); }
+  #fab .ff { display: flex; gap: var(--s3); align-items: stretch; padding: var(--s5); }
+  #fab .ff .btn { padding: var(--s4) var(--s5); font-size: var(--fs-body); }
+  #fab .ff .btn { flex: 1; justify-content: center; }
+  #fab .talkin { display: grid; grid-template-columns: 1fr 1fr; margin: 0 var(--s5) var(--s4); border: 1px solid var(--line); }
+  #fab .talkin button { border: 0; background: var(--surface); padding: var(--s3); font: 500 var(--fs-body)/1 var(--font); cursor: pointer; color: var(--ink); }
+  #fab .talkin button + button { border-left: 1px solid var(--line); }
+  #fab .talkin button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  #fab .fine { margin: 0; padding: 0 var(--s5) var(--s5); color: var(--muted); font-size: var(--fs-small); }
+  @media (max-width: 860px) { #fab { right: 16px; bottom: 16px; } #fab .card { width: calc(100vw - 32px); } }
+  @media (prefers-reduced-motion: reduce) { #fab.open .card { animation: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  body:has(#tray.on) #fab, body:has(#tray.on) #kcall { bottom: 88px !important; }
+  .acts .askk { border: 1px solid var(--accent); background: var(--surface); color: var(--accent); padding: var(--s2) var(--s3); font: 500 var(--fs-small)/1.2 var(--font); cursor: pointer; }
+  .acts .askk:hover { background: var(--accent-soft); }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; } .filters { position: static; }
+    .row { grid-template-columns: 1fr; } .cc-hero h1 { font-size: 36px; }
+    .cc-top nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top cc-top"><div class="wrap">
+  <a class="logo" href="/compare"><span class="mark">CC</span>Card Compare</a>
+  <nav>
+    <a href="#cards">All cards</a>
+    <a href="#cmp-anchor">Compare</a>
+    <button class="btn small" type="button" id="talk-top">Talk to Kavya</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="cc-hero">
+    <p class="kicker">Credit cards from India's top 5 banks</p>
+    <h1>Compare credit cards. <span class="hl">Pick the one that pays.</span></h1>
+    <p class="lede">Fees, fee waivers and benefits, side by side, as each bank states them on its own website.</p>
+    <div class="search"><input id="q" type="search" placeholder="Search a card or bank, e.g. Millennia, IndianOil, Axis" aria-label="Search cards"></div>
+    <div class="quick" id="quick" role="group" aria-label="Card type"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="layout" id="cards">
+    <aside class="filters" aria-label="Filters">
+      <h3>Bank</h3><div id="f-bank"></div>
+      <h3>Annual fee</h3><div id="f-fee"></div>
+      <h3>Features</h3><div id="f-feat"></div>
+      <button class="reset" type="button" id="reset">Clear all filters</button>
+    </aside>
+    <div>
+      <div class="bar">
+        <span id="count" class="muted"></span>
+        <label class="note">Sort <select id="sort">
+          <option value="fee">Annual fee: low to high</option>
+          <option value="fee-desc">Annual fee: high to low</option>
+          <option value="bank">Bank</option>
+          <option value="name">Card name</option>
+        </select></label>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <section class="block" id="cmp-anchor">
+    <h2>Compare side by side</h2>
+    <p class="sub" id="cmp-hint">Tick "Compare" on up to 3 cards to see them here.</p>
+    <div id="cmp" hidden></div>
+  </section>
+</main>
+
+<div id="tray" aria-live="polite"><div class="wrap">
+  <div class="picks" id="picks"></div>
+  <a class="btn small" href="#cmp-anchor" id="go-cmp">Compare now</a>
+  <button class="btn small" type="button" id="ask-cmp" style="background:var(--accent);color:#fff;border-color:var(--accent)">Ask Kavya which is better</button>
+  <button type="button" id="clear-cmp" style="background:none;border:1px solid #666;color:#fff;padding:8px 12px;font:500 14px/1 var(--font);cursor:pointer">Clear</button>
+</div></div>
+
+<footer><div class="wrap">
+  <span>Card Compare is a demo comparison site, not affiliated with any bank. Figures were read on each bank's own website on <span id="asof"></span>; fees are plus 18% GST. Always check the bank's page before you apply.</span>
+  <span>Built on Sarvam Voice Agents</span>
+</div></footer>
+
+<script src="/marketplace.js"></script>
+<script>
+(function () {
+  var CARDS = window.CC_CARDS || [], $ = function (id) { return document.getElementById(id); };
+  var BANKS = { hdfc: 'HDFC Bank', sbi: 'SBI Card', icici: 'ICICI Bank', axis: 'Axis Bank', kotak: 'Kotak Mahindra Bank' };
+  var CATS = ['travel', 'shopping', 'cashback', 'fuel', 'dining & entertainment', 'upi & everyday', 'rewards', 'premium', 'secured'];
+  var FEES = [['free', 'Lifetime free / ₹0', function (f) { return f === 0; }], ['low', 'Up to ₹1,000', function (f) { return f > 0 && f <= 1000; }],
+              ['mid', '₹1,001 – ₹5,000', function (f) { return f > 1000 && f <= 5000; }], ['high', 'Above ₹5,000', function (f) { return f > 5000; }]];
+  var FEAT = [['waiver', 'Fee waiver stated', function (c) { return !!c.fee_waiver_spend_inr; }], ['upi', 'UPI / RuPay', function (c) { return c.upi; }],
+              ['lounge', 'Lounge access stated', function (c) { return !!c.lounges || /lounge/i.test(c.benefits.join(' ')); }]];
+  var st = { q: '', cat: null, banks: {}, fees: {}, feat: {}, sort: 'fee', picks: [] };
+  var LABEL = function (c) { return ({ 'upi & everyday': 'UPI & everyday' })[c] || (c[0].toUpperCase() + c.slice(1)); };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
+  var r = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
+  var amt = function (n) { return n >= 100000 ? '₹' + (n / 100000).toString().replace(/\.0+$/, '') + ' lakh' : r(n); };
+
+  // stats
+  var banks = Object.keys(BANKS).filter(function (b) { return CARDS.some(function (c) { return c.bank === b; }); });
+  $('stats').innerHTML = '<div><b>' + CARDS.length + '</b><span>credit cards</span></div><div><b>' + banks.length + '</b><span>banks</span></div>' +
+    '<div><b>' + CARDS.filter(function (c) { return c.annual_fee_inr === 0; }).length + '</b><span>with no annual fee</span></div>';
+  var d = new Date(window.CC_AS_OF + 'T00:00:00'); $('asof').textContent = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  // filter controls
+  $('quick').innerHTML = '<button type="button" data-cat="" aria-pressed="true">All</button>' + CATS.map(function (c) {
+    var n = CARDS.filter(function (x) { return x.category === c; }).length;
+    return n ? '<button type="button" data-cat="' + c + '" aria-pressed="false">' + LABEL(c) + ' · ' + n + '</button>' : '';
+  }).join('');
+  function box(group, key, label, n) { return '<label><input type="checkbox" data-g="' + group + '" value="' + key + '"> ' + esc(label) + '<span>' + n + '</span></label>'; }
+  $('f-bank').innerHTML = banks.map(function (b) { return box('banks', b, BANKS[b], CARDS.filter(function (c) { return c.bank === b; }).length); }).join('');
+  $('f-fee').innerHTML = FEES.map(function (f) { return box('fees', f[0], f[1], CARDS.filter(function (c) { return c.annual_fee_inr != null && f[2](c.annual_fee_inr); }).length); }).join('');
+  $('f-feat').innerHTML = FEAT.map(function (f) { return box('feat', f[0], f[1], CARDS.filter(f[2]).length); }).join('');
+
+  function visible() {
+    var q = st.q.toLowerCase(), bsel = Object.keys(st.banks).filter(function (k) { return st.banks[k]; }),
+        fsel = FEES.filter(function (f) { return st.fees[f[0]]; }), xsel = FEAT.filter(function (f) { return st.feat[f[0]]; });
+    var out = CARDS.filter(function (c) {
+      if (q && (c.name + ' ' + c.bank_name + ' ' + c.category + ' ' + c.benefits.join(' ')).toLowerCase().indexOf(q) < 0) return false;
+      if (st.cat && c.category !== st.cat) return false;
+      if (bsel.length && bsel.indexOf(c.bank) < 0) return false;
+      if (fsel.length && !fsel.some(function (f) { return c.annual_fee_inr != null && f[2](c.annual_fee_inr); })) return false;
+      if (xsel.length && !xsel.every(function (f) { return f[2](c); })) return false;
+      return true;
+    });
+    var s = st.sort;
+    out.sort(function (a, b) {
+      if (s === 'fee') return (a.annual_fee_inr ?? 1e9) - (b.annual_fee_inr ?? 1e9) || a.name.localeCompare(b.name);
+      if (s === 'fee-desc') return (b.annual_fee_inr ?? -1) - (a.annual_fee_inr ?? -1);
+      if (s === 'bank') return a.bank_name.localeCompare(b.bank_name) || a.name.localeCompare(b.name);
+      return a.name.localeCompare(b.name);
+    });
+    return out;
+  }
+  function feeRow(label, v, fmt) { return '<dt>' + label + '</dt>' + (v == null ? '<dd class="ns">Not stated</dd>' : '<dd>' + fmt(v) + '</dd>'); }
+  function render() {
+    var list = visible();
+    $('count').textContent = list.length + ' of ' + CARDS.length + ' cards';
+    if (!list.length) { $('list').innerHTML = '<div class="empty">No card matches these filters. <button class="reset" type="button" onclick="document.getElementById(\'reset\').click()">Clear filters</button></div>'; return; }
+    $('list').innerHTML = list.map(function (c) {
+      var pts = (c.rewards.length ? c.rewards : []).concat(c.benefits).filter(Boolean).slice(0, 3);
+      var on = st.picks.indexOf(c.id) >= 0;
+      return '<article class="row" id="' + c.id + '"><div><span class="bk">' + esc(c.bank_name) + '</span><h3>' + esc(c.name) + '</h3><span class="tag">' + esc(LABEL(c.category)) + '</span>' +
+        (c.invite_only ? ' <span class="tag">Invite only</span>' : '') +
+        '<ul>' + pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
+        '<dl class="fees">' + feeRow('Joining fee', c.joining_fee_inr, function (v) { return v ? r(v) : 'Free'; }) + feeRow('Annual fee', c.annual_fee_inr, function (v) { return v ? r(v) : 'Free'; }) +
+        feeRow('Fee waiver', c.fee_waiver_spend_inr, function (v) { return 'On ' + amt(v) + ' spend a year'; }) +
+        (c.lounges ? feeRow('Lounges', c.lounges, function (v) { return esc(v) + ' a year'; }) : '') +
+        (c.forex_markup_pct ? feeRow('Forex markup', c.forex_markup_pct, function (v) { return v + '%'; }) : '') + '</dl>' +
+        '<div class="acts"><a class="btn small" href="' + esc(c.source_url) + '" target="_blank" rel="noopener">View on bank site</a>' +
+        '<button type="button" class="askk" data-id="' + c.id + '">Ask Kavya about this card</button>' +
+        '<label><input type="checkbox" class="pick" value="' + c.id + '"' + (on ? ' checked' : '') + '> Compare</label>' +
+        '<span class="src">Source: ' + esc(c.bank_name) + ' ' + (c.detail === 'product page' ? 'card page' : 'cards page') + '</span></div></article>';
+    }).join('');
+  }
+  function renderCompare() {
+    var picks = st.picks.map(function (id) { return CARDS.find(function (c) { return c.id === id; }); }).filter(Boolean);
+    $('picks').innerHTML = picks.map(function (c) { return '<span>' + esc(c.name) + '</span>'; }).join('');
+    $('tray').classList.toggle('on', picks.length > 0);
+    $('cmp').hidden = picks.length < 2; $('cmp-hint').hidden = picks.length >= 2;
+    if (picks.length < 2) return;
+    var low = Math.min.apply(null, picks.map(function (c) { return c.annual_fee_inr ?? 1e9; }));
+    var row = function (label, fn, best) {
+      return '<tr><th>' + label + '</th>' + picks.map(function (c) { var v = fn(c); return '<td' + (best && best(c) ? ' class="best"' : '') + '>' + (v == null || v === '' ? '<span class="muted">Not stated</span>' : v) + '</td>'; }).join('') + '</tr>';
+    };
+    $('cmp').innerHTML = '<table class="ctable"><thead><tr><th></th>' + picks.map(function (c) { return '<th>' + esc(c.name) + '<div class="note">' + esc(c.bank_name) + '</div></th>'; }).join('') + '</tr></thead><tbody>' +
+      row('Type', function (c) { return esc(LABEL(c.category)); }) +
+      row('Joining fee', function (c) { return c.joining_fee_inr == null ? null : (c.joining_fee_inr ? r(c.joining_fee_inr) : 'Free'); }) +
+      row('Annual fee', function (c) { return c.annual_fee_inr == null ? null : (c.annual_fee_inr ? r(c.annual_fee_inr) : 'Free'); }, function (c) { return c.annual_fee_inr === low; }) +
+      row('Fee waiver', function (c) { return c.fee_waiver_spend_inr ? 'On ' + amt(c.fee_waiver_spend_inr) + ' spend' : null; }) +
+      row('Rewards', function (c) { return c.rewards.length ? '<ul>' + c.rewards.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : null; }) +
+      row('Benefits', function (c) { return c.benefits.length ? '<ul>' + c.benefits.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : null; }) +
+      row('Lounges', function (c) { return c.lounges ? esc(c.lounges) + ' a year' : null; }) +
+      row('Forex markup', function (c) { return c.forex_markup_pct ? c.forex_markup_pct + '%' : null; }) +
+      row('', function (c) { return '<a href="' + esc(c.source_url) + '" target="_blank" rel="noopener">View on ' + esc(c.bank_name) + ' ↗</a>'; }) +
+      '</tbody></table><p class="note" style="margin-top:var(--s3)">Lowest annual fee highlighted. Fees are plus 18% GST.</p>';
+  }
+
+  $('q').addEventListener('input', function (e) { st.q = e.target.value; render(); });
+  $('sort').addEventListener('change', function (e) { st.sort = e.target.value; render(); });
+  $('quick').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    st.cat = b.dataset.cat || null;
+    [].forEach.call($('quick').querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    render();
+  });
+  document.querySelector('.filters').addEventListener('change', function (e) { var t = e.target; if (t.dataset.g) { st[t.dataset.g][t.value] = t.checked; render(); } });
+  $('reset').addEventListener('click', function () {
+    st = Object.assign(st, { q: '', cat: null, banks: {}, fees: {}, feat: {} }); $('q').value = '';
+    [].forEach.call(document.querySelectorAll('.filters input'), function (i) { i.checked = false; });
+    [].forEach.call($('quick').querySelectorAll('button'), function (x, i) { x.setAttribute('aria-pressed', String(i === 0)); });
+    render();
+  });
+  $('list').addEventListener('change', function (e) {
+    var t = e.target; if (!t.classList.contains('pick')) return;
+    if (t.checked) { if (st.picks.length >= 3) { t.checked = false; alertTray(); return; } st.picks.push(t.value); }
+    else st.picks = st.picks.filter(function (id) { return id !== t.value; });
+    renderCompare();
+  });
+  function alertTray() { $('picks').insertAdjacentHTML('beforeend', '<span style="border-color:#f87171">Up to 3 cards</span>'); setTimeout(renderCompare, 1500); }
+  $('clear-cmp').addEventListener('click', function () { st.picks = []; renderCompare(); render(); });
+  render(); renderCompare();
+})();
+</script>
+
+<aside id="fab" aria-label="Kavya, Card Compare's voice advisor">
+  <div class="card" role="dialog" aria-labelledby="fab-name" aria-live="polite">
+    <div class="fh"><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>
+      <div><b id="fab-name">Kavya</b><span class="fs"><span class="on"></span><span id="fab-sub">AI card advisor · not tied to any bank</span></span></div>
+      <button class="x" type="button" id="fab-close" aria-label="Close">×</button>
+    </div>
+    <div class="talkin" role="group" aria-label="Language for the conversation / बातचीत की भाषा">
+      <button type="button" data-lang="English">English</button><button type="button" data-lang="Hindi" lang="hi">हिंदी</button>
+    </div>
+    <p class="bubble" id="fab-hello">Hi, I'm Kavya. Tell me how you spend, and I'll find the card that pays you most.</p>
+    <div class="quick" id="fab-quick">
+      <button type="button" data-intent="find" data-en="Find the best card for me" data-hi="मेरे लिए सबसे अच्छा कार्ड ढूँढिए">Find the best card for me</button>
+      <button type="button" data-intent="free" data-en="Show me lifetime-free cards" data-hi="लाइफ़टाइम फ़्री कार्ड दिखाइए">Show me lifetime-free cards</button>
+      <button type="button" data-intent="travel" data-en="I travel a lot" data-hi="मैं बहुत ट्रैवल करता/करती हूँ">I travel a lot</button>
+    </div>
+    <div class="ff"><button class="btn" type="button" id="fab-talk">Talk to Kavya</button></div>
+    <p class="fine" id="fab-fine">A voice call in your browser. Allow the microphone when asked.</p>
+  </div>
+  <button class="pill" type="button" id="fab-pill"><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span id="fab-pill-t">Talk to Kavya</span></button>
+</aside>
+<script type="module">
+  // Kavya sits on Card Compare: one call module, started from the corner pop-up, the header, a card, or the compare bar.
+  import { startCall } from '/call.js';
+  const $ = (id) => document.getElementById(id);
+  let lang = localStorage.getItem('cc_lang') || 'English';
+  // The page stays in English. Only the conversation with Kavya changes language; Hindi is shown in Devanagari.
+  const UI = {
+    English: { name: 'Kavya', sub: 'AI card advisor · not tied to any bank', hello: "Hi, I'm Kavya. Tell me how you spend, and I'll find the card that pays you most.",
+               talk: 'Talk to Kavya', fine: 'A voice call in your browser. Allow the microphone when asked.' },
+    Hindi:   { name: 'काव्या', sub: 'AI कार्ड सलाहकार · किसी बैंक से जुड़ी नहीं', hello: 'नमस्ते, मैं काव्या हूँ। बताइए आपका ख़र्च कहाँ होता है, मैं आपके लिए सबसे फ़ायदेमंद कार्ड ढूँढूँगी।',
+               talk: 'काव्या से बात करें', fine: 'आपके ब्राउज़र में वॉइस कॉल। पूछे जाने पर माइक्रोफ़ोन की अनुमति दें।' }
+  };
+  const FINE = { English: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', Hindi: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।' };
+  function paintLang() {
+    const t = UI[lang], hi = lang === 'Hindi';
+    document.querySelectorAll('#fab .talkin button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    $('fab-name').textContent = t.name; $('fab-sub').textContent = t.sub; $('fab-hello').textContent = t.hello;
+    $('fab-talk').textContent = t.talk; $('fab-pill-t').textContent = t.talk; $('fab-fine').textContent = t.fine;
+    document.querySelectorAll('#fab-quick button').forEach(b => { b.textContent = hi ? b.dataset.hi : b.dataset.en; });
+    ['fab-hello', 'fab-quick', 'fab-name', 'fab-sub', 'fab-talk', 'fab-fine', 'fab-pill-t'].forEach(id => hi ? $(id).setAttribute('lang', 'hi') : $(id).removeAttribute('lang'));
+  }
+  document.querySelectorAll('#fab .talkin button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('cc_lang', lang); paintLang(); }));
+  paintLang();
+  // Opens on its own a few seconds after arrival, once per visit, never during a call. Voice starts only on a tap (browser rule).
+  const fab = $('fab');
+  const openFab = () => fab.classList.add('open');
+  const closeFab = () => { fab.classList.remove('open'); sessionStorage.setItem('kavya_closed', '1'); $('fab-pill').focus(); };
+  $('fab-close').addEventListener('click', closeFab);
+  $('fab-pill').addEventListener('click', openFab);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fab.classList.contains('open')) closeFab(); });
+  if (!sessionStorage.getItem('kavya_closed') && !sessionStorage.getItem('kavya_greeted')) {
+    setTimeout(() => { if (!document.querySelector('#kcall:not([hidden])')) { openFab(); sessionStorage.setItem('kavya_greeted', '1'); } }, 4000);
+  }
+
+  const N = (window.CC_CARDS || []).length;
+  const GREET = {
+    hello: { English: `Hi! I'm Kavya, an AI card advisor on Card Compare. I'm not tied to any bank. How can I help you today?`,
+             Hindi: 'नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। मैं किसी बैंक से जुड़ी नहीं हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?' },
+    find: { English: `Hi! I'm Kavya, an AI card advisor on Card Compare. Let's find your best card out of ${N}. Where does most of your money go: online shopping, food delivery, fuel, travel, or UPI and bills?`,
+            Hindi: `नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। चलिए ${N} कार्ड्स में से आपके लिए सबसे अच्छा ढूँढते हैं। आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, फ़ूड डिलीवरी, पेट्रोल, ट्रैवल या UPI और बिल?` },
+    free: { English: "Hi! I'm Kavya, an AI card advisor on Card Compare. There are some good lifetime-free cards here. What do you spend on most, so I can pick the free one that pays you back?",
+            Hindi: 'नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। यहाँ कुछ अच्छे लाइफ़टाइम फ़्री कार्ड हैं। आपका ज़्यादा ख़र्च किस पर होता है, ताकि मैं सही फ़्री कार्ड चुन सकूँ?' },
+    travel: { English: "Hi! I'm Kavya, an AI card advisor on Card Compare. Travel cards differ a lot on lounges, miles and forex. Do you fly mostly within India, or abroad too?",
+              Hindi: 'नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। ट्रैवल कार्ड्स में लाउंज, माइल्स और फ़ॉरेक्स का बड़ा फ़र्क़ होता है। आप ज़्यादातर भारत में उड़ते हैं, या विदेश भी?' }
+  };
+  function filters() {
+    const f = [...document.querySelectorAll('.filters input:checked')].map(i => i.parentElement.textContent.replace(/\d+$/, '').trim());
+    const cat = document.querySelector('#quick button[aria-pressed="true"]');
+    if (cat && cat.dataset.cat) f.unshift(cat.dataset.cat);
+    return f.join(', ');
+  }
+  function call(vars, greet) {
+    fab.classList.remove('open'); sessionStorage.setItem('kavya_greeted', '1');
+    const fl = filters(); if (fl) vars.filters = fl;
+    startCall({ agent: 'compare', persona: 'Kavya', vars, greet, lang, fine: FINE });
+  }
+  const byId = (id) => (window.CC_CARDS || []).find(c => c.id === id);
+  const general = (intent) => call({ entry_source: 'web_direct' }, GREET[intent || 'hello'][lang]);
+  document.querySelectorAll('#fab-quick button').forEach(b => b.addEventListener('click', () => general(b.dataset.intent)));
+  $('fab-talk').addEventListener('click', () => general());
+  $('talk-top').addEventListener('click', () => general());
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button.askk'); if (!b) return;
+    const c = byId(b.dataset.id); if (!c) return;
+    call({ entry_source: 'card', card_in_view: c.name + ' (' + c.bank_name + ')' }, lang === 'Hindi'
+      ? 'नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। आप ' + c.name + ' देख रहे हैं। मैं बता सकती हूँ यह किसके लिए अच्छा है, और दो-तीन सवालों में देख सकती हूँ कि यह आपके लिए सही है या कोई दूसरा कार्ड। शुरू करूँ?'
+      : "Hi! I'm Kavya, an AI card advisor on Card Compare. I see you're looking at the " + c.name + ". I can tell you what it's good for, and check in a couple of questions whether it suits you or another card does better. Shall I start?");
+  });
+  $('ask-cmp').addEventListener('click', () => {
+    const picks = [...document.querySelectorAll('.pick:checked')].map(i => byId(i.value)).filter(Boolean);
+    if (!picks.length) return;
+    const names = picks.map(c => c.name);
+    const list = names.length > 1 ? names.slice(0, -1).join(', ') + (lang === 'Hindi' ? ' और ' : ' and ') + names[names.length - 1] : names[0];
+    call({ entry_source: 'compare', compare_list: picks.map(c => c.name + ' (' + c.bank_name + ')').join('; ') }, lang === 'Hindi'
+      ? 'नमस्ते! मैं काव्या, Card Compare की AI कार्ड सलाहकार। आप ' + list + ' की तुलना कर रहे हैं। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?'
+      : "Hi! I'm Kavya, an AI card advisor on Card Compare. You're comparing " + list + ". What matters most to you: a low fee, rewards on your spending, or travel perks?");
+  });
+</script>
+</body>
+</html>
