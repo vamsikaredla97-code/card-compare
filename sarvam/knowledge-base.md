@@ -1,6 +1,6 @@
 # Card Compare knowledge base
 
-Card Compare lists 93 credit cards from HDFC Bank, SBI Card, ICICI Bank, Axis Bank and Kotak Mahindra Bank. Every figure was read on the issuing bank's own website on 16 December 2026. Fees are plus 18 percent GST. Card Compare is a demo comparison site; it is not a bank and is not paid by any bank. To apply, the caller presses View on bank site on the card, which opens the bank's own page. Income and age criteria are on each bank's page and are not listed here unless stated.
+Card Compare lists 93 credit cards from HDFC Bank, SBI Card, ICICI Bank, Axis Bank and Kotak Mahindra Bank. Every figure was read on the issuing bank's own website; the cards were last checked against the banks' pages on 18 December 2026. Fees are plus 18 percent GST. Card Compare is a demo comparison site; it is not a bank and is not paid by any bank. To apply, the caller presses View on bank site on the card, which opens the bank's own page. Income and age criteria are on each bank's page and are not listed here unless stated.
 
 ## Cards by type
 Cashback cards, lowest annual fee first: Axis Bank Freecharge Plus Credit Card (free); Fibe Axis Bank Credit Card (free); PIXEL Go HDFC Bank Credit Card (250 rupees); Axis Bank ACE Credit Card (499 rupees); Airtel Axis Bank Credit Card (500 rupees); HDFC Bank PIXEL Play Credit Card (500 rupees); IRCTC HDFC Bank Credit Card (500 rupees); Kotak Cashback+ Credit Card (750 rupees); Kotak Cashback+ Prime Credit Card (750 rupees); CASHBACK SBI Card (999 rupees); Axis Bank Cashback Credit Card (1,000 rupees).

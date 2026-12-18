@@ -68,7 +68,7 @@ async function connectLive(vars, greet) {
     live = await startChat({
       lang: localStorage.getItem('cc_lang') || 'English', greet: greet || greeting(),
       vars: vars || (mode === 'find' ? { entry_source: 'find', answers: F().answersText() || 'none' }
-        : { entry_source: 'compare', compare_list: picks.map((c) => c.name).join('; ') || 'none' }),
+        : { entry_source: 'compare', compare_list: picks.map((c) => c.name + (c.unconfirmed ? ' [NOT CONFIRMED STILL ON SALE: tell the caller upfront]' : '')).join('; ') || 'none' }),
       onText: onAparna
     });
     liveState = 'on'; console.log('[chat] live Aparna connected');
@@ -180,6 +180,7 @@ async function addCard(c) {
   if (picks.some((p) => p.id === c.id)) { await say(`${esc(c.name)} is already in your comparison.`); return; }
   if (picks.length >= 3) { await say('I can line up 3 cards at a time. Remove one on the left to add another.'); return; }
   picks.push(c); paint();
+  if (c.unconfirmed) await say(`Heads up: we could not confirm ${esc(c.bank_name)} still offers the <b>${esc(c.name)}</b>. Please check the bank's page before you apply.`);
   if (picks.length === 1) {
     stage = 'more';
     await say(`Got it: the <b>${esc(c.name)}</b>.`, tile(c));
@@ -194,7 +195,7 @@ async function addCard(c) {
 function closest(c, n) {
   const T = ['amazon', 'flipkart', 'swiggy', 'zomato', 'myntra', 'cashback', 'fuel', 'lounge', 'upi', 'rupay', 'travel', 'miles', 'hotel', 'movie', 'dining', 'forex', 'grocer', 'bill'];
   const tr = (x) => new Set(T.filter((w) => all(x).includes(w))), mine = tr(c), f = c.annual_fee_inr ?? 0, used = new Set(picks.map((p) => p.bank));
-  return CARDS.filter((x) => !picks.some((p) => p.id === x.id) && !used.has(x.bank))
+  return CARDS.filter((x) => !x.unconfirmed && !picks.some((p) => p.id === x.id) && !used.has(x.bank))
     .map((x) => ({ x, d: (x.category === c.category ? 0 : 6) - [...tr(x)].filter((w) => mine.has(w)).length * 2 - (x.rewards.length ? 1 : 0) + Math.abs((x.annual_fee_inr ?? 0) - f) / 1000 }))
     .sort((a, b) => a.d - b.d).reduce((o, { x }) => (o.length < n && !o.some((y) => y.bank === x.bank) ? o.concat(x) : o), []);
 }
@@ -300,7 +301,7 @@ function talk() {
   if (mode === 'find') return $('b-talk').click();
   if (mode === 'shortlist') return $('sl-talk').click();
   const lang = localStorage.getItem('cc_lang') || 'English';
-  const fact = (c) => `${c.name} (${c.bank_name}): ${fee(c)}${c.fee_waiver_spend_inr ? ', waived on ' + c.fee_waiver_spend_inr + ' rupees spend a year' : ''}; ${c.rewards.concat(c.benefits).slice(0, 3).join('; ')}`;
+  const fact = (c) => `${c.name} (${c.bank_name})${c.unconfirmed ? ' [NOT CONFIRMED STILL ON SALE: tell the caller upfront]' : ''}: ${fee(c)}${c.fee_waiver_spend_inr ? ', waived on ' + c.fee_waiver_spend_inr + ' rupees spend a year' : ''}; ${c.rewards.concat(c.benefits).slice(0, 3).join('; ')}`;
   startCall({ agent: 'compare', persona: 'Aparna', lang, fine: FINE,
     vars: picks.length ? { entry_source: 'compare', compare_list: picks.map((c) => `${c.name} (${c.bank_name})`).join('; '), compare_facts: picks.map(fact).join(' | ') } : { entry_source: 'web_direct' },
     greet: picks.length ? `Hi, it's Aparna. I can see the ${picks.map((c) => c.name).join(', ')} on your screen. What would you like to know about them?` : "Hi, it's Aparna. Which card do you have in mind?" });
@@ -316,7 +317,7 @@ function paint() {
   const cell = (v) => v == null || v === '' ? '<span class="muted">Not stated</span>' : v;
   const row = (label, f, best, cls) => `<tr${cls ? ` class="${cls}"` : ''}><th>${label}</th>${picks.map((c) => `<td${best && best(c) ? ' class="best"' : ''}>${cell(f(c))}</td>`).join('')}${picks.length < 3 ? '<td class="slot"></td>' : ''}</tr>`;
   const pts = (c) => { const a = c.rewards.concat(c.benefits).filter(Boolean); return '<ul>' + a.slice(0, 4).map((x) => `<li${rx && rx.test(x.toLowerCase()) ? ' class="hit"' : ''}>${esc(x)}</li>`).join('') + '</ul>'; };
-  $('cv-table').innerHTML = `<table class="ctable cvt"><thead><tr><th></th>${picks.map((c) => `<th><span class="bkn">${esc(c.bank_name)}</span>${esc(c.name)} <button type="button" class="rm" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button></th>`).join('')}${picks.length < 3 ? '<th class="slot"><span class="muted">+ Tell Aparna another card</span></th>' : ''}</tr></thead><tbody>` +
+  $('cv-table').innerHTML = `<table class="ctable cvt"><thead><tr><th></th>${picks.map((c) => `<th><span class="bkn">${esc(c.bank_name)}</span>${esc(c.name)}${c.unconfirmed ? ' <span class="warn" title="We could not confirm the bank still offers this card">⚠ not confirmed on sale</span>' : ''} <button type="button" class="rm" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button></th>`).join('')}${picks.length < 3 ? '<th class="slot"><span class="muted">+ Tell Aparna another card</span></th>' : ''}</tr></thead><tbody>` +
     row('Annual fee', (c) => c.annual_fee_inr == null ? null : c.annual_fee_inr ? rs(c.annual_fee_inr) : 'Free', (c) => picks.length > 1 && c.annual_fee_inr === low, focus === 'fee' ? 'focus' : '') +
     row('Joining fee', (c) => c.joining_fee_inr == null ? null : c.joining_fee_inr ? rs(c.joining_fee_inr) : 'Free') +
     row('Fee waiver', (c) => c.fee_waiver_spend_inr ? 'On ' + amt(c.fee_waiver_spend_inr) + ' spend a year' : null, null, focus === 'fee' ? 'focus' : '') +
@@ -324,7 +325,7 @@ function paint() {
     row('Lounges', (c) => c.lounges ? esc(c.lounges) + ' a year' : null, null, focus === 'travel' ? 'focus' : '') +
     row('Forex markup', (c) => c.forex_markup_pct ? c.forex_markup_pct + '%' : null, null, focus === 'travel' ? 'focus' : '') +
     row('', (c) => `<a class="btn small ghost" href="${esc(c.source_url)}" target="_blank" rel="noopener">View on ${esc(c.bank_name)}</a>`) +
-    '</tbody></table><p class="note">Figures from each bank\'s own website, 16 December 2026. Fees are plus 18% GST. The bank decides who gets a card.</p>';
+    '</tbody></table><p class="note">Figures from each bank\'s own website, last checked ' + esc(picks[0].checked_on || '') + '. Fees are plus 18% GST. The bank decides who gets a card.</p>';
 }
 $('cv-table').addEventListener('click', (e) => {
   const b = e.target.closest('[data-rm]'); if (!b) return;

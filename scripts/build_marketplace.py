@@ -111,6 +111,12 @@ out = [o for o in out if o['name'] not in dropped]
 for o in out:
     if o['name'] in st['moved_pages']: o['source_url'] = st['moved_pages'][o['name']]
 print('left off (bank not selling):', len(dropped), dropped)
+# Doubtful cards stay, but carry the reason so the site, the shortlist and Aparna can be upfront about it.
+for o in out:
+    o['checked_on'] = st.get('checked_on')
+    if o['name'] in st.get('unconfirmed', {}): o['unconfirmed'] = st['unconfirmed'][o['name']]['why']
+    else: o.pop('unconfirmed', None)
+print('kept but unconfirmed:', [o['name'] for o in out if o.get('unconfirmed')])
 
 # Hand-confirmed corrections from the audit (data/card_corrections.json), each quoting the bank's page.
 for o in out:

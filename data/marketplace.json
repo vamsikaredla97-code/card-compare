@@ -28,6 +28,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "cashback",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -58,6 +59,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "cashback",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -84,7 +86,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_cashback",
@@ -113,7 +116,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_freecharge",
@@ -136,7 +140,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "rewards"
+   "category": "rewards",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_freecharge_plus",
@@ -159,7 +164,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-plus-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_horizon",
@@ -182,7 +188,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_myzone_easy",
@@ -207,7 +214,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "secured"
+   "category": "secured",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_magnus",
@@ -233,6 +241,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "premium",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -258,7 +267,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_neo",
@@ -285,6 +295,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -308,7 +319,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/pride-platinum-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "rewards"
+   "category": "rewards",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_pride_signature",
@@ -332,6 +344,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -359,6 +372,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -382,7 +396,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/privilege-easy-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_reserve",
@@ -404,7 +419,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "premium"
+   "category": "premium",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_rewards",
@@ -427,7 +443,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_select",
@@ -451,6 +468,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -474,7 +492,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-shoppers-stop-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_axis_bank_supermoney_rupay",
@@ -498,6 +517,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "upi & everyday",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -521,7 +541,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/fibe-axis-bank-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_flipkart",
@@ -548,6 +569,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "shopping",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -571,7 +593,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_google_pay_flex_axis_bank",
@@ -594,7 +617,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/google-pay-flex-axis-bank-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "upi & everyday"
+   "category": "upi & everyday",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_indigo_axis_bank",
@@ -617,7 +641,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_indigo_axis_bank_premium",
@@ -640,7 +665,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-premium-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_indianoil",
@@ -667,7 +693,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "fuel"
+   "category": "fuel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_indianoil_axis_bank_premium",
@@ -691,6 +718,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "fuel",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -714,7 +742,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-kwik-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "upi & everyday"
+   "category": "upi & everyday",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_lic_axis_bank_platinum",
@@ -737,7 +766,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-platinum-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "fuel"
+   "category": "fuel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_lic_axis_bank_rupay",
@@ -760,7 +790,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-rupay-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "upi & everyday"
+   "category": "upi & everyday",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_lic_axis_bank_signature",
@@ -783,7 +814,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-signature-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_miles_and_more_axis_bank",
@@ -806,7 +838,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/miles-more-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_samsung_axis_bank_infinite",
@@ -829,6 +862,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "shopping",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -852,6 +886,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "shopping",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -878,7 +913,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_spicejet_axis_bank_voyage_black",
@@ -901,7 +937,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-black-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "axis_spicejet_axis_bank_voyage",
@@ -924,7 +961,8 @@
    "source_url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-credit-card",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_diners_club_black_metal_hdfc_bank",
@@ -949,7 +987,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "premium"
+   "category": "premium",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_diners_club_privilege_hdfc_bank",
@@ -974,7 +1013,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_doctor_s_regalia_hdfc_bank",
@@ -999,7 +1039,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_doctor_s_superia_hdfc_bank",
@@ -1024,7 +1065,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/doctors-superia-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_freedom_hdfc_bank",
@@ -1049,7 +1091,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_infinia",
@@ -1072,7 +1115,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "premium"
+   "category": "premium",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_millennia",
@@ -1098,7 +1142,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_moneyback_plus",
@@ -1124,7 +1169,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_pixel_play",
@@ -1146,7 +1192,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_regalia_gold",
@@ -1170,7 +1217,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_irctc_hdfc_bank",
@@ -1194,7 +1242,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/irctc-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "cashback"
+   "category": "cashback",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_indianoil",
@@ -1219,7 +1268,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "fuel"
+   "category": "fuel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_marriott_bonvoy_hdfc_bank",
@@ -1244,7 +1294,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_pixel_go_hdfc_bank",
@@ -1269,7 +1320,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "cashback"
+   "category": "cashback",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_phonepe_hdfc_bank_ultimo",
@@ -1294,7 +1346,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_phonepe_hdfc_bank_uno",
@@ -1319,7 +1372,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_regalia_activ_hdfc_bank",
@@ -1344,7 +1398,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_regalia_first_hdfc_bank",
@@ -1369,7 +1424,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_shoppers_stop_black_hdfc_bank",
@@ -1394,7 +1450,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_shoppers_stop_hdfc_bank",
@@ -1419,7 +1476,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_swiggy_blck_hdfc_bank",
@@ -1443,7 +1501,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_swiggy",
@@ -1464,7 +1523,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_swiggy_ornge_hdfc_bank",
@@ -1488,7 +1548,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_tata_neu_infinity_hdfc_bank",
@@ -1513,7 +1574,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-18",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "hdfc_tata_neu_plus",
@@ -1536,7 +1598,8 @@
    "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "icici_amazon_pay",
@@ -1561,7 +1624,8 @@
    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "icici_coral",
@@ -1585,7 +1649,8 @@
    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "rewards"
+   "category": "rewards",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "icici_emeralde",
@@ -1607,6 +1672,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "premium",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -1628,7 +1694,8 @@
    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "fuel"
+   "category": "fuel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "icici_platinum_chip",
@@ -1650,7 +1717,8 @@
    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "rewards"
+   "category": "rewards",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "icici_rubyx",
@@ -1672,6 +1740,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -1694,7 +1763,8 @@
    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_811_dream_different",
@@ -1717,7 +1787,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "rewards"
+   "category": "rewards",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_indianoil",
@@ -1740,7 +1811,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "fuel"
+   "category": "fuel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_indigo_kotak",
@@ -1764,6 +1836,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -1787,7 +1860,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-xl-credit-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_air",
@@ -1813,7 +1887,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_air_plus",
@@ -1840,6 +1915,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -1864,7 +1940,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "travel"
+   "category": "travel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_cashback_plus",
@@ -1894,6 +1971,7 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "cashback",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -1918,7 +1996,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-prime-credit-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_upi_rupay",
@@ -1944,7 +2023,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "upi & everyday"
+   "category": "upi & everyday",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_white_reserve",
@@ -1970,7 +2050,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "premium"
+   "category": "premium",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_league_platinum",
@@ -1995,6 +2076,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -2020,6 +2102,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -2043,7 +2126,8 @@
    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card.html",
    "detail": "listing page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "kotak_white",
@@ -2068,6 +2152,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -2093,6 +2178,7 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "shopping",
+   "checked_on": "2026-12-18",
    "verified": "2026-12-18"
   },
   {
@@ -2115,7 +2201,8 @@
    "source_url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "fuel"
+   "category": "fuel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "sbi_bpcl_octane",
@@ -2136,7 +2223,8 @@
    "source_url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "fuel"
+   "category": "fuel",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "sbi_cashback",
@@ -2164,7 +2252,8 @@
    "source_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "cashback"
+   "category": "cashback",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "sbi_elite",
@@ -2187,7 +2276,8 @@
    "source_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "sbi_prime",
@@ -2210,7 +2300,8 @@
    "source_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "rewards"
+   "category": "rewards",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "sbi_simplyclick",
@@ -2233,7 +2324,8 @@
    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "shopping"
+   "category": "shopping",
+   "checked_on": "2026-12-18"
   },
   {
    "id": "sbi_simplysave",
@@ -2256,7 +2348,8 @@
    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
    "detail": "product page",
    "as_of": "2026-12-16",
-   "category": "dining & entertainment"
+   "category": "dining & entertainment",
+   "checked_on": "2026-12-18"
   }
  ]
 }

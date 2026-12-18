@@ -1,0 +1,43 @@
+93 cards audited; 52 clean
+{'joining_fee_differs': 22, 'waiver_fee_differs': 6, 'annual_fee_differs': 3, 'fee_not_found_on_page': 11, 'not_card_page': 3, 'says_discontinued': 2, 'name_not_found': 1}
+axis   Airtel Axis Bank Credit Card                   joining_fee_differs  {"joining": {"ours": 500, "page": 3000}}
+axis   Axis Bank Horizon Credit Card                  joining_fee_differs  {"joining": {"ours": 3000, "page": 10000}}
+axis   Axis Bank MY Zone Easy Credit Card (secured)   joining_fee_differs,waiver_fee_differs  {"joining": {"ours": 0, "page": 500}, "waiver": {"ours": null, "page": 50000}}
+axis   Axis Bank My Zone Credit Card                  joining_fee_differs  {"joining": {"ours": 0, "page": 500}}
+axis   Axis Bank Pride Signature Credit Card          joining_fee_differs,waiver_fee_differs  {"joining": {"ours": 0, "page": 10000}, "waiver": {"ours": 40000, "page": 50000}}
+axis   Axis Bank Reserve Credit Card                  joining_fee_differs,annual_fee_differs  {"joining": {"ours": 50000, "page": 0}, "annual": {"ours": 50000, "page": 0}}
+axis   Axis Bank Supermoney RuPay Credit Card         joining_fee_differs  {"joining": {"ours": 0, "page": 500}}
+axis   Fibe Axis Bank Credit Card                     joining_fee_differs  {"joining": {"ours": 0, "page": 500}}
+axis   Google Pay Flex Axis Bank Credit Card          joining_fee_differs  {"joining": {"ours": 0, "page": 1000}}
+axis   IndiGo Axis Bank Credit Card                   joining_fee_differs  {"joining": {"ours": 799, "page": 500}}
+axis   IndiGo Axis Bank Premium Credit Card           joining_fee_differs  {"joining": {"ours": 5000, "page": 0}}
+axis   IndianOil Axis Bank Premium Credit Card        joining_fee_differs  {"joining": {"ours": 1000, "page": 500}}
+axis   Kwik Axis Bank Credit Card                     joining_fee_differs  {"joining": {"ours": 0, "page": 3500}}
+axis   LIC Axis Bank Signature Credit Card            joining_fee_differs  {"joining": {"ours": 0, "page": 500}}
+axis   Samsung Axis Bank Infinite Credit Card         joining_fee_differs  {"joining": {"ours": 5000, "page": 500}}
+axis   Samsung Axis Bank Signature Credit Card        joining_fee_differs  {"joining": {"ours": 500, "page": 0}}
+axis   Scapia Axis Bank Credit Card                   joining_fee_differs  {"joining": {"ours": 0, "page": 500}}
+hdfc   HDFC Bank INFINIA Metal Edition                joining_fee_differs,annual_fee_differs  {"joining": {"ours": 12500, "page": 0}, "annual": {"ours": 12500, "page": 0}}
+hdfc   HDFC Bank PIXEL Play Credit Card               joining_fee_differs,annual_fee_differs  {"joining": {"ours": 500, "page": 0}, "annual": {"ours": 500, "page": 0}}
+icici  Amazon Pay ICICI Bank Credit Card              fee_not_found_on_page  {}
+icici  ICICI Bank Platinum Chip Credit Card           fee_not_found_on_page  {}
+kotak  811 Dream Different Credit Card                not_card_page  {}
+kotak  IndianOil Kotak Credit Card                    not_card_page  {}
+kotak  Indigo Kotak Credit Card                       waiver_fee_differs  {"waiver": {"ours": null, "page": 50000}}
+kotak  Indigo Kotak Premium Credit Card               waiver_fee_differs,fee_not_found_on_page  {"waiver": {"ours": null, "page": 50000}}
+kotak  Kotak Air Credit Card                          joining_fee_differs  {"joining": {"ours": 0, "page": 999}}
+kotak  Kotak Cashback+ Credit Card                    joining_fee_differs  {"joining": {"ours": 0, "page": 750}}
+kotak  Kotak UPI RuPay Credit Card                    not_card_page  {}
+kotak  Kotak White Reserve Credit Card                fee_not_found_on_page  {}
+kotak  League Platinum Credit Card                    says_discontinued  {"discontinued": "ess Credit Card Shopping Credit Card Travel Credit Card Corporate Credit Card Fuel Credit Card View all Credit Cards Related Products Mojo Platinum Credit Card (Discontinued) Discontinued for new applications Ear
+kotak  NRI Royale Signature Credit Card               joining_fee_differs  {"joining": {"ours": 0, "page": 1000}}
+kotak  PVR INOX Kotak Credit Card                     waiver_fee_differs  {"waiver": {"ours": null, "page": 50000}}
+kotak  White Credit Card                              waiver_fee_differs  {"waiver": {"ours": 500000, "page": 50000}}
+kotak  Zen Credit Card                                says_discontinued  {"discontinued": "nly be earned on spends up to ₹40,000 per statement cycle Wallet Load, Fuel, Rent, Online skill based gaming Zen points earnings against these spend categories will be discontinued Kindly note: a. Spends on above
+sbi    BPCL SBI Card                                  fee_not_found_on_page  {}
+sbi    BPCL SBI Card OCTANE                           fee_not_found_on_page  {}
+sbi    CASHBACK SBI Card                              fee_not_found_on_page  {}
+sbi    SBI Card ELITE                                 fee_not_found_on_page  {}
+sbi    SBI Card PRIME                                 fee_not_found_on_page  {}
+sbi    SimplyCLICK SBI Card                           name_not_found,fee_not_found_on_page  {}
+sbi    SimplySAVE SBI Card                            fee_not_found_on_page  {}

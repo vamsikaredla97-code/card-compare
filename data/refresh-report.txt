@@ -1,0 +1,9 @@
+Audit of 93 cards, 2026-12-18
+TAKEN OFF (bank says it has stopped): 0
+NEWLY DOUBTFUL (kept, marked unconfirmed, needs a person): 0
+STILL DOUBTFUL from earlier runs: 0
+CLEARED: 0 []
+left off (bank not selling): 21 ['Axis Bank Aura Credit Card', 'Axis Bank Vistara Signature Credit Card', 'Axis Bank Vistara Credit Card', 'Axis Bank Vistara Infinite Credit Card', 'PVR Kotak Gold Credit Card', 'Mojo Platinum Credit Card', 'Royale Signature Credit Card', 'Privy League Signature Credit Card', 'Urbane Gold Credit Card', 'Kotak Infinite Credit Card', 'PVR Kotak Platinum Credit Card', 'Bharat HDFC Bank Credit Card', 'Diners Club Black HDFC Bank Credit Card', 'Diners Club Miles HDFC Bank Credit Card', 'Diners Club Rewardz HDFC Bank Credit Card', 'MoneyBack HDFC Bank Credit Card', 'Solitaire HDFC Bank Credit Card', 'Superia HDFC Bank Credit Card', 'Teachers Platinum HDFC Bank Credit Card', 'IndianOil Easy Axis Bank Credit Card', 'SimplySAVE UPI SBI Card']
+kept but unconfirmed: []
+total 93 | new from listings 75
+93 cards; 54198 chars

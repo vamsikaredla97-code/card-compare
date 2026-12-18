@@ -65,7 +65,7 @@ function pick(id) {
 function askCard(c) { const b = document.createElement('button'); b.className = 'askk'; b.dataset.id = c.id; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); }
 function cardBlock(c, withActions) {
   const pts = c.rewards.concat(c.benefits).filter(Boolean).slice(0, 4);
-  return `<div class="pc"><span class="bk">${esc(c.bank_name)}</span><h3>${esc(c.name)}</h3>
+  return `<div class="pc"><span class="bk">${esc(c.bank_name)}</span><h3>${esc(c.name)}</h3>${c.unconfirmed ? '<p class="warn">⚠ We could not confirm the bank still offers this card. Check the bank\'s page before you apply.</p>' : ''}
     <dl class="fees"><dt>Joining fee</dt><dd>${feeTxt(c.joining_fee_inr)}</dd><dt>Annual fee</dt><dd>${feeTxt(c.annual_fee_inr)}</dd>
     <dt>Fee waiver</dt><dd${c.fee_waiver_spend_inr ? '' : ' class="ns"'}>${c.fee_waiver_spend_inr ? 'On ' + amt(c.fee_waiver_spend_inr) + ' spend a year' : 'Not stated'}</dd></dl>
     <ul>${pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
@@ -75,7 +75,7 @@ function cardBlock(c, withActions) {
 }
 document.addEventListener('click', (e) => { if (e.target.id === 'a-go') compareNow(); });
 function facts(c) {
-  return `${c.name} (${c.bank_name}): annual fee ${c.annual_fee_inr == null ? 'not stated' : c.annual_fee_inr ? c.annual_fee_inr + ' rupees' : 'free'}` +
+  return `${c.name} (${c.bank_name})${c.unconfirmed ? ' [NOT CONFIRMED STILL ON SALE: tell the caller upfront]' : ''}: annual fee ${c.annual_fee_inr == null ? 'not stated' : c.annual_fee_inr ? c.annual_fee_inr + ' rupees' : 'free'}` +
     (c.fee_waiver_spend_inr ? `, waived on ${c.fee_waiver_spend_inr} rupees spend a year` : '') +
     `; ${c.rewards.concat(c.benefits).slice(0, 3).join('; ')}`;
 }
@@ -198,6 +198,7 @@ function shortlist() {
     const t = text(c), fee = c.annual_fee_inr ?? 0, why = [];
     let s = 0;
     if (c.invite_only && A.fee !== 'premium') continue;
+    if (c.unconfirmed) continue; // never recommend a card we can't confirm is still sold
     if (A.spend) {
       const cats = PRIMARY[A.spend];
       if (c.category === cats[0]) { s += 4; why.push(`Built for ${LABEL[A.spend]}`); }

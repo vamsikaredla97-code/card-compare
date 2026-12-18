@@ -240,3 +240,5 @@ th, td { padding-top: var(--s4); padding-bottom: var(--s4); }
 .why .label { color: var(--accent); margin: 0; }
 .why .lede + .label { margin-top: var(--s5); }
 .why .lede { margin: 0; }
+
+.warn{background:#fff4e5;border:1px solid #f0b46a;color:#7a4300;padding:6px 10px;font-size:13px;margin:6px 0}

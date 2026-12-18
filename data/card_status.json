@@ -1,5 +1,5 @@
 {
- "_about": "Cards the issuing bank's own page says it is not selling to new customers. Each entry quotes the bank's page. Reviewed by hand on 18 Dec 2026 from scripts/check_card_pages.py; such cards are left off Card Compare.",
+ "_about": "Cards the issuing bank's own page says it is not selling to new customers. Each entry quotes the bank's page. Reviewed by hand on 18 Dec 2026 from scripts/check_card_pages.py; such cards are left off Card Compare. not_on_sale: bank says it stopped (taken off). cannot_confirm_on_sale: no bank page found (taken off). unconfirmed: doubtful, kept with a warning, never shortlisted. reviewed_ok: a person checked a flag and found the card is still sold.",
  "checked_on": "2026-12-18",
  "not_on_sale": {
   "axis-bank-aura-credit-card": "This credit card is no longer available.",
@@ -50,5 +50,10 @@
  "cannot_confirm_on_sale": {
   "IndianOil Easy Axis Bank Credit Card": "No page for this card on axis.bank.in, and it is not linked from Axis Bank's credit card list (checked 18 Dec 2026).",
   "SimplySAVE UPI SBI Card": "No product page on sbicard.com; our only source was SBI's terms document (checked 18 Dec 2026)."
- }
+ },
+ "reviewed_ok": {
+  "League Platinum Credit Card": "Checked 18 Dec 2026: the notice is about a reward category that ended, not the card. The card is open for applications.",
+  "Zen Credit Card": "Checked 18 Dec 2026: the notice is about a reward category that ended, not the card. The card is open for applications."
+ },
+ "unconfirmed": {}
 }
