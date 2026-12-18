@@ -32,12 +32,56 @@
   dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 16px; margin: 12px 0 0; } dt { color: var(--muted); }
   select { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
   .note { font-size: 13px; margin-top: 18px; }
+  .gate { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; margin-top: 8px; }
+  .feat { background: #fff; border-radius: 24px; padding: 28px 30px; }
+  .feat h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .feat ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 16px; }
+  .feat li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; }
+  .feat li > i { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg,#7C5CFF,#3D7BFF 55%,#00C2A8); color: #fff; font-style: normal; display: grid; place-items: center; font-size: 17px; }
+  .feat li b { display: block; }
+  .signin { background: #111214; color: #fff; border-radius: 24px; padding: 28px 30px; position: sticky; top: 24px; }
+  .signin h2 { margin: 0 0 6px; font-size: 22px; }
+  .signin p { color: rgba(255,255,255,.7); margin: 0 0 18px; font-size: 14px; }
+  .signin label { font-size: 13px; color: rgba(255,255,255,.75); }
+  .signin input { width: 100%; margin: 6px 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid #333; background: #1b1c1f; color: #fff; font: inherit; }
+  .signin button { width: 100%; padding: 12px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#7C5CFF,#3D7BFF 55%,#00C2A8); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .signin .err { color: #ffb4b4; min-height: 1.4em; font-size: 14px; margin: 10px 0 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .out { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; cursor: pointer; }
+  @media (max-width: 900px) { .gate { grid-template-columns: 1fr; } .signin { position: static; } }
   @media (max-width: 700px) { .tiles { grid-template-columns: repeat(2, 1fr); } dl { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Card Compare leads</h1>
+  <section id="gate" hidden>
+    <h1>Card Compare · Staff</h1>
+    <p class="sub">The leads Aparna, our AI card guide, captures on voice calls. For the Card Compare team only.</p>
+    <div class="gate">
+      <div class="feat">
+        <h2>What lands here</h2>
+        <p class="muted" style="margin:0">Every voice call with Aparna ends with a short call report. This page lists them, so no request is lost.</p>
+        <ul>
+          <li><i>☎</i><div><b>Callbacks, booked by voice</b><span class="muted">When a caller says yes, Aparna says the call is recorded, takes their name and 10-digit mobile, reads the number back, and books a time between 10 am and 7 pm only. Callers can also press <em>Book a callback</em> on their shortlist.</span></div></li>
+          <li><i>★</i><div><b>Card interest, in context</b><span class="muted">The card they wanted, the cards they already hold, their salary bank and what they want from a card, in a few words. Enough to call back without asking again.</span></div></li>
+          <li><i>→</i><div><b>"Going to apply"</b><span class="muted">Card Compare isn't a bank. Aparna sends people to the bank's own page to apply and records which card; we never take applications, KYC or card details.</span></div></li>
+          <li><i>✕</i><div><b>Do not call, honoured</b><span class="muted">If someone asks never to be called, Aparna confirms it and the call is marked so. Nobody is called without asking for it.</span></div></li>
+          <li><i>🔒</i><div><b>Private by design</b><span class="muted">Staff sign-in required. Names and numbers are masked on screen. Aparna never asks for an OTP, PIN, CVV, PAN or Aadhaar. Every lead links back to its call in Sarvam.</span></div></li>
+        </ul>
+      </div>
+      <form class="signin" id="signin" autocomplete="off">
+        <h2>Staff sign-in</h2>
+        <p>Use the Card Compare staff password. Sessions last 8 hours.</p>
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <button type="submit" id="go">Sign in</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="dash" hidden>
+  <div class="top"><h1>Card Compare leads</h1><button class="out" type="button" id="signout">Sign out</button></div>
   <p class="sub">Callbacks and card interest captured by Aparna on voice calls in the last <span id="days">30</span> days. Read live from Sarvam; names and numbers are masked here.</p>
 
   <div class="tiles">
@@ -56,7 +100,8 @@
     </table>
   </div>
   <div class="detail" id="detail" hidden></div>
-  <p class="note muted">Status and notes are kept in this browser only. Call back only between 10 am and 7 pm, only people who asked for it, and never ask for an OTP, PIN, CVV, PAN or Aadhaar. Card Compare is not a bank: applications happen on the bank's own website.</p>
+  </section>
+  <p class="note muted" id="foot" hidden>Status and notes are kept in this browser only. Call back only between 10 am and 7 pm, only people who asked for it, and never ask for an OTP, PIN, CVV, PAN or Aadhaar. Card Compare is not a bank: applications happen on the bank's own website.</p>
 </div>
 <script>
 (function () {
@@ -104,11 +149,12 @@
       '<dt>Call id</dt><dd class="muted">' + esc(l.id) + '</dd></dl>' +
       '<p class="muted" style="margin:14px 0 4px">Notes (this browser only)</p><textarea data-note="' + esc(l.id) + '" style="width:100%;min-height:70px;font:inherit">' + esc(notes[l.id] || '') + '</textarea>';
   }
+  function show(signed) { $('gate').hidden = signed; $('dash').hidden = !signed; $('foot').hidden = !signed; if (!signed) setTimeout(function () { $('pw').focus(); }, 0); }
   function load() {
     $('banner').hidden = true;
-    fetch('/api/leads?agent=compare').then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
+    fetch('/api/leads?agent=compare', { credentials: 'same-origin' }).then(function (r) { if (r.status === 401) { show(false); throw null; } return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
       .then(function (j) { S.leads = j.leads || []; $('days').textContent = j.days || 30; render(); })
-      .catch(function (e) { S.leads = []; $('banner').hidden = false; $('banner').textContent = 'Could not load calls from Sarvam (' + e.message + ').'; render(); });
+      .catch(function (e) { if (!e) return; S.leads = []; $('banner').hidden = false; $('banner').textContent = 'Could not load calls from Sarvam (' + e.message + ').'; render(); });
   }
   document.addEventListener('click', function (e) {
     var f = e.target.closest('[data-f]'); if (f) { S.filter = f.dataset.f; render(); return; }
@@ -118,7 +164,19 @@
   });
   document.addEventListener('change', function (e) { if (e.target.matches('select[data-id]')) { status[e.target.dataset.id] = e.target.value; localStorage.setItem('cc_lead_status', JSON.stringify(status)); } });
   document.addEventListener('input', function (e) { if (e.target.dataset.note) { notes[e.target.dataset.note] = e.target.value; localStorage.setItem('cc_lead_notes', JSON.stringify(notes)); } });
-  load();
+  $('signin').addEventListener('submit', function (e) {
+    e.preventDefault(); $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Signing in…';
+    fetch('/api/staff', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('pw').value }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) { $('pw').value = ''; if (x.ok) { show(true); load(); } else $('err').textContent = x.j.error || 'Could not sign in'; })
+      .catch(function () { $('err').textContent = 'Could not reach the server'; })
+      .then(function () { $('go').disabled = false; $('go').textContent = 'Sign in'; });
+  });
+  $('signout').addEventListener('click', function () { fetch('/api/staff', { method: 'DELETE', credentials: 'same-origin' }).then(function () { S.leads = []; show(false); }); });
+  // On arrival: already signed in? Otherwise the sign-in screen (or a note that sign-in isn't set up yet).
+  fetch('/api/staff', { credentials: 'same-origin' }).then(function (r) { return r.json().then(function (j) { return { code: r.status, j: j }; }); })
+    .then(function (x) { if (x.code === 200 && x.j.signedIn) { show(true); load(); } else { show(false); if (x.code === 503) { $('err').textContent = 'Staff sign-in is not set up yet.'; $('go').disabled = true; } } })
+    .catch(function () { show(false); });
 })();
 </script>
 </body>
