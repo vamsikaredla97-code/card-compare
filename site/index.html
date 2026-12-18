@@ -117,6 +117,29 @@
   @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,77,77,.6); } 70% { box-shadow: 0 0 0 8px rgba(255,77,77,0); } 100% { box-shadow: 0 0 0 0 rgba(255,77,77,0); } }
   #fab .pill .av { animation: ping2 2.4s infinite; }
   @keyframes ping2 { 0% { box-shadow: 0 0 0 0 rgba(30,116,255,.55); } 70% { box-shadow: 0 0 0 10px rgba(30,116,255,0); } 100% { box-shadow: 0 0 0 0 rgba(30,116,255,0); } }
+  /* Arrival fork */
+  .view[hidden] { display: none; }
+  .quick[hidden] { display: none; }
+  #know .browse { padding-top: 0; }
+  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s6); }
+  .door { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s6); background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .door:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .door .dk { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 500; }
+  .door b { font-size: var(--fs-h); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
+  .door .dd { color: var(--ink2); flex: 1; }
+  .door .go { font-weight: 500; display: inline-flex; align-items: center; }
+  .door.voice { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .door.voice .dk { color: #8fb6ff; } .door.voice .dd { color: #c9c9cf; }
+  .back { display: inline-block; margin-top: var(--s5); color: var(--accent); text-decoration: none; font-size: var(--fs-small); }
+  .vh { font-size: 40px; margin: var(--s3) 0 var(--s2); }
+  .want { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0; }
+  .want button { border: 1px solid var(--line); background: var(--surface); padding: var(--s3) var(--s4); font: 500 var(--fs-body)/1 var(--font); cursor: pointer; color: var(--ink); }
+  .want button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .exact { margin: var(--s2) 0 var(--s5); background: var(--surface); border: 1px solid var(--line); padding: var(--s4) var(--s5); }
+  .exact summary { cursor: pointer; font-weight: 500; }
+  .exact[open] summary { margin-bottom: var(--s4); }
+  #discover .fpanel { padding: var(--s6); }
+  @media (max-width: 900px) { .doors { grid-template-columns: 1fr; } }
   /* Two ways in */
   .ftabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s6); max-width: 820px; }
   .ftabs button { text-align: left; border: 1px solid var(--line); background: var(--surface); padding: var(--s4) var(--s5); cursor: pointer; font: inherit; color: var(--ink); }
@@ -201,35 +224,101 @@
 <body>
 
 <header class="top cc-top"><div class="wrap">
-  <a class="logo" href="/compare"><span class="mark">CC</span>Card Compare</a>
+  <a class="logo" href="#home"><span class="mark">CC</span>Card Compare</a>
   <nav>
-    <a href="#fa" data-tab="ta">Compare a card</a>
-    <a href="#fb" data-tab="tb">Find my card</a>
-    <a href="#browse">All cards</a>
+    <a href="#know">Browse cards</a>
+    <a href="#discover">Help me choose</a>
     <button class="btn small" type="button" id="talk-top">Talk to Aparna</button>
   </nav>
 </div></header>
 
 <main class="wrap">
-  <section class="cc-hero">
-    <p class="kicker">Too many cards, too many options? 89 cards from 5 banks, one honest advisor.</p>
-    <h1>Let Aparna help you find <span class="hl">the right credit card for you.</span></h1>
-    <p class="lede">Just talk to her. Aparna is an AI voice advisor, not tied to any bank. Name a card and she'll tell you how it stacks up, or tell her how you spend and she'll shortlist the ones that fit.</p>
-
-    <div class="ftabs" role="tablist" aria-label="How would you like to start?">
-      <button role="tab" type="button" aria-selected="true" aria-controls="fa" id="ta"><b>I know the card I want</b><span>Pick it, compare it, hear the difference</span></button>
-      <button role="tab" type="button" aria-selected="false" aria-controls="fb" id="tb"><b>Help me find a card</b><span>Answer 5 questions with Aparna, get a shortlist</span></button>
+  <!-- Arrival: one fork, two very different journeys -->
+  <section class="view" id="home">
+    <div class="cc-hero">
+      <p class="kicker">Too many cards, too many options? 89 cards from 5 banks, one honest advisor.</p>
+      <h1>Let Aparna help you find <span class="hl">the right credit card for you.</span></h1>
+      <p class="lede">Aparna is an AI voice advisor, not tied to any bank. Tell us how you'd like to start.</p>
+      <div class="doors">
+        <a class="door" href="#know">
+          <span class="dk">I broadly know what I want</span>
+          <b>"A travel card." "No annual fee." "Something from HDFC."</b>
+          <span class="dd">Start from what you want, browse the cards that match, then compare your top 2 or 3 with Aparna.</span>
+          <span class="go">Browse and compare →</span>
+        </a>
+        <a class="door voice" href="#discover">
+          <span class="dk">Help me discover</span>
+          <b>"I don't know which card is right for me."</b>
+          <span class="dd">Talk to Aparna for a minute. She asks five questions, narrows 89 cards down to the 5 or 6 that fit you, and tells you why.</span>
+          <span class="go"><span class="mic" aria-hidden="true"></span>&nbsp; Talk to Aparna →</span>
+        </a>
+      </div>
+      <div class="stats" id="stats"></div>
     </div>
+  </section>
 
-    <div class="fpanel" id="fa" role="tabpanel" aria-labelledby="ta">
+  <!-- (a) I broadly know what I want -->
+  <section class="view" id="know" hidden>
+    <a class="back" href="#home">← Change how you start</a>
+    <h1 class="vh">What are you looking for?</h1>
+    <p class="lede">Pick what matters, then tick 2 or 3 cards and Aparna will compare them for you.</p>
+    <div class="want" id="want" role="group" aria-label="What you want">
+      <button type="button" data-want="cat:travel">Travel &amp; lounges</button>
+      <button type="button" data-want="cat:shopping">Online shopping</button>
+      <button type="button" data-want="cat:cashback">Cashback</button>
+      <button type="button" data-want="cat:fuel">Fuel</button>
+      <button type="button" data-want="cat:dining &amp; entertainment">Dining &amp; movies</button>
+      <button type="button" data-want="cat:upi &amp; everyday">UPI &amp; everyday</button>
+      <button type="button" data-want="cat:premium">Premium</button>
+      <button type="button" data-want="fee:free">No annual fee</button>
+    </div>
+    <details class="exact">
+      <summary>Already know the exact card? Compare it with its closest rivals</summary>
       <div class="a-search"><input id="a-q" type="search" autocomplete="off" placeholder="Type a card name, e.g. Millennia, Ace, Cashback+" aria-label="Find your card">
         <ul id="a-list" role="listbox" hidden></ul></div>
       <p class="a-pop note">Popular: <button type="button" data-id="hdfc_millennia">HDFC Millennia</button> <button type="button" data-id="axis_ace">Axis ACE</button> <button type="button" data-id="sbi_cashback">SBI Cashback</button> <button type="button" data-id="icici_amazon_pay">Amazon Pay ICICI</button></p>
       <div id="a-card" hidden></div>
       <div id="a-cmp" hidden></div>
+    </details>
+
+    <div class="browse" id="browse">
+      <div class="search"><input id="q" type="search" placeholder="Search a card or bank, e.g. Millennia, IndianOil, Axis" aria-label="Search cards"></div>
+      <div class="quick" id="quick" role="group" aria-label="Card type" hidden></div>
     </div>
 
-    <div class="fpanel" id="fb" role="tabpanel" aria-labelledby="tb" hidden>
+    <div class="layout" id="cards">
+      <aside class="filters" aria-label="Filters">
+        <h3>Bank</h3><div id="f-bank"></div>
+        <h3>Annual fee</h3><div id="f-fee"></div>
+        <h3>Features</h3><div id="f-feat"></div>
+        <button class="reset" type="button" id="reset">Clear all filters</button>
+      </aside>
+      <div>
+        <div class="bar">
+          <span id="count" class="muted"></span>
+          <label class="note">Sort <select id="sort">
+            <option value="fee">Annual fee: low to high</option>
+            <option value="fee-desc">Annual fee: high to low</option>
+            <option value="bank">Bank</option>
+            <option value="name">Card name</option>
+          </select></label>
+        </div>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+
+    <section class="block" id="cmp-anchor">
+      <h2>Compare side by side</h2>
+      <p class="sub" id="cmp-hint">Tick "Compare" on 2 or 3 cards to see them here, and ask Aparna which is better for you.</p>
+      <div id="cmp" hidden></div>
+    </section>
+  </section>
+
+  <!-- (b) Help me discover -->
+  <section class="view" id="discover" hidden>
+    <a class="back" href="#home">← Change how you start</a>
+    <h1 class="vh">Let's find your card together.</h1>
+    <div class="fpanel" id="fb">
       <div class="b-wrap">
         <div class="b-side">
           <p class="b-say"><b>Just talk.</b> Aparna asks five quick questions. Your answers appear here as you speak, and the cards narrow down live.</p>
@@ -241,40 +330,6 @@
         <div id="b-qs"></div>
       </div>
     </div>
-  </section>
-
-  <section class="browse" id="browse">
-    <h2>Browse all cards</h2>
-    <div class="search"><input id="q" type="search" placeholder="Search a card or bank, e.g. Millennia, IndianOil, Axis" aria-label="Search cards"></div>
-    <div class="quick" id="quick" role="group" aria-label="Card type"></div>
-    <div class="stats" id="stats"></div>
-  </section>
-
-  <div class="layout" id="cards">
-    <aside class="filters" aria-label="Filters">
-      <h3>Bank</h3><div id="f-bank"></div>
-      <h3>Annual fee</h3><div id="f-fee"></div>
-      <h3>Features</h3><div id="f-feat"></div>
-      <button class="reset" type="button" id="reset">Clear all filters</button>
-    </aside>
-    <div>
-      <div class="bar">
-        <span id="count" class="muted"></span>
-        <label class="note">Sort <select id="sort">
-          <option value="fee">Annual fee: low to high</option>
-          <option value="fee-desc">Annual fee: high to low</option>
-          <option value="bank">Bank</option>
-          <option value="name">Card name</option>
-        </select></label>
-      </div>
-      <div class="list" id="list"></div>
-    </div>
-  </div>
-
-  <section class="block" id="cmp-anchor">
-    <h2>Compare side by side</h2>
-    <p class="sub" id="cmp-hint">Tick "Compare" on up to 3 cards to see them here.</p>
-    <div id="cmp" hidden></div>
   </section>
 </main>
 
@@ -407,7 +462,7 @@
     if (!window.ccNudge) return;
     window.ccNudge('browse', 'Filtering ' + visible().length + ' cards by hand? Tell me how you spend and I\'ll shortlist the best few in a minute.',
       'हाथ से ' + visible().length + ' कार्ड छाँट रहे हैं? मुझे बताइए आपका ख़र्च कहाँ होता है, मैं एक मिनट में सबसे अच्छे कार्ड चुन दूँगी।',
-      function () { document.getElementById('tb').click(); document.getElementById('fb').scrollIntoView({ behavior: 'smooth', block: 'center' }); document.getElementById('b-talk').click(); });
+      function () { location.hash = '#discover'; document.getElementById('b-talk').click(); });
   }
   $('reset').addEventListener('click', function () {
     st = Object.assign(st, { q: '', cat: null, banks: {}, fees: {}, feat: {} }); $('q').value = '';
@@ -472,7 +527,6 @@
     ['fab-hello', 'fab-quick', 'fab-name', 'fab-sub', 'fab-talk', 'fab-fine', 'fab-pill-t'].forEach(id => hi ? $(id).setAttribute('lang', 'hi') : $(id).removeAttribute('lang'));
   }
   document.querySelectorAll('#fab .talkin button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('cc_lang', lang); paintLang(); document.dispatchEvent(new CustomEvent('cc-lang')); }));
-  document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', () => document.getElementById(a.dataset.tab).click()));
   paintLang();
   // Aparna nudges at each step: what the visitor is doing, and an offer to do it by voice. Once per kind per visit, never in a call.
   let nudgeAct = null;
@@ -526,7 +580,7 @@
   const general = (intent) => call({ entry_source: 'web_direct' }, GREET[intent || 'hello'][lang]);
   // "Find the best card for me" runs the guided flow, so the answers and shortlist show on screen.
   document.querySelectorAll('#fab-quick button').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.intent === 'find') { fab.classList.remove('open'); sessionStorage.setItem('aparna_greeted', '1'); $('tb').click(); $('fb').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('b-talk').click(); }
+    if (b.dataset.intent === 'find') { fab.classList.remove('open'); sessionStorage.setItem('aparna_greeted', '1'); location.hash = '#discover'; $('b-talk').click(); }
     else general(b.dataset.intent);
   }));
   $('fab-talk').addEventListener('click', () => general());
@@ -547,6 +601,33 @@
       ? 'नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। आप ' + list + ' की तुलना कर रहे हैं। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?'
       : "Hi! I'm Aparna, an AI card advisor on Card Compare. You're comparing " + list + ". What matters most to you: a low fee, rewards on your spending, or travel perks?");
   });
+</script>
+<script>
+  // Two journeys on one page: #home (the fork), #know (I broadly know what I want), #discover (help me discover).
+  (function () {
+    function show() {
+      var v = (location.hash || '#home').slice(1).split('?')[0];
+      if (['home', 'know', 'discover'].indexOf(v) < 0) v = 'home';
+      ['home', 'know', 'discover'].forEach(function (id) { document.getElementById(id).hidden = id !== v; });
+      if (window.ccHideNudge) window.ccHideNudge();
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', show); show();
+    // "What are you looking for?" chips drive the catalog's own type buttons and fee filter.
+    document.getElementById('want').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-want]'); if (!b) return;
+      var on = b.getAttribute('aria-pressed') !== 'true', kv = b.dataset.want.split(':');
+      if (kv[0] === 'cat') {
+        [].forEach.call(document.querySelectorAll('#want [data-want^="cat:"]'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', String(on));
+        var q = document.querySelector('#quick button[data-cat="' + (on ? kv[1] : '') + '"]'); if (q) q.click();
+      } else {
+        b.setAttribute('aria-pressed', String(on));
+        var f = document.querySelector('.filters input[data-g="fees"][value="' + kv[1] + '"]');
+        if (f) { f.checked = on; f.dispatchEvent(new Event('change', { bubbles: true })); }
+      }
+    });
+  })();
 </script>
 <script type="module" src="/flows.js"></script>
 </body>
