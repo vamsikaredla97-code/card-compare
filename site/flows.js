@@ -36,10 +36,9 @@ function suggest() {
     : '<li class="none">No card by that name on Card Compare yet</li>';
   list.hidden = false;
 }
-box.addEventListener('input', suggest);
-box.addEventListener('focus', suggest);
-document.addEventListener('click', (e) => { if (!e.target.closest('.a-search')) list.hidden = true; });
-list.addEventListener('click', (e) => { const li = e.target.closest('li[data-id]'); if (li) pick(li.dataset.id); });
+if (box) { box.addEventListener('input', suggest); box.addEventListener('focus', suggest); }
+document.addEventListener('click', (e) => { if (list && !e.target.closest('.a-search')) list.hidden = true; });
+if (list) list.addEventListener('click', (e) => { const li = e.target.closest('li[data-id]'); if (li) pick(li.dataset.id); });
 document.querySelectorAll('.a-pop button').forEach((b) => b.addEventListener('click', () => pick(b.dataset.id)));
 
 // The closest alternatives from OTHER banks: same type, the same kind of rewards (merchants, fuel, lounges...), then nearest fee.

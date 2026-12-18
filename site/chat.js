@@ -1,0 +1,209 @@
+// "I know what I want, let me compare": Aparna pops up as a chat, asks which card the customer has in mind,
+// and builds the comparison on the page from the conversation.
+//
+// For now the chat is scripted on the page (it recognises card names from the 89-card data, so it can't invent one).
+// The real Sarvam Aparna will take over the replies later; the mic already hands over to her voice with the same picks.
+import { startCall } from '/call.js';
+
+const CARDS = window.CC_CARDS || [];
+const $ = (id) => document.getElementById(id);
+const esc = (t) => { const d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
+const rs = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const amt = (n) => n >= 100000 ? '₹' + (n / 100000).toFixed(n % 100000 ? 1 : 0).replace(/\.0$/, '') + ' lakh' : rs(n);
+const fee = (c) => c.annual_fee_inr == null ? 'fee not stated' : c.annual_fee_inr ? rs(c.annual_fee_inr) + ' a year' : 'no annual fee';
+const all = (c) => (c.name + ' ' + c.rewards.join(' ') + ' ' + c.benefits.join(' ')).toLowerCase();
+const FINE = { English: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', Hindi: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।' };
+
+let picks = [], stage = 'ask', focus = null, opened = false;
+
+// ---------- Recognising cards in what people type ----------
+const STOP = new Set(['credit', 'card', 'cards', 'bank', 'the', 'a', 'an', 'and', 'with', 'one', 'my', 'i', 'have', 'want', 'in', 'mind', 'of', 'for', 'me', 'is', 'it', 'to', 'compare', 'vs', 'versus', 'or', 'also', 'plus', 'wala', 'vala', 'ka', 'ki', 'ke', 'hai']);
+const ALIAS = { sbi: 'sbi', hdfc: 'hdfc', icici: 'icici', axis: 'axis', kotak: 'kotak', amazon: 'amazon', flipkart: 'flipkart', millenia: 'millennia', regalia: 'regalia', infinia: 'infinia', cashback: 'cashback', simplyclick: 'simplyclick', simplysave: 'simplysave' };
+const words = (t) => t.toLowerCase().replace(/[^a-z0-9+ ]/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w)).map((w) => ALIAS[w] || w);
+const nameWords = (c) => new Set(words(c.name + ' ' + c.bank));
+function findCards(text) {
+  const w = words(text); if (!w.length) return { hits: [] };
+  const scored = CARDS.map((c) => {
+    const nw = nameWords(c); let s = 0;
+    for (const x of w) { if (nw.has(x)) s += x.length > 3 ? 2 : 1; else if ([...nw].some((y) => y.length > 4 && (y.startsWith(x) || x.startsWith(y)))) s += 1; }
+    const banky = ['sbi', 'hdfc', 'icici', 'axis', 'kotak'];
+    const onlyBank = w.every((x) => banky.includes(x));
+    return { c, s: onlyBank ? 0 : s };
+  }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
+  if (!scored.length) return { hits: [] };
+  const top = scored[0].s, best = scored.filter((x) => x.s === top);
+  return best.length === 1 && top >= 2 ? { one: best[0].c } : { hits: scored.slice(0, 4).map((x) => x.c) };
+}
+
+// ---------- Chat window ----------
+function msg(who, html, extra) {
+  const d = document.createElement('div');
+  d.className = 'cm ' + who; d.innerHTML = html + (extra || '');
+  $('ch-log').appendChild(d); $('ch-log').scrollTop = $('ch-log').scrollHeight;
+  return d;
+}
+function say(html, extra, delay) {
+  const t = msg('ap typing', '<span class="dots3"><i></i><i></i><i></i></span>');
+  return new Promise((res) => setTimeout(() => { t.remove(); res(msg('ap', html, extra)); }, delay ?? 700));
+}
+function chips(list) { $('ch-chips').innerHTML = list.map(([v, l]) => `<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join(''); }
+const tile = (c) => `<div class="ctile"><span>${esc(c.bank_name)}</span><b>${esc(c.name)}</b><em>${esc(fee(c))}</em></div>`;
+
+export function openChat() {
+  $('chat').hidden = false; document.body.classList.add('chat-on');
+  if (opened) { $('ch-in').focus(); return; }
+  opened = true;
+  say("Hi! I'm Aparna. Tell me which card you have in mind, and I'll compare it for you.", '', 500).then(() => {
+    chips([['hdfc millennia', 'HDFC Millennia'], ['axis ace', 'Axis ACE'], ['amazon pay icici', 'Amazon Pay ICICI'], ['sbi cashback', 'SBI Cashback']]);
+    $('ch-in').focus();
+  });
+}
+function closeChat() { $('chat').hidden = true; document.body.classList.remove('chat-on'); }
+
+async function addCard(c) {
+  if (picks.some((p) => p.id === c.id)) { await say(`${esc(c.name)} is already in your comparison.`); return; }
+  if (picks.length >= 3) { await say('I can line up 3 cards at a time. Remove one on the left to add another.'); return; }
+  picks.push(c); paint();
+  if (picks.length === 1) {
+    stage = 'more';
+    await say(`Got it: the <b>${esc(c.name)}</b>.`, tile(c));
+    await say('Is there another card you\'re considering? Or shall I bring in the closest options from other banks?');
+    chips([['__rivals', 'You pick the closest ones'], ['__another', "I'll name another"]]);
+  } else if (picks.length === 2) {
+    await say(`Added the <b>${esc(c.name)}</b>.`, tile(c));
+    await say('Want to add a third, or shall we compare these two?');
+    chips([['__go', 'Compare these two'], ['__rivals', 'Add the closest option for me']]);
+  } else { await say(`Added the <b>${esc(c.name)}</b>. That's three.`, tile(c)); ask(); }
+}
+function closest(c, n) {
+  const T = ['amazon', 'flipkart', 'swiggy', 'zomato', 'myntra', 'cashback', 'fuel', 'lounge', 'upi', 'rupay', 'travel', 'miles', 'hotel', 'movie', 'dining', 'forex', 'grocer', 'bill'];
+  const tr = (x) => new Set(T.filter((w) => all(x).includes(w))), mine = tr(c), f = c.annual_fee_inr ?? 0, used = new Set(picks.map((p) => p.bank));
+  return CARDS.filter((x) => !picks.some((p) => p.id === x.id) && !used.has(x.bank))
+    .map((x) => ({ x, d: (x.category === c.category ? 0 : 6) - [...tr(x)].filter((w) => mine.has(w)).length * 2 - (x.rewards.length ? 1 : 0) + Math.abs((x.annual_fee_inr ?? 0) - f) / 1000 }))
+    .sort((a, b) => a.d - b.d).reduce((o, { x }) => (o.length < n && !o.some((y) => y.bank === x.bank) ? o.concat(x) : o), []);
+}
+async function addRivals() {
+  const r = closest(picks[0], 3 - picks.length); picks.push(...r); paint();
+  await say(`I've added ${r.map((c) => '<b>' + esc(c.name) + '</b>').join(' and ')}: the closest cards from other banks, by type, rewards and fee.`);
+  ask();
+}
+async function ask() {
+  stage = 'criteria';
+  await say("They're side by side on the left. What matters most to you?");
+  chips([['fee', 'Lowest fee'], ['rewards', 'Rewards on my spending'], ['travel', 'Travel perks']]);
+}
+
+// ---------- Straight answers, only from what the banks state ----------
+async function verdict(kind) {
+  stage = 'done'; focus = kind; paint();
+  if (kind === 'fee') {
+    const eff = (c) => c.annual_fee_inr ?? 1e9;
+    const s = picks.slice().sort((a, b) => eff(a) - eff(b)), w = s[0];
+    await say(`On fee, the <b>${esc(w.name)}</b> wins: ${esc(fee(w))}.` + s.slice(1).map((c) => ` The ${esc(c.name)} is ${esc(fee(c))}${c.fee_waiver_spend_inr ? `, waived if you spend ${amt(c.fee_waiver_spend_inr)} a year` : ''}.`).join(''));
+    await say('Tell me where you spend most and I\'ll check which one pays you back more.');
+    chips([['shopping', 'Online shopping'], ['food', 'Food delivery'], ['fuel', 'Fuel'], ['travel', 'Travel']]);
+  } else if (kind === 'travel') {
+    const has = (c) => c.lounges || /lounge/.test(all(c)), fx = (c) => c.forex_markup_pct || (/forex/.test(all(c)) ? 'stated' : null);
+    const lines = picks.map((c) => `<b>${esc(c.name)}</b>: ${has(c) ? (c.lounges ? 'lounges ' + esc(c.lounges) + ' a year' : 'lounge access listed') : 'no lounge access stated'}${c.forex_markup_pct ? `, forex markup ${c.forex_markup_pct}%` : ''}`);
+    const best = picks.filter(has).sort((a, b) => (a.forex_markup_pct || 9) - (b.forex_markup_pct || 9))[0];
+    await say((best ? `For travel, the <b>${esc(best.name)}</b> looks strongest.` : "None of these lists lounge access, so for travel I'd look at a travel card instead.") + '<br>' + lines.join('<br>'));
+    afterVerdict();
+  } else {
+    await say('Where does most of your money go?');
+    chips([['shopping', 'Online shopping'], ['food', 'Food delivery'], ['fuel', 'Fuel'], ['travel', 'Travel'], ['everyday', 'UPI & bills']]);
+    stage = 'spend';
+  }
+}
+const SPEND = { shopping: [/amazon|flipkart|myntra|online|shopping/, 'online shopping'], food: [/swiggy|zomato|dining|food/, 'food delivery'],
+  fuel: [/fuel|indianoil|bpcl|hpcl|petrol/, 'fuel'], travel: [/lounge|air|miles|travel|hotel|flight/, 'travel'], everyday: [/upi|bill|utility|grocer/, 'UPI and bills'] };
+async function spendVerdict(k) {
+  const [rx, label] = SPEND[k]; focus = k; paint();
+  const line = (c) => c.rewards.concat(c.benefits).find((b) => rx.test(b.toLowerCase()));
+  const fit = picks.filter((c) => line(c));
+  if (fit.length) {
+    const w = fit[0];
+    await say(`For ${label}, the <b>${esc(w.name)}</b> fits best: "${esc(line(w))}".` + picks.filter((c) => c !== w).map((c) => line(c) ? ` The ${esc(c.name)}: "${esc(line(c))}".` : ` The ${esc(c.name)} doesn't list a ${label} benefit.`).join(''));
+  } else await say(`None of these three lists a specific ${label} benefit. For that, I'd suggest letting me recommend a card instead.`);
+  afterVerdict();
+}
+async function afterVerdict() {
+  stage = 'done';
+  await say('Want me to talk you through it? Tap the mic. Or open any card on its bank\'s site from the comparison.');
+  chips([['__voice', '🎙 Talk it through'], ['__swap', 'Swap a card'], ['__reco', 'Recommend one for me instead']]);
+}
+
+// ---------- Input ----------
+async function handle(text, fromChip) {
+  text = text.trim(); if (!text) return;
+  $('ch-chips').innerHTML = '';
+  msg('me', esc(fromChip || text));
+  const t = text.toLowerCase();
+  if (text === '__rivals' || /you pick|suggest|closest|alternative|aap (hi )?(bata|chun)|koi bhi/.test(t)) { if (!picks.length) return say('First tell me one card you have in mind.'); return addRivals(); }
+  if (text === '__another') return say('Sure, which one?');
+  if (text === '__go' || (stage !== 'criteria' && picks.length >= 2 && /^(no|nope|that'?s it|done|compare|bas|go)\b/.test(t))) return ask();
+  if (text === '__voice') return talk();
+  if (text === '__swap') return say('Remove a card with the × on the left, then tell me the one to put in.');
+  if (text === '__reco') { location.hash = '#discover'; closeChat(); return; }
+  if (stage === 'criteria' || stage === 'done') {
+    if (/fee|free|cheap|cost|charge/.test(t) && text !== 'fuel') return verdict('fee');
+    if (/travel|lounge|forex|abroad|flight/.test(t) && stage === 'criteria') return verdict('travel');
+    if (/reward|cashback|points|spend|earn/.test(t)) return verdict('rewards');
+  }
+  if (SPEND[text] || stage === 'spend' || stage === 'done') {
+    const k = SPEND[text] ? text : Object.keys(SPEND).find((k) => SPEND[k][0].test(t));
+    if (k) return spendVerdict(k);
+  }
+  const f = findCards(text);
+  if (f.one) return addCard(f.one);
+  if (f.hits.length) { await say('Which one did you mean?'); return chips(f.hits.map((c) => ['#' + c.id, c.name])); }
+  return say("I couldn't find that card on Card Compare. We cover 89 cards from HDFC, SBI, ICICI, Axis and Kotak. Could you try its name again?");
+}
+$('ch-form').addEventListener('submit', (e) => { e.preventDefault(); const v = $('ch-in').value; $('ch-in').value = ''; handle(v); });
+$('ch-chips').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const v = b.dataset.v;
+  if (v.startsWith('#')) { const c = CARDS.find((x) => x.id === v.slice(1)); $('ch-chips').innerHTML = ''; msg('me', esc(c.name)); return addCard(c); }
+  handle(v, b.textContent);
+});
+$('ch-close').addEventListener('click', closeChat);
+$('ch-mic').addEventListener('click', () => talk());
+$('cv-open').addEventListener('click', () => openChat());
+
+// The mic hands over to Aparna's voice with the same cards.
+function talk() {
+  const lang = localStorage.getItem('cc_lang') || 'English';
+  const fact = (c) => `${c.name} (${c.bank_name}): ${fee(c)}${c.fee_waiver_spend_inr ? ', waived on ' + c.fee_waiver_spend_inr + ' rupees spend a year' : ''}; ${c.rewards.concat(c.benefits).slice(0, 3).join('; ')}`;
+  startCall({ agent: 'compare', persona: 'Aparna', lang, fine: FINE,
+    vars: picks.length ? { entry_source: 'compare', compare_list: picks.map((c) => `${c.name} (${c.bank_name})`).join('; '), compare_facts: picks.map(fact).join(' | ') } : { entry_source: 'web_direct' },
+    greet: picks.length ? `Hi, it's Aparna. I can see the ${picks.map((c) => c.name).join(', ')} on your screen. What would you like to know about them?` : "Hi, it's Aparna. Which card do you have in mind?" });
+}
+
+// ---------- The comparison canvas ----------
+function paint() {
+  $('cv-empty').hidden = picks.length > 0;
+  $('cv-table').hidden = !picks.length;
+  if (!picks.length) return;
+  const low = Math.min(...picks.map((c) => c.annual_fee_inr ?? 1e9));
+  const rx = focus && SPEND[focus] ? SPEND[focus][0] : null;
+  const cell = (v) => v == null || v === '' ? '<span class="muted">Not stated</span>' : v;
+  const row = (label, f, best, cls) => `<tr${cls ? ` class="${cls}"` : ''}><th>${label}</th>${picks.map((c) => `<td${best && best(c) ? ' class="best"' : ''}>${cell(f(c))}</td>`).join('')}${picks.length < 3 ? '<td class="slot"></td>' : ''}</tr>`;
+  const pts = (c) => { const a = c.rewards.concat(c.benefits).filter(Boolean); return '<ul>' + a.slice(0, 4).map((x) => `<li${rx && rx.test(x.toLowerCase()) ? ' class="hit"' : ''}>${esc(x)}</li>`).join('') + '</ul>'; };
+  $('cv-table').innerHTML = `<table class="ctable cvt"><thead><tr><th></th>${picks.map((c) => `<th><span class="bkn">${esc(c.bank_name)}</span>${esc(c.name)} <button type="button" class="rm" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button></th>`).join('')}${picks.length < 3 ? '<th class="slot"><span class="muted">+ Tell Aparna another card</span></th>' : ''}</tr></thead><tbody>` +
+    row('Annual fee', (c) => c.annual_fee_inr == null ? null : c.annual_fee_inr ? rs(c.annual_fee_inr) : 'Free', (c) => picks.length > 1 && c.annual_fee_inr === low, focus === 'fee' ? 'focus' : '') +
+    row('Joining fee', (c) => c.joining_fee_inr == null ? null : c.joining_fee_inr ? rs(c.joining_fee_inr) : 'Free') +
+    row('Fee waiver', (c) => c.fee_waiver_spend_inr ? 'On ' + amt(c.fee_waiver_spend_inr) + ' spend a year' : null, null, focus === 'fee' ? 'focus' : '') +
+    row('Rewards and benefits', pts, null, rx ? 'focus' : '') +
+    row('Lounges', (c) => c.lounges ? esc(c.lounges) + ' a year' : null, null, focus === 'travel' ? 'focus' : '') +
+    row('Forex markup', (c) => c.forex_markup_pct ? c.forex_markup_pct + '%' : null, null, focus === 'travel' ? 'focus' : '') +
+    row('', (c) => `<a class="btn small ghost" href="${esc(c.source_url)}" target="_blank" rel="noopener">View on ${esc(c.bank_name)}</a>`) +
+    '</tbody></table><p class="note">Figures from each bank\'s own website, 16 December 2026. Fees are plus 18% GST. The bank decides who gets a card.</p>';
+}
+$('cv-table').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  const c = picks.find((p) => p.id === b.dataset.rm); picks = picks.filter((p) => p !== c); paint();
+  openChat(); say(`Removed the ${esc(c.name)}. Which card should take its place?`);
+});
+
+// Opening the "compare" journey opens the chat.
+function route() { if ((location.hash || '').startsWith('#know')) setTimeout(openChat, 300); else closeChat(); }
+window.addEventListener('hashchange', route); route();
