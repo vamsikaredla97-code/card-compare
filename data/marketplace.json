@@ -29,7 +29,21 @@
    "as_of": "2026-12-16",
    "category": "cashback",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% base cashback (25% Airtel, 10% utilities via Airtel Thanks)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+    "quote": "1% cashback/base cashback on all other spends",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_ace",
@@ -60,7 +74,21 @@
    "as_of": "2026-12-16",
    "category": "cashback",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.5,
+    "base_via": "statement credit",
+    "best_pct": 1.5,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1.5% cashback on other spends",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1.5% stated by bank",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "quote": "1.5% cashback* on all other spends",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_atlas",
@@ -87,7 +115,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 2.0,
+    "base_via": "EDGE Miles at ₹1",
+    "best_pct": 2.0,
+    "best_via": "EDGE Miles at ₹1",
+    "unit": "EDGE Miles",
+    "earn_rate": "2 EDGE Miles per ₹100 (5 on travel)",
+    "conversion_text": "1 EDGE Mile = ₹1; or 1 EDGE Mile = 2 partner airline/hotel points",
+    "formula": "2 miles per ₹100 × ₹1",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+    "quote": "Each EDGE Mile worth of ₹1/-",
+    "checked_on": "2026-12-18",
+    "doubt": "₹99 + GST fee per redemption"
+   }
   },
   {
    "id": "axis_cashback",
@@ -117,7 +159,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "cashback",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.75,
+    "base_via": "statement credit",
+    "best_pct": 0.75,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "0.75% cashback offline & travel (2–7% online, tiered)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "0.75% stated by bank",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
+    "quote": "unlimited base cashback of 0.75% on all offline & travel related spends",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_axis_bank_freecharge",
@@ -141,7 +197,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "rewards",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "1 EDGE REWARD point (per ₹200, per Axis listing)",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-credit-card",
+    "quote": "You get 1 EDGE REWARD Point which you can use to redeem 500+ options",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_axis_bank_freecharge_plus",
@@ -165,7 +235,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "cashback",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback on other spends (5% Freecharge)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-plus-credit-card",
+    "quote": "1% cashback on all other spending.",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_axis_bank_horizon",
@@ -189,7 +273,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 2.0,
+    "base_via": "EDGE Miles at ₹1",
+    "best_pct": 2.0,
+    "best_via": "EDGE Miles at ₹1",
+    "unit": "EDGE Miles",
+    "earn_rate": "2 EDGE Miles per ₹100 (5 on Travel EDGE and airline sites)",
+    "conversion_text": "1 EDGE Mile = ₹1; or 1 EDGE Mile = 1 partner point",
+    "formula": "2 miles per ₹100 × ₹1",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+    "quote": "2 EDGE Miles for every ₹100 spent. 1 EDGE Mile = ₹1",
+    "checked_on": "2026-12-18",
+    "doubt": "₹99 + GST fee per redemption"
+   }
   },
   {
    "id": "axis_myzone_easy",
@@ -215,7 +313,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "secured",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "4 EDGE REWARD points per ₹200",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card",
+    "quote": "Get 4 points for every ₹200 spent on domestic transactions.",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_magnus",
@@ -242,7 +354,21 @@
    "as_of": "2026-12-16",
    "category": "premium",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "12 EDGE REWARD points per ₹200 (35 above ₹1.5 lakh a month)",
+    "conversion_text": "5 EDGE REWARD points = 2 partner miles; voucher value not stated on this page",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "quote": "Earn 2 partner # miles for every 5 EDGE Reward points",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_axis_bank_my_zone",
@@ -268,7 +394,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "4 EDGE REWARD points per ₹200",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+    "quote": "Earn four EDGE REWARD points for every ₹200 spent",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_neo",
@@ -296,7 +436,21 @@
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "1 EDGE REWARD point per ₹200",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+    "quote": "Earn 1 point for every ₹200 spent on the Neo Credit Card.",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_axis_bank_pride_platinum",
@@ -320,7 +474,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "rewards",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "4 EDGE REWARD points per ₹200",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/pride-platinum-credit-card",
+    "quote": "4 points on every ₹200 spent on the Credit Card.",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_axis_bank_pride_signature",
@@ -345,7 +513,21 @@
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "8 EDGE REWARD points per ₹200",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/pride-signature-credit-card",
+    "quote": "8 points for every ₹200 spent through your Credit Card",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_axis_bank_privilege",
@@ -373,7 +555,21 @@
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "vouchers at ₹0.20",
+    "best_pct": 1.0,
+    "best_via": "vouchers at ₹0.20",
+    "unit": "EDGE REWARD points",
+    "earn_rate": "10 EDGE REWARD points per ₹200",
+    "conversion_text": "Bank values 10,000 points at ₹2,000 (₹0.20 each); 5 points = 1 partner point for ITC/SpiceJet/AirAsia",
+    "formula": "10 ÷ ₹200 × 100 × ₹0.20",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+    "quote": "10,000 EDGE REWARDS points worth ₹2000",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_axis_bank_privilege_easy",
@@ -397,7 +593,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "vouchers at ₹0.20",
+    "best_pct": 1.0,
+    "best_via": "vouchers at ₹0.20",
+    "unit": "EDGE REWARD points",
+    "earn_rate": "10 EDGE REWARD points per ₹200",
+    "conversion_text": "Bank values 12,500 points at ₹2,500 (₹0.20 each)",
+    "formula": "10 ÷ ₹200 × 100 × ₹0.20",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/privilege-easy-credit-card",
+    "quote": "12500 EDGE REWARD points, worth ₹2500 redeemable against vouchers",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_axis_bank_reserve",
@@ -420,7 +630,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "premium",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "Not stated on the card page",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card",
+    "quote": null,
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_axis_bank_rewards",
@@ -444,7 +668,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.32,
+    "base_via": "redemption at ₹0.20",
+    "best_pct": 0.32,
+    "best_via": "redemption at ₹0.20",
+    "unit": "EDGE REWARD points",
+    "earn_rate": "2 EDGE REWARD points per ₹125 (10X apparel, departmental stores)",
+    "conversion_text": "1 EDGE REWARD point = ₹0.20",
+    "formula": "2 ÷ ₹125 × 100 × ₹0.20",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+    "quote": "The Redemption Value of Each EDGE REWARD Point = ₹0.20",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_axis_bank_select",
@@ -469,7 +707,21 @@
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "vouchers at ₹0.20",
+    "best_pct": 1.0,
+    "best_via": "vouchers at ₹0.20",
+    "unit": "EDGE REWARD points",
+    "earn_rate": "10 EDGE REWARD points per ₹200 (2X on retail shopping)",
+    "conversion_text": "Bank values 10,000 points at ₹2,000 (₹0.20 each)",
+    "formula": "10 ÷ ₹200 × 100 × ₹0.20",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+    "quote": "10,000 EDGE REWARD Points worth ₹2000",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_axis_bank_shoppers_stop",
@@ -493,7 +745,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.5,
+    "base_via": "Shoppers Stop redemption",
+    "best_pct": 0.5,
+    "best_via": "Shoppers Stop redemption",
+    "unit": "First Citizen points",
+    "earn_rate": "2 First Citizen points per ₹200 elsewhere (20 on Shoppers Stop private labels)",
+    "conversion_text": "1 FC point = ₹0.50",
+    "formula": "2 ÷ ₹200 × 100 × ₹0.50",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-shoppers-stop-credit-card",
+    "quote": "The Redemption Value of Each FC Point = Rs. 0.50",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_axis_bank_supermoney_rupay",
@@ -518,7 +784,21 @@
    "as_of": "2026-12-16",
    "category": "upi & everyday",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback on other spends (3% UPI via super.money)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/supermoney-credit-card",
+    "quote": "All other eligible spends* | 1%",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_fibe_axis_bank",
@@ -542,7 +822,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "cashback",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback on other spends (3% food, entertainment, commute)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/fibe-axis-bank-credit-card",
+    "quote": "1% cashback* on all other spends.",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_flipkart",
@@ -570,7 +864,21 @@
    "as_of": "2026-12-16",
    "category": "shopping",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback on other spends (7.5% Myntra, 5% Flipkart)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "quote": "Earn unlimited 1% cashback on other eligible categories*",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_flipkart_axis_bank_super_elite",
@@ -594,7 +902,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "2 SuperCoins per ₹100",
+    "conversion_text": "Flipkart SuperCoins; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card",
+    "quote": "2 SuperCoins for every ₹100 spent on all eligible spends",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_google_pay_flex_axis_bank",
@@ -618,7 +940,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "upi & everyday",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.6,
+    "base_via": "Stars at ₹1",
+    "best_pct": 3.2,
+    "best_via": "Stars, Google One members",
+    "unit": "Stars",
+    "earn_rate": "1.6% back in Stars (3.2% for Google One members) once you cross ₹15,000 in a reward cycle",
+    "conversion_text": "1 Star = ₹1",
+    "formula": "1.6% (or 3.2%) × ₹1 per Star",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/google-pay-flex-axis-bank-credit-card",
+    "quote": "1.6% in Stars (where 1 Star = ₹1)",
+    "checked_on": "2026-12-18",
+    "doubt": "Only applies once spends cross ₹15,000 in the reward cycle"
+   }
   },
   {
    "id": "axis_indigo_axis_bank",
@@ -642,7 +978,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "1 IndiGo BluChip per ₹100",
+    "conversion_text": "IndiGo BluChips; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-credit-card",
+    "quote": "Earn 1 IndiGo BluChip on every ₹100 spent",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_indigo_axis_bank_premium",
@@ -666,7 +1016,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "2 IndiGo BluChips per ₹100",
+    "conversion_text": "IndiGo BluChips; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-premium-credit-card",
+    "quote": "Collect 2 IndiGo BluChip on every ₹100 spent",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_indianoil",
@@ -694,7 +1058,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "fuel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.2,
+    "base_via": "implied ₹0.20 per point",
+    "best_pct": 0.2,
+    "best_via": "implied ₹0.20 per point",
+    "unit": "EDGE REWARD points",
+    "earn_rate": "1 EDGE REWARD point per ₹100 (20 at IndianOil = 4%)",
+    "conversion_text": "Bank equates 20 points per ₹100 with 4% value back, i.e. ₹0.20 per point",
+    "formula": "1 point per ₹100 × ₹0.20",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
+    "quote": "4% value back on fuel … by earning 20 reward points per ₹100",
+    "checked_on": "2026-12-18",
+    "doubt": "Point value implied by the page (20 points per ₹100 = 4%)"
+   }
   },
   {
    "id": "axis_indianoil_axis_bank_premium",
@@ -719,7 +1097,21 @@
    "as_of": "2026-12-16",
    "category": "fuel",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "1 EDGE Mile per ₹150 (6 at IndianOil)",
+    "conversion_text": "Value per EDGE Mile not stated on this page",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+    "quote": "Uncapped base earn of 1 EDGE MILE on every ₹150 spent",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_kwik_axis_bank",
@@ -743,7 +1135,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "upi & everyday",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "2 EDGE REWARD points per ₹200",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-kwik-credit-card",
+    "quote": "Earn 2 EDGE REWARD points on every ₹200 spent",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_lic_axis_bank_platinum",
@@ -767,7 +1173,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "fuel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "1 reward point per ₹100 (2 on LIC premium)",
+    "conversion_text": "Point value not stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-platinum-credit-card",
+    "quote": "Earn 1 Reward point for every ₹ 100 spent on all other transactions",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_lic_axis_bank_rupay",
@@ -791,7 +1211,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "upi & everyday",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "1 reward point per ₹100 (2 on LIC premium)",
+    "conversion_text": "Point value not stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-rupay-credit-card",
+    "quote": "Earn 2 reward points for every ₹100 spent on LIC premium payments",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_lic_axis_bank_signature",
@@ -815,7 +1249,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "1 reward point per ₹100 (2 on LIC premium)",
+    "conversion_text": "Point value not stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-signature-credit-card",
+    "quote": "Earn 1 Reward point for every ₹100 spent on all other transactions",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_miles_and_more_axis_bank",
@@ -839,7 +1287,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "4 award miles per ₹200 (World card)",
+    "conversion_text": "Lufthansa Miles & More award miles; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/miles-more-credit-card",
+    "quote": "Earn 4 Award Miles per ₹200 of eligible spends",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_samsung_axis_bank_infinite",
@@ -863,7 +1325,21 @@
    "as_of": "2026-12-16",
    "category": "shopping",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "5 EDGE REWARD points per ₹100 (15 with partners)",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card",
+    "quote": "5 EDGE REWARD POINTS* on every ₹100 spent, on all other domestic transactions",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_samsung_axis_bank_signature",
@@ -887,7 +1363,21 @@
    "as_of": "2026-12-16",
    "category": "shopping",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "EDGE points",
+    "earn_rate": "5 EDGE REWARD points per ₹100 (10 with partners)",
+    "conversion_text": "Value per point not stated on this card's page (Axis states ₹0.20 per EDGE REWARD point on its REWARDS card page)",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-signature-credit-card",
+    "quote": "5 EDGE REWARD Points* on every ₹100 spent",
+    "checked_on": "2026-12-18",
+    "doubt": "Axis gives ₹0.20 per EDGE REWARD point on other card pages; not repeated for this card, so left as Not stated"
+   }
   },
   {
    "id": "axis_scapia",
@@ -914,7 +1404,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "\"10% rewards\" as Scapia Coins on daily spends",
+    "conversion_text": "Scapia Coins; rupee value per coin not stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
+    "quote": "10% rewards on daily spends",
+    "checked_on": "2026-12-18",
+    "doubt": "Scapia \"10%\" is in coins, not rupees"
+   }
   },
   {
    "id": "axis_spicejet_axis_bank_voyage_black",
@@ -938,7 +1442,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "6 SpiceClub points per ₹200",
+    "conversion_text": "SpiceClub points; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-black-credit-card",
+    "quote": "Earn 6 SpiceClub Points for every ₹200 spent",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "axis_spicejet_axis_bank_voyage",
@@ -962,7 +1480,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "points or miles",
+    "earn_rate": "3 SpiceClub points per ₹200",
+    "conversion_text": "SpiceClub points; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-credit-card",
+    "quote": "Earn 3 SpiceClub Points for every ₹ 200 spent",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_diners_club_black_metal_hdfc_bank",
@@ -988,7 +1520,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "premium",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 3.33,
+    "best_via": "SmartBuy flights and hotels",
+    "unit": "reward points",
+    "earn_rate": "5 reward points per ₹150",
+    "conversion_text": "1 RP = ₹1 on SmartBuy flights/hotels; up to ₹0.30 as statement credit; up to 1 air mile",
+    "formula": "5 RP ÷ ₹150 × 100 × ₹0.30 (or × ₹1)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+    "quote": "SmartBuy (Flight and hotel bookings) ₹1 … Cashback up to ₹0.30",
+    "checked_on": "2026-12-18",
+    "doubt": "Base earn of 5 RP per ₹150 read from the card T&C PDF (\"2X … i.e. 10 Reward points per Rs. 150\"), not the main page"
+   }
   },
   {
    "id": "hdfc_diners_club_privilege_hdfc_bank",
@@ -1014,7 +1560,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.4,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "SmartBuy flights and hotels",
+    "unit": "reward points",
+    "earn_rate": "4 reward points per ₹200",
+    "conversion_text": "1 RP = ₹0.20 cashback; ₹0.50 on SmartBuy flights/hotels; up to ₹0.35 catalogue",
+    "formula": "4 RP ÷ ₹200 × 100 × ₹0.20 (or × ₹0.50)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+    "quote": "Cashback at a value of 1 RP = Rs 0.20",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_doctor_s_regalia_hdfc_bank",
@@ -1040,7 +1600,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": 1.33,
+    "best_via": "Regalia SmartBuy portal",
+    "unit": "reward points",
+    "earn_rate": "4 reward points per ₹150",
+    "conversion_text": "1 RP = ₹0.50 on the Regalia SmartBuy portal; statement credit value not stated",
+    "formula": "4 RP ÷ ₹150 × 100 × ₹0.50",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+    "quote": "Each Reward Point is worth 50 paise when redeemed on SmartBuy",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_doctor_s_superia_hdfc_bank",
@@ -1066,7 +1640,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "reward points",
+    "earn_rate": "3 reward points per ₹200",
+    "conversion_text": "667 RP = 100 air miles; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.hdfc.bank.in/credit-cards/doctors-superia-credit-card",
+    "quote": "100 AirMiles = 667 Reward Points",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_freedom_hdfc_bank",
@@ -1092,7 +1680,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "dining & entertainment",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.07,
+    "base_via": "statement credit",
+    "best_pct": 0.07,
+    "best_via": "any option",
+    "unit": "reward points",
+    "earn_rate": "1 reward point per ₹200 (other spends)",
+    "conversion_text": "1 RP = ₹0.15 (cashback, catalogue, SmartBuy); 0.15 air miles",
+    "formula": "1 RP ÷ ₹200 × 100 × ₹0.15",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "quote": "CashBack | ₹0.15",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_infinia",
@@ -1116,7 +1718,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "premium",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 3.33,
+    "best_via": "SmartBuy flights and hotels",
+    "unit": "reward points",
+    "earn_rate": "5 reward points per ₹150",
+    "conversion_text": "1 RP = ₹1 on SmartBuy flights/hotels; up to ₹0.30 as statement credit; up to 1 air mile",
+    "formula": "5 RP ÷ ₹150 × 100 × ₹0.30 (or × ₹1)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "quote": "Flights and hotel bookings ₹1 … Cashback against statement Balance up to ₹0.30",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_millennia",
@@ -1143,7 +1759,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback on other spends (5% on listed brands)",
+    "conversion_text": "1 CashPoint = ₹1 against statement; ₹0.30 on SmartBuy/air miles",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+    "quote": "CashBack (as against statement balance) = ₹1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_moneyback_plus",
@@ -1170,7 +1800,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.2,
+    "base_via": "statement credit",
+    "best_pct": 0.25,
+    "best_via": "catalogue or SmartBuy",
+    "unit": "CashPoints",
+    "earn_rate": "2 CashPoints per ₹200",
+    "conversion_text": "1 CashPoint = ₹0.20 cashback; up to ₹0.25 catalogue/SmartBuy",
+    "formula": "2 CP ÷ ₹200 × 100 × ₹0.20 (or × ₹0.25)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+    "quote": "CashBack | ₹ 0.2",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_pixel_play",
@@ -1193,7 +1837,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "cashback",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "PayZapp wallet",
+    "best_pct": 1.0,
+    "best_via": "PayZapp wallet",
+    "unit": "cashback (PIXEL CashPoints)",
+    "earn_rate": "1% cashback on other spends (5% on 2 chosen packs)",
+    "conversion_text": "Paid as PIXEL CashPoints, redeemed to PayZapp wallet",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card",
+    "quote": "Get 1% Unlimited Cashback on other spends.",
+    "checked_on": "2026-12-18",
+    "doubt": "CashPoints go to the PayZapp wallet, not the card statement"
+   }
   },
   {
    "id": "hdfc_regalia_gold",
@@ -1218,7 +1876,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.38,
+    "base_via": "statement credit",
+    "best_pct": 1.62,
+    "best_via": "Exclusive Gold Catalogue",
+    "unit": "reward points",
+    "earn_rate": "5 reward points per ₹200",
+    "conversion_text": "1 RP = ₹0.65 Gold catalogue; ₹0.50 flights/hotels; up to ₹0.15–0.20 statement credit; 0.5 air miles",
+    "formula": "5 RP ÷ ₹200 × 100 × ₹0.15 (or × ₹0.65)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "quote": "Exclusive Gold Catalogue ₹0.65 … Statement balance up to Rs 0.20",
+    "checked_on": "2026-12-18",
+    "doubt": "Page states statement-credit value as both ₹0.20 and ₹0.15; lower one used"
+   }
   },
   {
    "id": "hdfc_irctc_hdfc_bank",
@@ -1243,7 +1915,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "cashback",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": 1.0,
+    "best_via": "train tickets on SmartBuy",
+    "unit": "reward points",
+    "earn_rate": "1 reward point per ₹100 (5 on IRCTC)",
+    "conversion_text": "1 RP = ₹1 only on train tickets via SmartBuy (₹99 + GST fee per redemption)",
+    "formula": "1 RP ÷ ₹100 × 100 × ₹1",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/irctc-credit-card",
+    "quote": "Value of 1 RP= ₹1 for Train ticket booking",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_indianoil",
@@ -1269,7 +1955,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "fuel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.13,
+    "base_via": "statement credit",
+    "best_pct": 0.64,
+    "best_via": "fuel at IndianOil",
+    "unit": "fuel points",
+    "earn_rate": "1 fuel point per ₹150 (5% at IndianOil, groceries, bills)",
+    "conversion_text": "1 FP = ₹0.96 at IndianOil pumps; ₹0.20 as statement credit",
+    "formula": "1 FP ÷ ₹150 × 100 × ₹0.20 (or × ₹0.96)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "quote": "CashBack Redemption against Statement balance where 1 FP = 20 Paise",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_marriott_bonvoy_hdfc_bank",
@@ -1295,7 +1995,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "Marriott Bonvoy points",
+    "earn_rate": "2 Marriott Bonvoy points per ₹150 (8 at Marriott hotels)",
+    "conversion_text": "Hotel points; the bank gives no rupee value",
+    "formula": null,
+    "source_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+    "quote": "Earn 2 Marriott Bonvoy® Points per Rs. 150 spent",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_pixel_go_hdfc_bank",
@@ -1321,7 +2035,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "cashback",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "PayZapp wallet",
+    "best_pct": 1.0,
+    "best_via": "PayZapp wallet",
+    "unit": "cashback (PIXEL CashPoints)",
+    "earn_rate": "1% cashback (5% on SmartBuy)",
+    "conversion_text": "Paid as PIXEL CashPoints, redeemed to PayZapp wallet",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
+    "quote": "1% CashBack on eligible transactions",
+    "checked_on": "2026-12-18",
+    "doubt": "CashPoints go to the PayZapp wallet, not the card statement"
+   }
   },
   {
    "id": "hdfc_phonepe_hdfc_bank_ultimo",
@@ -1347,7 +2075,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "reward points",
+    "earn_rate": "1% as reward points on UPI Scan & Pay (10% PhonePe categories, 5% online brands)",
+    "conversion_text": "1 RP = ₹1 as statement credit; ₹0.30 on SmartBuy",
+    "formula": "1% back × ₹1 per RP",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card",
+    "quote": "1 Reward Point is equivalent to Re.1 when redeemed as cashback",
+    "checked_on": "2026-12-18",
+    "doubt": "Base rate stated for UPI Scan & Pay; other card spends not stated"
+   }
   },
   {
    "id": "hdfc_phonepe_hdfc_bank_uno",
@@ -1373,7 +2115,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "reward points",
+    "earn_rate": "1% as reward points on UPI Scan & Pay (2% PhonePe categories)",
+    "conversion_text": "1 RP = ₹1 as statement credit; ₹0.30 on SmartBuy",
+    "formula": "1% back × ₹1 per RP",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card",
+    "quote": "1 Reward Point is equivalent to Re.1 when redeemed as cashback",
+    "checked_on": "2026-12-18",
+    "doubt": "Base rate stated for UPI Scan & Pay; other card spends not stated"
+   }
   },
   {
    "id": "hdfc_regalia_activ_hdfc_bank",
@@ -1399,7 +2155,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.3,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "SmartBuy flights and hotels",
+    "unit": "reward points",
+    "earn_rate": "4 reward points per ₹200",
+    "conversion_text": "1 RP = ₹0.50 SmartBuy flights/hotels; ₹0.15–0.20 cashback; 0.5 air miles",
+    "formula": "4 RP ÷ ₹200 × 100 × ₹0.15 (or × ₹0.50)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+    "quote": "CashBack at a value of 1 RP = ₹0.15",
+    "checked_on": "2026-12-18",
+    "doubt": "Page states cashback value as both ₹0.15 and ₹0.20; lower one used"
+   }
   },
   {
    "id": "hdfc_regalia_first_hdfc_bank",
@@ -1425,7 +2195,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.15,
+    "base_via": "statement credit",
+    "best_pct": 0.45,
+    "best_via": "SmartBuy flights and hotels",
+    "unit": "reward points",
+    "earn_rate": "3 reward points per ₹200 (page also says 4 per ₹150)",
+    "conversion_text": "1 RP = ₹0.30 SmartBuy flights/hotels; ₹0.10 cashback; up to ₹0.25 vouchers",
+    "formula": "3 RP ÷ ₹200 × 100 × ₹0.10 (or × ₹0.30)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+    "quote": "Cashback | ₹0.10",
+    "checked_on": "2026-12-18",
+    "doubt": "Page states two earn rates (3 per ₹200 and 4 per ₹150); lower one used"
+   }
   },
   {
    "id": "hdfc_shoppers_stop_black_hdfc_bank",
@@ -1451,7 +2235,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.4,
+    "base_via": "statement credit",
+    "best_pct": 2.0,
+    "best_via": "Shoppers Stop vouchers",
+    "unit": "reward points",
+    "earn_rate": "2% back as reward points (7% at Shoppers Stop)",
+    "conversion_text": "1 RP = ₹1 on Shoppers Stop vouchers; ₹0.20 cashback; ₹0.50 SmartBuy",
+    "formula": "2 RP per ₹100 × ₹0.20 (or × ₹1)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+    "quote": "1 Reward point = 1 Rupee when redeemed against Shoppers Stop vouchers",
+    "checked_on": "2026-12-18",
+    "doubt": "Earn stated as \"% back\"; read as 2 RP per ₹100 since 1 RP = ₹1 on vouchers"
+   }
   },
   {
    "id": "hdfc_shoppers_stop_hdfc_bank",
@@ -1477,7 +2275,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.2,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "Shoppers Stop vouchers",
+    "unit": "reward points",
+    "earn_rate": "1% back as reward points (3% at Shoppers Stop)",
+    "conversion_text": "1 RP = ₹1 on Shoppers Stop vouchers; ₹0.20 cashback",
+    "formula": "1 RP per ₹100 × ₹0.20 (or × ₹1)",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-credit-card",
+    "quote": "1 Reward Point = ₹1 Rupee when redeemed against Shoppers Stop vouchers",
+    "checked_on": "2026-12-18",
+    "doubt": "Earn stated as \"% back\"; read as 1 RP per ₹100"
+   }
   },
   {
    "id": "hdfc_swiggy_blck_hdfc_bank",
@@ -1502,7 +2314,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "dining & entertainment",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback on other spends (more on Swiggy and online)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
+    "quote": "1% CashBack* on other categories.",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_swiggy",
@@ -1524,7 +2350,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback on other spends (more on Swiggy and online)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "quote": "1% Cashback on all other categories",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_swiggy_ornge_hdfc_bank",
@@ -1549,7 +2389,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "dining & entertainment",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback on other spends (more on Swiggy and online)",
+    "conversion_text": "Cashback credited to the statement",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
+    "quote": "1% CashBack* on other categories.",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "hdfc_tata_neu_infinity_hdfc_bank",
@@ -1575,7 +2429,21 @@
    "detail": "product page",
    "as_of": "2026-12-18",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.5,
+    "base_via": "Tata Neu purchases",
+    "best_pct": 1.5,
+    "best_via": "Tata Neu purchases",
+    "unit": "NeuCoins",
+    "earn_rate": "1.5% back as NeuCoins on other non-UPI spends (5% on Tata brands)",
+    "conversion_text": "1 NeuCoin = ₹1 on Tata Neu purchases",
+    "formula": "1.5% × ₹1 per NeuCoin",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "quote": "1 Tata NeuCoin = ₹1 savings",
+    "checked_on": "2026-12-18",
+    "doubt": "NeuCoins are spent on Tata Neu, not credited to the statement"
+   }
   },
   {
    "id": "hdfc_tata_neu_plus",
@@ -1599,7 +2467,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "Tata Neu purchases",
+    "best_pct": 1.0,
+    "best_via": "Tata Neu purchases",
+    "unit": "NeuCoins",
+    "earn_rate": "1% back as NeuCoins on other non-UPI spends (2% on Tata brands)",
+    "conversion_text": "1 NeuCoin = ₹1 on Tata Neu purchases",
+    "formula": "1% × ₹1 per NeuCoin",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+    "quote": "1 Tata NeuCoin = ₹1 savings",
+    "checked_on": "2026-12-18",
+    "doubt": "NeuCoins are spent on Tata Neu, not credited to the statement"
+   }
   },
   {
    "id": "icici_amazon_pay",
@@ -1625,7 +2507,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "Amazon Pay balance",
+    "best_pct": 1.0,
+    "best_via": "Amazon Pay balance",
+    "unit": "reward points (Amazon Pay balance)",
+    "earn_rate": "1% on other spends (5% on Amazon for Prime)",
+    "conversion_text": "Credited as Amazon Pay balance",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+    "quote": "Unlimited reward points of 1% on all other spends",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "icici_coral",
@@ -1650,7 +2546,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "rewards",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "reward points",
+    "earn_rate": "2 reward points per ₹100",
+    "conversion_text": "Rupee value per point not stated by ICICI",
+    "formula": null,
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "quote": "Earn Points on every ₹100 spend",
+    "checked_on": "2026-12-18",
+    "doubt": "ICICI card page, MITC and rewards page give no rupee value per point; page is rendered by JavaScript (read with headless Chrome)"
+   }
   },
   {
    "id": "icici_emeralde",
@@ -1673,7 +2583,21 @@
    "as_of": "2026-12-16",
    "category": "premium",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "reward points",
+    "earn_rate": "4 reward points per ₹100",
+    "conversion_text": "Rupee value per point not stated by ICICI",
+    "formula": null,
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
+    "quote": "Earn Points on every ₹100 spend",
+    "checked_on": "2026-12-18",
+    "doubt": "ICICI card page, MITC and rewards page give no rupee value per point; page is rendered by JavaScript (read with headless Chrome)"
+   }
   },
   {
    "id": "icici_hpcl_super_saver",
@@ -1695,7 +2619,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "fuel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.5,
+    "base_via": "implied ₹0.25 per point",
+    "best_pct": 0.5,
+    "best_via": "implied ₹0.25 per point",
+    "unit": "reward points",
+    "earn_rate": "2 reward points per ₹100 (20 on daily essentials)",
+    "conversion_text": "Bank equates 20 RP per ₹100 with 5% cashback, i.e. 1 RP = ₹0.25",
+    "formula": "2 RP per ₹100 × ₹0.25",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+    "quote": "You get 5% cashback … For every ₹100 spent, you earn 20 … Reward Points",
+    "checked_on": "2026-12-18",
+    "doubt": "Point value implied by the page (20 RP per ₹100 = 5%), not stated directly"
+   }
   },
   {
    "id": "icici_platinum_chip",
@@ -1718,7 +2656,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "rewards",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "reward points",
+    "earn_rate": "2 reward points per ₹100",
+    "conversion_text": "Rupee value per point not stated by ICICI",
+    "formula": null,
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
+    "quote": "Earn Points on every ₹100 spend",
+    "checked_on": "2026-12-18",
+    "doubt": "ICICI card page, MITC and rewards page give no rupee value per point; page is rendered by JavaScript (read with headless Chrome)"
+   }
   },
   {
    "id": "icici_rubyx",
@@ -1741,7 +2693,21 @@
    "as_of": "2026-12-16",
    "category": "travel",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "reward points",
+    "earn_rate": "2 reward points per ₹100 (4 on international)",
+    "conversion_text": "Rupee value per point not stated by ICICI",
+    "formula": null,
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card",
+    "quote": "Earn Points on every ₹100 spend",
+    "checked_on": "2026-12-18",
+    "doubt": "ICICI card page, MITC and rewards page give no rupee value per point; page is rendered by JavaScript (read with headless Chrome)"
+   }
   },
   {
    "id": "icici_sapphiro",
@@ -1764,7 +2730,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "reward points",
+    "earn_rate": "2 reward points per ₹100 (4 on international)",
+    "conversion_text": "Rupee value per point not stated by ICICI",
+    "formula": null,
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
+    "quote": "Earn Points on every ₹100 spend",
+    "checked_on": "2026-12-18",
+    "doubt": "ICICI card page, MITC and rewards page give no rupee value per point; page is rendered by JavaScript (read with headless Chrome)"
+   }
   },
   {
    "id": "kotak_811_dream_different",
@@ -1788,7 +2768,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "rewards",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.1,
+    "base_via": "cash value",
+    "best_pct": 0.25,
+    "best_via": "recharges and shopping",
+    "unit": "reward points",
+    "earn_rate": "1 reward point per ₹100 offline (2 online)",
+    "conversion_text": "1 RP = ₹0.10 cash; ₹0.25 on recharges/shopping",
+    "formula": "1 RP per ₹100 × ₹0.10 (or × ₹0.25)",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-811-credit-card/rewards-redemption.html",
+    "quote": "redemption value of reward points will be revised from ₹0.25 to ₹0.10",
+    "checked_on": "2026-12-18",
+    "doubt": "Matched to Kotak 811 credit card page; wording of which option is ₹0.10 is unclear"
+   }
   },
   {
    "id": "kotak_indianoil",
@@ -1812,7 +2806,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "fuel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.4,
+    "base_via": "cashback",
+    "best_pct": 0.5,
+    "best_via": "Kotak catalogue",
+    "unit": "reward points",
+    "earn_rate": "3 reward points per ₹150 (24 at IndianOil)",
+    "conversion_text": "1 RP = ₹0.20 as cashback; ₹0.25 on Kotak catalogue",
+    "formula": "3 RP ÷ ₹150 × 100 × ₹0.20 (or × ₹0.25)",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indian-oil-credit-card/rewards-redemption.html",
+    "quote": "Redeem your accrued reward points at 20p/point as cashback.",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_indigo_kotak",
@@ -1837,7 +2845,21 @@
    "as_of": "2026-12-16",
    "category": "travel",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "other",
+    "earn_rate": "1 IndiGo BluChip per ₹100",
+    "conversion_text": "IndiGo BluChips; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-credit-card.html",
+    "quote": "Earn unlimited 1 IndiGo BluChip per ₹100 spent on all other categories",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_indigo_kotak_premium",
@@ -1861,7 +2883,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "other",
+    "earn_rate": "2 IndiGo BluChips per ₹100",
+    "conversion_text": "IndiGo BluChips; no rupee value stated",
+    "formula": null,
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-xl-credit-card.html",
+    "quote": "Earn unlimited 2 IndiGo BluChips per ₹100 spent on all other categories",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_air",
@@ -1888,7 +2924,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.5,
+    "base_via": "instant vouchers",
+    "best_pct": 1.0,
+    "best_via": "flights and hotels on Kotak Unbox",
+    "unit": "Kotak Air Miles",
+    "earn_rate": "1 Air Mile per ₹100 (3 on Kotak Unbox flights/hotels)",
+    "conversion_text": "1 Air Mile = ₹1 on flights/hotels via Kotak Unbox; ₹0.50 on vouchers",
+    "formula": "1 mile per ₹100 × ₹0.50 (or × ₹1)",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+    "quote": "Flights & Hotels: 1 Air Mile = ₹1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_air_plus",
@@ -1916,7 +2966,21 @@
    "as_of": "2026-12-16",
    "category": "travel",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": 2.0,
+    "best_via": "flights and hotels on Kotak Unbox",
+    "unit": "Kotak Air Miles",
+    "earn_rate": "2 Air Miles per ₹100 (5 on Kotak Unbox flights/hotels)",
+    "conversion_text": "1 Air Mile = ₹1 on flights/hotels via Kotak Unbox",
+    "formula": "2 miles per ₹100 × ₹1",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+    "quote": "1 Air Mile = ₹1 when redeemed for Flight and Hotel Booking",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_kotak_air_prime",
@@ -1941,7 +3005,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "travel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": 2.0,
+    "best_via": "flights and hotels on Kotak Unbox",
+    "unit": "Kotak Air Miles",
+    "earn_rate": "2 Air Miles per ₹100 (5 on Kotak Unbox travel, auto dealers)",
+    "conversion_text": "1 Air Mile = ₹1 on flights/hotels via Kotak Unbox",
+    "formula": "2 miles per ₹100 × ₹1",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card.html",
+    "quote": "Hotel and hotel add-ons booking: 1 Air Mile =₹1",
+    "checked_on": "2026-12-18",
+    "doubt": "Page also says vouchers at 1 Air Mile = ₹5, likely a typo; ignored"
+   }
   },
   {
    "id": "kotak_cashback_plus",
@@ -1972,7 +3050,21 @@
    "as_of": "2026-12-16",
    "category": "cashback",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.5,
+    "base_via": "statement credit",
+    "best_pct": 0.5,
+    "best_via": "statement credit",
+    "unit": "cashback points",
+    "earn_rate": "0.5% cashback on other spends (5% food delivery, groceries, entertainment)",
+    "conversion_text": "1 point = ₹1 against statement",
+    "formula": "0.5% stated by bank",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
+    "quote": "Accrued points can only be redeemed as cashback … 1 point = ₹1.",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_kotak_cashback_prime",
@@ -1997,7 +3089,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "cashback",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.5,
+    "base_via": "statement credit",
+    "best_pct": 0.5,
+    "best_via": "statement credit",
+    "unit": "cashback points",
+    "earn_rate": "0.5% cashback on other spends (5% on select categories)",
+    "conversion_text": "1 point = ₹1 against statement",
+    "formula": "0.5% stated by bank",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-prime-credit-card.html",
+    "quote": "Each reward point is worth ₹1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_upi_rupay",
@@ -2024,7 +3130,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "upi & everyday",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.21,
+    "base_via": "cash value",
+    "best_pct": 0.3,
+    "best_via": "recharges and shopping",
+    "unit": "reward points",
+    "earn_rate": "3 reward points per ₹100",
+    "conversion_text": "1 RP = ₹0.07 cash value; ₹0.10 on recharges/shopping",
+    "formula": "3 RP per ₹100 × ₹0.07 (or × ₹0.10)",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-upi-rupay-credit-card.html",
+    "quote": "Cash Value for redemption will be revised from ₹0.10 to ₹0.07",
+    "checked_on": "2026-12-18",
+    "doubt": "Page also says \"1,000 Reward Points … equivalent to ₹100\"; newer ₹0.07 cash value used"
+   }
   },
   {
    "id": "kotak_white_reserve",
@@ -2051,7 +3171,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "premium",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "other",
+    "earn_rate": "Milestone-based White Pass (up to ₹2.5 lakh a year)",
+    "conversion_text": "White Pass value; per-spend rate not stated",
+    "formula": null,
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
+    "quote": "Earn White Pass Value up to ₹ 2.5 lakh annually",
+    "checked_on": "2026-12-18",
+    "doubt": "Milestone-based: no per-₹100 rate"
+   }
   },
   {
    "id": "kotak_league_platinum",
@@ -2077,7 +3211,21 @@
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.19,
+    "base_via": "cash value",
+    "best_pct": 0.27,
+    "best_via": "recharges and shopping",
+    "unit": "reward points",
+    "earn_rate": "4 reward points per ₹150 (8 on special categories)",
+    "conversion_text": "1 RP = ₹0.07 cash value; ₹0.10 on recharges/shopping",
+    "formula": "4 RP ÷ ₹150 × 100 × ₹0.07 (or × ₹0.10)",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
+    "quote": "Cash Value for redemption will be revised from ₹0.10 to ₹0.07",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_nri_royale_signature",
@@ -2103,7 +3251,21 @@
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.5,
+    "base_via": "redemption at ₹1",
+    "best_pct": 0.5,
+    "best_via": "redemption at ₹1",
+    "unit": "reward points",
+    "earn_rate": "1 reward point per ₹200 in India (2 abroad)",
+    "conversion_text": "1 RP = ₹1",
+    "formula": "1 RP ÷ ₹200 × 100 × ₹1",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/nri-royale-signature-card.html",
+    "quote": "1 Reward Point = Re 1/-",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_pvr_inox_kotak",
@@ -2127,7 +3289,21 @@
    "detail": "listing page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "other",
+    "earn_rate": "Movie ticket coupons on monthly spend",
+    "conversion_text": "M-Coupons, each capped at ₹300",
+    "formula": null,
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card.html",
+    "quote": "The value of each M Coupon is capped at Rs. 300",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "kotak_white",
@@ -2153,7 +3329,21 @@
    "as_of": "2026-12-16",
    "category": "travel",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": null,
+    "base_via": null,
+    "best_pct": null,
+    "best_via": null,
+    "unit": "other",
+    "earn_rate": "Milestone-based (reward value up to ₹27,000 on ₹12 lakh a year)",
+    "conversion_text": "1 RP = ₹1 on catalogue; ₹0.70 as cashback",
+    "formula": null,
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html",
+    "quote": "1 Reward Point= ₹0.70 for cashback",
+    "checked_on": "2026-12-18",
+    "doubt": "Milestone-based: no per-₹100 rate"
+   }
   },
   {
    "id": "kotak_zen",
@@ -2179,7 +3369,21 @@
    "as_of": "2026-12-16",
    "category": "shopping",
    "checked_on": "2026-12-18",
-   "verified": "2026-12-18"
+   "verified": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.67,
+    "base_via": "cash value",
+    "best_pct": 0.83,
+    "best_via": "merchandise and vouchers",
+    "unit": "Zen points",
+    "earn_rate": "5 Zen points per ₹150 (10 on shopping)",
+    "conversion_text": "1 Zen point = ₹0.20 cash value; ₹0.25 on merchandise/vouchers",
+    "formula": "5 ÷ ₹150 × 100 × ₹0.20 (or × ₹0.25)",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card/value-chart.html",
+    "quote": "Cash value for redemption will be revised from ₹0.25 to ₹0.20 per Zen Point",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "sbi_bpcl",
@@ -2202,7 +3406,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "fuel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.25,
+    "base_via": "statement credit",
+    "best_pct": 0.25,
+    "best_via": "statement credit",
+    "unit": "reward points",
+    "earn_rate": "1 reward point per ₹100 (13X at BPCL)",
+    "conversion_text": "4 RP = ₹1 against your card bill",
+    "formula": "points per ₹100 × ₹0.25",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html",
+    "quote": "Pay your outstanding card bill using reward points. 4 Reward Points = Re. 1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "sbi_bpcl_octane",
@@ -2224,7 +3442,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "fuel",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.25,
+    "base_via": "statement credit",
+    "best_pct": 0.25,
+    "best_via": "statement credit",
+    "unit": "reward points",
+    "earn_rate": "1 reward point per ₹100 (25 per ₹100 at BPCL)",
+    "conversion_text": "4 RP = ₹1 against your card bill",
+    "formula": "points per ₹100 × ₹0.25",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
+    "quote": "Pay your outstanding card bill using reward points. 4 Reward Points = Re. 1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "sbi_cashback",
@@ -2253,7 +3485,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "cashback",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 1.0,
+    "base_via": "statement credit",
+    "best_pct": 1.0,
+    "best_via": "statement credit",
+    "unit": "cashback",
+    "earn_rate": "1% cashback offline (5% online)",
+    "conversion_text": "Cashback credited to the card account",
+    "formula": "1% stated by bank",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+    "quote": "1% Cashback on offline* spends",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "sbi_elite",
@@ -2277,7 +3523,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.5,
+    "base_via": "statement credit",
+    "best_pct": 0.5,
+    "best_via": "statement credit",
+    "unit": "reward points",
+    "earn_rate": "2 reward points per ₹100",
+    "conversion_text": "4 RP = ₹1 against your card bill",
+    "formula": "points per ₹100 × ₹0.25",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
+    "quote": "Pay your outstanding card bill using reward points. 4 Reward Points = Re. 1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "sbi_prime",
@@ -2301,7 +3561,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "rewards",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.5,
+    "base_via": "statement credit",
+    "best_pct": 0.5,
+    "best_via": "statement credit",
+    "unit": "reward points",
+    "earn_rate": "2 reward points per ₹100 (10 on dining, grocery, departmental stores)",
+    "conversion_text": "4 RP = ₹1 against your card bill",
+    "formula": "points per ₹100 × ₹0.25",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
+    "quote": "Pay your outstanding card bill using reward points. 4 Reward Points = Re. 1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "sbi_simplyclick",
@@ -2325,7 +3599,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "shopping",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.25,
+    "base_via": "statement credit",
+    "best_pct": 0.25,
+    "best_via": "statement credit",
+    "unit": "reward points",
+    "earn_rate": "1 reward point per ₹100 (10X with online partners)",
+    "conversion_text": "4 RP = ₹1 against your card bill",
+    "formula": "points per ₹100 × ₹0.25",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
+    "quote": "Pay your outstanding card bill using reward points. 4 Reward Points = Re. 1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   },
   {
    "id": "sbi_simplysave",
@@ -2349,7 +3637,21 @@
    "detail": "product page",
    "as_of": "2026-12-16",
    "category": "dining & entertainment",
-   "checked_on": "2026-12-18"
+   "checked_on": "2026-12-18",
+   "reward_value": {
+    "base_pct": 0.17,
+    "base_via": "statement credit",
+    "best_pct": 0.17,
+    "best_via": "statement credit",
+    "unit": "reward points",
+    "earn_rate": "1 reward point per ₹150 (10X on dining, movies, grocery)",
+    "conversion_text": "4 RP = ₹1 against your card bill",
+    "formula": "points per ₹100 × ₹0.25",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+    "quote": "Pay your outstanding card bill using reward points. 4 Reward Points = Re. 1",
+    "checked_on": "2026-12-18",
+    "doubt": null
+   }
   }
  ]
 }

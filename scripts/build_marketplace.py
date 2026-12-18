@@ -127,6 +127,16 @@ for o in out:
     if fix.get('note') and fix['note'] not in o['benefits']: o['benefits'].insert(0, fix['note'])
     o['verified'] = '2026-12-18'
 
+# What the rewards are worth in rupees (data/reward_values.json), each value quoted from the bank's page.
+# null = the bank does not state a rupee value; the site shows "Not stated". Miles are never given a rupee value.
+rvf = root / 'data/reward_values.json'
+rv = json.load(open(rvf))['cards'] if rvf.exists() else {}
+for o in out:
+    v = rv.get(o['name'])
+    o['reward_value'] = None if not v else {k: v.get(k) for k in ('base_pct', 'base_via', 'best_pct', 'best_via', 'unit', 'earn_rate',
+                                                                  'conversion_text', 'formula', 'source_url', 'quote', 'checked_on', 'doubt')}
+print('reward value stated:', sum(1 for o in out if o['reward_value'] and (o['reward_value']['base_pct'] is not None or o['reward_value']['best_pct'] is not None)), 'of', len(out))
+
 out.sort(key=lambda r: (r['bank'], r['name']))
 (root / 'data/marketplace.json').write_text(json.dumps({'as_of': '2026-12-16', 'count': len(out),
     'note': 'Every figure was read on the issuing bank\'s own website (source_url). null = the bank does not state it there.',

@@ -242,3 +242,9 @@ th, td { padding-top: var(--s4); padding-bottom: var(--s4); }
 .why .lede { margin: 0; }
 
 .warn{background:#fff4e5;border:1px solid #f0b46a;color:#7a4300;padding:6px 10px;font-size:13px;margin:6px 0}
+
+/* Rewards worth: monthly spend box above the comparison table */
+.spendbox { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 .75rem; font-weight: 600; }
+.spendbox input { width: 9rem; padding: .35rem .5rem; border: 1px solid var(--line, #d0d5dd); font: inherit; }
+.cvt small { color: var(--muted); }
+.cvt small.chk { color: #7a4300; }

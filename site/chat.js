@@ -16,7 +16,7 @@ const fee = (c) => c.annual_fee_inr == null ? 'fee not stated' : c.annual_fee_in
 const all = (c) => (c.name + ' ' + c.rewards.join(' ') + ' ' + c.benefits.join(' ')).toLowerCase();
 const FINE = { English: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', Hindi: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।' };
 
-let picks = [], stage = 'ask', focus = null, opened = false;
+let picks = [], stage = 'ask', focus = null, opened = false, spend = 20000;  // spend: monthly spend for the rewards calculator
 let live = null, liveState = 'off', typing = null;  // liveState: off | connecting | on | failed
 let mode = 'compare';   // compare (#know) | find (#discover, the five questions) | shortlist (after the pop-up opens)
 const F = () => window.ccFind;
@@ -317,16 +317,53 @@ function paint() {
   const cell = (v) => v == null || v === '' ? '<span class="muted">Not stated</span>' : v;
   const row = (label, f, best, cls) => `<tr${cls ? ` class="${cls}"` : ''}><th>${label}</th>${picks.map((c) => `<td${best && best(c) ? ' class="best"' : ''}>${cell(f(c))}</td>`).join('')}${picks.length < 3 ? '<td class="slot"></td>' : ''}</tr>`;
   const pts = (c) => { const a = c.rewards.concat(c.benefits).filter(Boolean); return '<ul>' + a.slice(0, 4).map((x) => `<li${rx && rx.test(x.toLowerCase()) ? ' class="hit"' : ''}>${esc(x)}</li>`).join('') + '</ul>'; };
-  $('cv-table').innerHTML = `<table class="ctable cvt"><thead><tr><th></th>${picks.map((c) => `<th><span class="bkn">${esc(c.bank_name)}</span>${esc(c.name)}${c.unconfirmed ? ' <span class="warn" title="We could not confirm the bank still offers this card">⚠ not confirmed on sale</span>' : ''} <button type="button" class="rm" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button></th>`).join('')}${picks.length < 3 ? '<th class="slot"><span class="muted">+ Tell Aparna another card</span></th>' : ''}</tr></thead><tbody>` +
+  $('cv-table').innerHTML = `<label class="spendbox">Monthly spend <span class="muted">(₹)</span> <input id="cv-spend" type="number" min="0" step="1000" inputmode="numeric" value="${spend}"></label><table class="ctable cvt"><thead><tr><th></th>${picks.map((c) => `<th><span class="bkn">${esc(c.bank_name)}</span>${esc(c.name)}${c.unconfirmed ? ' <span class="warn" title="We could not confirm the bank still offers this card">⚠ not confirmed on sale</span>' : ''} <button type="button" class="rm" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button></th>`).join('')}${picks.length < 3 ? '<th class="slot"><span class="muted">+ Tell Aparna another card</span></th>' : ''}</tr></thead><tbody>` +
     row('Annual fee', (c) => c.annual_fee_inr == null ? null : c.annual_fee_inr ? rs(c.annual_fee_inr) : 'Free', (c) => picks.length > 1 && c.annual_fee_inr === low, focus === 'fee' ? 'focus' : '') +
     row('Joining fee', (c) => c.joining_fee_inr == null ? null : c.joining_fee_inr ? rs(c.joining_fee_inr) : 'Free') +
     row('Fee waiver', (c) => c.fee_waiver_spend_inr ? 'On ' + amt(c.fee_waiver_spend_inr) + ' spend a year' : null, null, focus === 'fee' ? 'focus' : '') +
     row('Rewards and benefits', pts, null, rx ? 'focus' : '') +
+    row('Rewards worth', worth, (c) => picks.length > 1 && pct(c) != null && pct(c) === Math.max(...picks.map((p) => pct(p) ?? -1))) +
+    row('Rewards a year on your spend', (c) => `<span data-yr="${c.id}"></span>`) +
     row('Lounges', (c) => c.lounges ? esc(c.lounges) + ' a year' : null, null, focus === 'travel' ? 'focus' : '') +
     row('Forex markup', (c) => c.forex_markup_pct ? c.forex_markup_pct + '%' : null, null, focus === 'travel' ? 'focus' : '') +
     row('', (c) => `<a class="btn small ghost" href="${esc(c.source_url)}" target="_blank" rel="noopener">View on ${esc(c.bank_name)}</a>`) +
-    '</tbody></table><p class="note">Figures from each bank\'s own website, last checked ' + esc(picks[0].checked_on || '') + '. Fees are plus 18% GST. The bank decides who gets a card.</p>';
+    '</tbody></table><p class="note">Figures from each bank\'s own website, last checked ' + esc(picks[0].checked_on || '') + '. Fees are plus 18% GST. The bank decides who gets a card. ' +
+    'Rewards worth uses only rupee values the bank states, on everyday spends (offers and bonus categories not counted). Airline miles and hotel points are not given a rupee value.</p>';
+  yearly();
 }
+// ---------- What the rewards are worth (data/reward_values.json, via marketplace.json) ----------
+const inr = (n) => '₹' + (Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toFixed(2));
+const pct = (c) => c.reward_value ? (c.reward_value.base_pct ?? c.reward_value.best_pct) : null;  // rupees back per ₹100 on everyday spends
+function worth(c) {
+  const v = c.reward_value;
+  if (!v || pct(c) == null) return v && v.conversion_text ? `<span class="muted">Not stated</span><br><small>${esc(v.conversion_text)}</small>` : null;
+  let t = v.base_pct != null ? `About ${inr(v.base_pct)} back per ₹100 spent${v.base_via ? ' (' + esc(v.base_via) + ')' : ''}`
+                              : `About ${inr(v.best_pct)} back per ₹100 spent (${esc(v.best_via)})`;
+  if (v.base_pct != null && v.best_pct != null && v.best_pct > v.base_pct) t += ` · up to ${inr(v.best_pct)} via ${esc(v.best_via)}`;
+  t += `<br><small>${esc(v.earn_rate)}. ${esc(v.conversion_text)}. <a href="${esc(v.source_url)}" target="_blank" rel="noopener">Source</a></small>`;
+  if (v.doubt) t += `<br><small class="chk">Check: ${esc(v.doubt)}</small>`;
+  return t;
+}
+function yearly() {
+  const yr = spend * 12, net = {};
+  picks.forEach((c) => {
+    const p = pct(c); if (p == null) return;
+    const feeDue = c.fee_waiver_spend_inr && yr >= c.fee_waiver_spend_inr ? 0 : (c.annual_fee_inr ?? 0);
+    net[c.id] = { r: yr * p / 100, fee: feeDue, n: yr * p / 100 - feeDue };
+  });
+  const top = Math.max(...Object.values(net).map((x) => x.n));
+  picks.forEach((c) => {
+    const el = document.querySelector(`[data-yr="${c.id}"]`); if (!el) return;
+    const x = net[c.id], td = el.parentElement;
+    td.classList.toggle('best', !!x && Object.keys(net).length > 1 && x.n === top);
+    el.innerHTML = !x ? '<span class="muted">Not stated</span>'
+      : `<b>${inr(Math.round(x.r))}</b> in rewards a year<br><small>${x.fee ? 'minus ' + inr(x.fee) + ' annual fee' : 'no annual fee to pay at this spend'} = <b>${inr(Math.round(x.n))}</b> net</small>`;
+  });
+}
+$('cv-table').addEventListener('input', (e) => {
+  if (e.target.id !== 'cv-spend') return;
+  spend = Math.max(0, Number(e.target.value) || 0); yearly();
+});
 $('cv-table').addEventListener('click', (e) => {
   const b = e.target.closest('[data-rm]'); if (!b) return;
   const c = picks.find((p) => p.id === b.dataset.rm); picks = picks.filter((p) => p !== c); paint();
