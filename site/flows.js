@@ -240,6 +240,9 @@ const WORDN = { das: 10, dus: 10, pandrah: 15, bees: 20, pachees: 25, tees: 30, 
   ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, one: 1, two: 2, three: 3, five: 5 };
 function amount(t) {
   t = t.toLowerCase().replace(/,/g, '');
+  // A range ("10 to 25000", "15-20 thousand", "10 se 25 hazaar"): use the top of it; "10" here means 10 thousand.
+  const r = t.match(/(\d+(?:\.\d+)?)\s*(k\b|thousand|hazaar|hazar|हज़ार|हजार)?\s*(?:to|-|–|se|से|and)\s*(\d+(?:\.\d+)?)\s*(k\b|thousand|hazaar|hazar|हज़ार|हजार|lakh|lac|लाख)?/);
+  if (r) { const hi = amount(r[3] + ' ' + (r[4] || '')); if (hi) return hi; const n2 = parseFloat(r[3]); if (n2 < 1000 && r[4] === undefined && r[2]) return n2 * 1000; }
   let m = t.match(/(\d+(?:\.\d+)?)\s*(k\b|thousand|hazaar|hazar|हज़ार|हजार|lakh|lac|लाख)?/);
   let n = null, unit = '';
   if (m) { n = parseFloat(m[1]); unit = m[2] || ''; }
@@ -250,18 +253,33 @@ function amount(t) {
 }
 function band(n) { return n < 10000 ? '10000' : n <= 25000 ? '20000' : n <= 50000 ? '40000' : '80000'; }
 // Fill answers from what the caller said: the question being asked first, then anything they volunteered.
+// Which question Aparna just asked, from her own words, so the page answers the same question she is on
+// (it used to assume the first unanswered one, and one missed answer left it stuck, discarding the rest).
+const ASKED = [['spend', /where does most of your money go|ज़्यादा ख़र्च कहाँ/i], ['brand', /which of these do you use the most|amazon, flipkart|इनमें से आप सबसे/i],
+  ['pump', /which (fuel )?pump|fill up at|किस पंप/i], ['monthly', /how much do you (put|spend)|in a month|a month\?|महीने में/i],
+  ['fee', /yearly fee|annual fee|सालाना फ़ीस/i], ['travel', /how often do you (fly|travel)|हवाई यात्रा/i], ['loyal', /one airline or hotel|एयरलाइन/i],
+  ['forex', /foreign currency|विदेशी/i], ['upi', /scan(ning)? (upi )?qr|pay by scan|UPI QR/i], ['style', /cashback, or|points and miles|पॉइंट्स/i],
+  ['have', /already have a credit card|first (credit )?card|first time|पहले से क्रेडिट/i], ['salary', /salary|savings account|सैलरी/i]];
+let asked = null;
+// The question is usually at the end of what she says, so the match that comes last wins.
+function heardAparna(line) { let at = -1; for (const [k, re] of ASKED) { const m = re.exec(line); if (m && m.index >= at) { at = m.index; asked = k; } } }
 function hear(words) {
   remember('user', words);
   const said = String(words);
-  const t = said.toLowerCase(), active = QS().find((x) => !A[x.k]); let changed = false;
+  const t = said.toLowerCase(), active = QS().find((x) => x.k === asked && !A[x.k]) || QS().find((x) => !A[x.k]); let changed = false;
   for (const q of QS()) {
     if (A[q.k]) continue;
     // Loose words like "no" only answer the question being asked; spend type and amount can be volunteered any time.
     if (q !== active && !['spend', 'monthly', 'brand', 'pump', 'loyal'].includes(q.k)) continue;
     if (q.k === 'monthly') { const n = amount(t); if (n) { A.monthly = band(n); changed = true; } continue; }
-    const hit = q.opts.find((o) => o[3] && o[3].test(t) && (q === active || !['none', 'any'].includes(o[0])));
+    // "How would this be the first time if I already have 2 cards?" is not a first card.
+    const hit = q.opts.find((o) => o[3] && o[3].test(t) && (q === active || !['none', 'any'].includes(o[0])) &&
+      !(o[0] === 'first' && /already|i have|i've|\bcards\b|\d+ card/.test(t)));
     if (hit) { A[q.k] = hit[0]; changed = true; }
   }
+  // Cards they say they hold answer D1 whenever they come up, with the bank of the first one named.
+  const h = held();
+  if (h.length && (!A.have || A.have === 'first')) { A.have = ['hdfc', 'sbi', 'icici', 'axis', 'kotak'].includes(h[0].bank) ? h[0].bank : 'other'; changed = true; }
   if (changed) { prune(); paintQ(); }
 }
 
@@ -433,16 +451,17 @@ $('b-talk').addEventListener('click', () => {
     vars: { entry_source: 'find', answers: answersText() },
     greet: hi ? `नमस्ते, मैं अपर्णा हूँ, Card Compare पर आपकी AI कार्ड गाइड। हमारे बारे में: हम बैंक नहीं हैं। हमने हर कार्ड की फ़ीस और रिवॉर्ड्स सीधे बैंक की वेबसाइट से पढ़े हैं। मैं आपके ख़र्च के बारे में कुछ छोटे सवाल पूछूँगी, फिर बताऊँगी कि कौन सा कार्ड आपको सबसे ज़्यादा पैसे वापस देगा, रुपयों में। बस दो मिनट लगेंगे। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
       : `Hi, I'm Aparna, your AI card guide here on Card Compare. Quick bit about us: we're not a bank. We've read the fees and rewards of every card here straight from each bank's own website, so you don't have to. I'll ask a few quick questions about how you spend, then tell you which card puts the most money back in your pocket, in rupees, not jargon. It takes about two minutes. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
-    onTranscript: (role, line) => { if (role === 'user') hear(line); else { remember('bot', line); if (HANDOFF.test(line)) setTimeout(handoff, 2500); } },
+    onTranscript: (role, line) => { if (role === 'user') hear(line); else { remember('bot', line); heardAparna(line); if (HANDOFF.test(line)) setTimeout(handoff, 2500); } },
     onEnd: () => { if (interviewing) { interviewing = false; if (Object.keys(A).length >= 3) showShortlist(false); } } });
 });
 // The click is the browser's required gesture, so Aparna can start talking the moment the shortlist opens.
 $('b-show').addEventListener('click', () => { if (interviewing) handoff(); else showShortlist(true); });
-function forget() { A = {}; said = []; try { sessionStorage.removeItem('cc_said'); } catch (e) { /* ignore */ } paintQ(); }
+function forget() { A = {}; said = []; asked = null; try { sessionStorage.removeItem('cc_said'); } catch (e) { /* ignore */ } paintQ(); }
 $('b-reset').addEventListener('click', forget);
 
 // For testing the interview without a microphone: ccHear("mostly petrol, about 15 hazaar a month")
 window.ccHear = hear;
+window.ccAparna = (line) => { remember('bot', line); heardAparna(line); };
 
 // After a refresh, bring back the answers given so far (done last, once everything above is defined).
 if (Object.keys(savedA).length) { A = savedA; prune(); paintQ(); }
