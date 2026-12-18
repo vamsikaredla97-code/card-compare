@@ -14,7 +14,8 @@ out = ['# Card Compare knowledge base', '',
        f"Card Compare lists {d['count']} credit cards from HDFC Bank, SBI Card, ICICI Bank, Axis Bank and Kotak Mahindra Bank. "
        f"Every figure was read on the issuing bank's own website; the cards were last checked against the banks' pages on {spoken(d['cards'][0].get('checked_on'))}. Fees are plus 18 percent GST. "
        "Card Compare is a demo comparison site; it is not a bank and is not paid by any bank. To apply, the caller presses View on bank site on the card, which opens the bank's own page. "
-       "Income and age criteria are on each bank's page and are not listed here unless stated.", '']
+       "Income and age criteria are on each bank's page and are not listed here unless stated. "
+       "Reward values in rupees are only those the bank states, for everyday spends; airline miles and partner points are never given a rupee value.", '']
 by_cat = collections.defaultdict(list)
 for c in d['cards']: by_cat[c['category']].append(c)
 out.append('## Cards by type')
@@ -31,6 +32,18 @@ for c in sorted(d['cards'], key=lambda c: (c['bank_name'], c['name'])):
          f"Fee waiver: {'waived on ' + amt(c['fee_waiver_spend_inr']) + ' spend in a year' if c['fee_waiver_spend_inr'] else 'not stated'}."]
     if c['rewards']: s.append('Rewards: ' + '; '.join(c['rewards']) + '.')
     if c['benefits']: s.append('Benefits listed by the bank: ' + '; '.join(c['benefits']) + '.')
+    rv = c.get('reward_value') or {}
+    def pr(x): return f'{x:g} rupee' if x == 1 else f'{x:g} rupees'
+    if rv.get('base_pct') is not None or rv.get('best_pct') is not None:
+        line = f"What the rewards are worth: {rv.get('earn_rate')}; {rv.get('conversion_text')}. "
+        if rv.get('base_pct') is not None: line += f"That is about {pr(rv['base_pct'])} back per 100 rupees spent ({rv.get('base_via')})"
+        else: line += f"That is about {pr(rv['best_pct'])} back per 100 rupees spent, only when redeemed via {rv.get('best_via')}"
+        if rv.get('base_pct') is not None and (rv.get('best_pct') or 0) > rv['base_pct']: line += f", or up to {pr(rv['best_pct'])} via {rv.get('best_via')}"
+        line += '. Bonus categories and offers are extra.'
+        if rv.get('doubt'): line += ' Caution: ' + rv['doubt']
+        s.append(line)
+    elif rv.get('earn_rate'):
+        s.append(f"Rewards: {rv['earn_rate']}; {rv.get('conversion_text')}. The bank does not publish a rupee value for these, so do not give one; say so if asked.")
     if c['lounges']: s.append(f"Airport lounges: {c['lounges']} a year.")
     if c['forex_markup_pct']: s.append(f"Forex markup: {c['forex_markup_pct']} percent.")
     if c['upi']: s.append('Works on UPI (RuPay).')

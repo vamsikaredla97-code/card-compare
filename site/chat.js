@@ -336,7 +336,14 @@ const inr = (n) => '₹' + (Number.isInteger(n) ? n.toLocaleString('en-IN') : n.
 const pct = (c) => c.reward_value ? (c.reward_value.base_pct ?? c.reward_value.best_pct) : null;  // rupees back per ₹100 on everyday spends
 function worth(c) {
   const v = c.reward_value;
-  if (!v || pct(c) == null) return v && v.conversion_text ? `<span class="muted">Not stated</span><br><small>${esc(v.conversion_text)}</small>` : null;
+  if (!v || pct(c) == null) {
+    if (!v || !v.earn_rate) return null;
+    const partner = /mile|bluchip|spiceclub|bonvoy|supercoin|scapia|coupon|white pass/i.test(v.earn_rate + ' ' + v.conversion_text + ' ' + v.unit);
+    return `You earn: <b>${esc(v.earn_rate)}</b><br><small>${/not stated|no rupee value/i.test(v.conversion_text) ? '' : esc(v.conversion_text) + '. '}` +
+      (partner ? 'The partner, not the bank, sets what these are worth, so we don\'t put a rupee figure on them.'
+               : `${esc(c.bank_name)} doesn't publish a rupee value per point for this card, so we don't guess one.`) +
+      `${v.source_url ? ` <a href="${esc(v.source_url)}" target="_blank" rel="noopener">Source</a>` : ''}</small>`;
+  }
   let t = v.base_pct != null ? `About ${inr(v.base_pct)} back per ₹100 spent${v.base_via ? ' (' + esc(v.base_via) + ')' : ''}`
                               : `About ${inr(v.best_pct)} back per ₹100 spent (${esc(v.best_via)})`;
   if (v.base_pct != null && v.best_pct != null && v.best_pct > v.base_pct) t += ` · up to ${inr(v.best_pct)} via ${esc(v.best_via)}`;
@@ -356,7 +363,7 @@ function yearly() {
     const el = document.querySelector(`[data-yr="${c.id}"]`); if (!el) return;
     const x = net[c.id], td = el.parentElement;
     td.classList.toggle('best', !!x && Object.keys(net).length > 1 && x.n === top);
-    el.innerHTML = !x ? '<span class="muted">Not stated</span>'
+    el.innerHTML = !x ? '<span class="muted">Can\'t total: no rupee value published</span>'
       : `<b>${inr(Math.round(x.r))}</b> in rewards a year<br><small>${x.fee ? 'minus ' + inr(x.fee) + ' annual fee' : 'no annual fee to pay at this spend'} = <b>${inr(Math.round(x.n))}</b> net</small>`;
   });
 }
