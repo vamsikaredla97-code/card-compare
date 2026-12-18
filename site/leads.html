@@ -66,17 +66,14 @@
           <li><i>★</i><div><b>Card interest, in context</b><span class="muted">The card they wanted, the cards they already hold, their salary bank and what they want from a card, in a few words. Enough to call back without asking again.</span></div></li>
           <li><i>→</i><div><b>"Going to apply"</b><span class="muted">Card Compare isn't a bank. Aparna sends people to the bank's own page to apply and records which card; we never take applications, KYC or card details.</span></div></li>
           <li><i>✕</i><div><b>Do not call, honoured</b><span class="muted">If someone asks never to be called, Aparna confirms it and the call is marked so. Nobody is called without asking for it.</span></div></li>
-          <li><i>🔒</i><div><b>Private by design</b><span class="muted">Staff sign-in required. Names and numbers are masked on screen. Aparna never asks for an OTP, PIN, CVV, PAN or Aadhaar. Every lead links back to its call in Sarvam.</span></div></li>
+          <li><i>🔒</i><div><b>Private by design</b><span class="muted">Names and numbers are masked on screen. Aparna never asks for an OTP, PIN, CVV, PAN or Aadhaar. Every lead links back to its call in Sarvam.</span></div></li>
         </ul>
       </div>
-      <form class="signin" id="signin" autocomplete="off">
+      <div class="signin">
         <h2>Staff sign-in</h2>
-        <p>Use the Card Compare staff password. Sessions last 8 hours.</p>
-        <label for="pw">Password</label>
-        <input id="pw" type="password" autocomplete="current-password" required>
-        <button type="submit" id="go">Sign in</button>
-        <p class="err" id="err" role="alert"></p>
-      </form>
+        <p>Demo sign-in: no password and no real accounts. It opens the dashboard where Aparna's leads arrive.</p>
+        <button type="button" id="go">Sign in (demo)</button>
+      </div>
     </div>
   </section>
 
@@ -149,10 +146,10 @@
       '<dt>Call id</dt><dd class="muted">' + esc(l.id) + '</dd></dl>' +
       '<p class="muted" style="margin:14px 0 4px">Notes (this browser only)</p><textarea data-note="' + esc(l.id) + '" style="width:100%;min-height:70px;font:inherit">' + esc(notes[l.id] || '') + '</textarea>';
   }
-  function show(signed) { $('gate').hidden = signed; $('dash').hidden = !signed; $('foot').hidden = !signed; if (!signed) setTimeout(function () { $('pw').focus(); }, 0); }
+  function show(signed) { $('gate').hidden = signed; $('dash').hidden = !signed; $('foot').hidden = !signed; if (!signed) setTimeout(function () { $('go').focus(); }, 0); }
   function load() {
     $('banner').hidden = true;
-    fetch('/api/leads?agent=compare', { credentials: 'same-origin' }).then(function (r) { if (r.status === 401) { show(false); throw null; } return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
+    fetch('/api/leads?agent=compare', { credentials: 'same-origin' }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
       .then(function (j) { S.leads = j.leads || []; $('days').textContent = j.days || 30; render(); })
       .catch(function (e) { if (!e) return; S.leads = []; $('banner').hidden = false; $('banner').textContent = 'Could not load calls from Sarvam (' + e.message + ').'; render(); });
   }
@@ -164,19 +161,10 @@
   });
   document.addEventListener('change', function (e) { if (e.target.matches('select[data-id]')) { status[e.target.dataset.id] = e.target.value; localStorage.setItem('cc_lead_status', JSON.stringify(status)); } });
   document.addEventListener('input', function (e) { if (e.target.dataset.note) { notes[e.target.dataset.note] = e.target.value; localStorage.setItem('cc_lead_notes', JSON.stringify(notes)); } });
-  $('signin').addEventListener('submit', function (e) {
-    e.preventDefault(); $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Signing in…';
-    fetch('/api/staff', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('pw').value }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) { $('pw').value = ''; if (x.ok) { show(true); load(); } else $('err').textContent = x.j.error || 'Could not sign in'; })
-      .catch(function () { $('err').textContent = 'Could not reach the server'; })
-      .then(function () { $('go').disabled = false; $('go').textContent = 'Sign in'; });
-  });
-  $('signout').addEventListener('click', function () { fetch('/api/staff', { method: 'DELETE', credentials: 'same-origin' }).then(function () { S.leads = []; show(false); }); });
-  // On arrival: already signed in? Otherwise the sign-in screen (or a note that sign-in isn't set up yet).
-  fetch('/api/staff', { credentials: 'same-origin' }).then(function (r) { return r.json().then(function (j) { return { code: r.status, j: j }; }); })
-    .then(function (x) { if (x.code === 200 && x.j.signedIn) { show(true); load(); } else { show(false); if (x.code === 503) { $('err').textContent = 'Staff sign-in is not set up yet.'; $('go').disabled = true; } } })
-    .catch(function () { show(false); });
+  // Demo sign-in, like the Kosha CRM: a button, remembered for this browser tab.
+  $('go').addEventListener('click', function () { sessionStorage.setItem('cc_staff', '1'); show(true); load(); });
+  $('signout').addEventListener('click', function () { sessionStorage.removeItem('cc_staff'); S.leads = []; show(false); });
+  if (sessionStorage.getItem('cc_staff')) { show(true); load(); } else show(false);
 })();
 </script>
 </body>
