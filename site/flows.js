@@ -86,8 +86,8 @@ function compareNow() {
   const others = rivals.map((r) => r.name).join(HI() ? ' और ' : ' and ');
   startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
     vars: { entry_source: 'compare', card_in_view: `${picked.name} (${picked.bank_name})`, compare_list: set.map((c) => `${c.name} (${c.bank_name})`).join('; '), compare_facts: set.map(facts).join(' | ') },
-    greet: HI() ? `नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। आपने ${picked.name} चुना है, और मैंने इसे ${others} के साथ रखा है। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?`
-      : `Hi! I'm Aparna, an AI card advisor on Card Compare. You picked the ${picked.name}, and I've put it next to the ${others}. To tell you where it wins, what matters most to you: a low fee, rewards on your spending, or travel perks?` });
+    greet: HI() ? `नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। मैंने ${picked.name} को ${others} के साथ रखा है। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?`
+      : `Hi, I'm Aparna, your AI card guide. I've put the ${picked.name} next to the ${others}. What matters most to you: a low fee, rewards on your spending, or travel perks?` });
 }
 function table(set, hiId) {
   const low = Math.min(...set.map((c) => c.annual_fee_inr ?? 1e9));
@@ -283,8 +283,8 @@ $('b-talk').addEventListener('click', () => {
   const hi = HI();
   startCall({ agent: 'compare', persona: 'Aparna', lang: lang(), fine: FINE,
     vars: { entry_source: 'find', answers: answersText() },
-    greet: hi ? `नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। पाँच छोटे सवालों में मैं ${CARDS.length} कार्ड्स में से आपके लिए सही कार्ड चुनूँगी। आप बोलकर या स्क्रीन पर टैप करके जवाब दे सकते हैं। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
-      : `Hi! I'm Aparna, an AI card advisor on Card Compare. Five quick questions, and I'll shortlist the right cards for you from ${CARDS.length}. Answer by voice or tap on screen. First: where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
+    greet: hi ? `नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। आपका अगला कार्ड चुनने में मैं मदद करूँगी। बस कुछ छोटे सवाल, बोलकर या टैप करके जवाब दें। पहला सवाल: आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, खाना, पेट्रोल, ट्रैवल, या UPI और बिल?`
+      : `Hi, I'm Aparna, your AI card guide. I'll help you choose your next card. Just a few quick questions; talk or tap, whatever's easier. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`,
     onTranscript: (role, said) => { if (role === 'user') hear(said); else if (HANDOFF.test(said)) setTimeout(handoff, 2500); },
     onEnd: () => { if (interviewing) { interviewing = false; if (Object.keys(A).length >= 3) showShortlist(false); } } });
 });

@@ -665,14 +665,14 @@
 
   const N = (window.CC_CARDS || []).length;
   const GREET = {
-    hello: { English: `Hi! I'm Aparna, an AI card advisor on Card Compare. I'm not tied to any bank. How can I help you today?`,
-             Hindi: 'नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। मैं किसी बैंक से जुड़ी नहीं हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?' },
-    find: { English: `Hi! I'm Aparna, an AI card advisor on Card Compare. Let's find your best card out of ${N}. Where does most of your money go: online shopping, food delivery, fuel, travel, or UPI and bills?`,
-            Hindi: `नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। चलिए ${N} कार्ड्स में से आपके लिए सबसे अच्छा ढूँढते हैं। आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, फ़ूड डिलीवरी, पेट्रोल, ट्रैवल या UPI और बिल?` },
-    free: { English: "Hi! I'm Aparna, an AI card advisor on Card Compare. There are some good lifetime-free cards here. What do you spend on most, so I can pick the free one that pays you back?",
-            Hindi: 'नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। यहाँ कुछ अच्छे लाइफ़टाइम फ़्री कार्ड हैं। आपका ज़्यादा ख़र्च किस पर होता है, ताकि मैं सही फ़्री कार्ड चुन सकूँ?' },
-    travel: { English: "Hi! I'm Aparna, an AI card advisor on Card Compare. Travel cards differ a lot on lounges, miles and forex. Do you fly mostly within India, or abroad too?",
-              Hindi: 'नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। ट्रैवल कार्ड्स में लाउंज, माइल्स और फ़ॉरेक्स का बड़ा फ़र्क़ होता है। आप ज़्यादातर भारत में उड़ते हैं, या विदेश भी?' }
+    hello: { English: `Hi, I'm Aparna, your AI card guide. I'll help you choose your next card. What do you spend on most?`,
+             Hindi: 'नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। आपका अगला कार्ड चुनने में मैं मदद करूँगी। आपका ज़्यादातर ख़र्च किस पर होता है?' },
+    find: { English: `Hi, I'm Aparna, your AI card guide. I'll help you choose your next card. To start, where does most of your money go: online shopping, food delivery, fuel, travel, or UPI and bills?`,
+            Hindi: `नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। आपका अगला कार्ड चुनने में मैं मदद करूँगी। आपका ज़्यादा ख़र्च कहाँ होता है: ऑनलाइन शॉपिंग, फ़ूड डिलीवरी, पेट्रोल, ट्रैवल या UPI और बिल?` },
+    free: { English: "Hi, I'm Aparna, your AI card guide. Let's find you a great card with no yearly fee. What do you spend on most?",
+            Hindi: 'नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। यहाँ कुछ अच्छे लाइफ़टाइम फ़्री कार्ड हैं। आपका ज़्यादा ख़र्च किस पर होता है, ताकि मैं सही फ़्री कार्ड चुन सकूँ?' },
+    travel: { English: "Hi, I'm Aparna, your AI card guide. Travel cards differ a lot on lounges, miles and forex. Do you fly mostly within India, or abroad too?",
+              Hindi: 'नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। ट्रैवल कार्ड्स में लाउंज, माइल्स और फ़ॉरेक्स का बड़ा फ़र्क़ होता है। आप ज़्यादातर भारत में उड़ते हैं, या विदेश भी?' }
   };
   function filters() {
     const f = [...document.querySelectorAll('.filters input:checked')].map(i => i.parentElement.textContent.replace(/\d+$/, '').trim());
@@ -698,8 +698,8 @@
     const b = e.target.closest('button.askk'); if (!b) return;
     const c = byId(b.dataset.id); if (!c) return;
     call({ entry_source: 'card', card_in_view: c.name + ' (' + c.bank_name + ')' }, lang === 'Hindi'
-      ? 'नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। आप ' + c.name + ' देख रहे हैं। मैं बता सकती हूँ यह किसके लिए अच्छा है, और दो-तीन सवालों में देख सकती हूँ कि यह आपके लिए सही है या कोई दूसरा कार्ड। शुरू करूँ?'
-      : "Hi! I'm Aparna, an AI card advisor on Card Compare. I see you're looking at the " + c.name + ". I can tell you what it's good for, and check in a couple of questions whether it suits you or another card does better. Shall I start?");
+      ? 'नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। आप ' + c.name + ' देख रहे हैं। मैं बता सकती हूँ यह किसके लिए अच्छा है, और दो-तीन सवालों में देख सकती हूँ कि यह आपके लिए सही है या कोई दूसरा कार्ड। शुरू करूँ?'
+      : "Hi, I'm Aparna, your AI card guide. Good choice to look at, the " + c.name + ". Want me to tell you if it's the right one for you?");
   });
   $('ask-cmp').addEventListener('click', () => {
     const picks = (window.ccPicks || []).map(byId).filter(Boolean);
@@ -709,8 +709,8 @@
     const list = names.length > 1 ? names.slice(0, -1).join(', ') + (lang === 'Hindi' ? ' और ' : ' and ') + names[names.length - 1] : names[0];
     const fact = (c) => `${c.name} (${c.bank_name}): annual fee ${c.annual_fee_inr == null ? 'not stated' : c.annual_fee_inr ? c.annual_fee_inr + ' rupees' : 'free'}${c.fee_waiver_spend_inr ? ', waived on ' + c.fee_waiver_spend_inr + ' rupees spend a year' : ''}; ${c.rewards.concat(c.benefits).slice(0, 3).join('; ')}`;
     call({ entry_source: 'compare', compare_list: picks.map(c => c.name + ' (' + c.bank_name + ')').join('; '), compare_facts: picks.map(fact).join(' | ') }, lang === 'Hindi'
-      ? 'नमस्ते! मैं अपर्णा, Card Compare की AI कार्ड सलाहकार। आप ' + list + ' की तुलना कर रहे हैं। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?'
-      : "Hi! I'm Aparna, an AI card advisor on Card Compare. You're comparing " + list + ". What matters most to you: a low fee, rewards on your spending, or travel perks?");
+      ? 'नमस्ते, मैं अपर्णा हूँ, आपकी AI कार्ड गाइड। आप ' + list + ' की तुलना कर रहे हैं। आपके लिए सबसे ज़रूरी क्या है: कम फ़ीस, आपके ख़र्च पर रिवॉर्ड्स, या ट्रैवल के फ़ायदे?'
+      : "Hi, I'm Aparna, your AI card guide. Let's see which of these wins for you. What matters most: a low fee, rewards on your spending, or travel perks?");
   });
 </script>
 <script>

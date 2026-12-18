@@ -41,7 +41,7 @@ function findCards(text) {
 }
 
 // ---------- Live Aparna (Sarvam chat) ----------
-const GREET = "Hi! I'm Aparna. Tell me which card you have in mind, and I'll compare it for you.";
+const GREET = "Hi, I'm Aparna! Which card are you eyeing? I'll show you how it stacks up.";
 const norm = (t) => t.toLowerCase().replace(/®|™/g, '').replace(/[^a-z0-9+ ]/g, ' ').replace(/\s+/g, ' ').trim();
 const NAMES = CARDS.map((c) => {
   const full = norm(c.name), core = norm(c.name.replace(/credit card/i, ''));
@@ -58,7 +58,7 @@ function bold(text, found) {
   return h.replace(/\n/g, '<br>');
 }
 function greeting() {
-  if (mode === 'find') return `Hi! I'm Aparna. Five quick questions and I'll shortlist the right cards for you from ${CARDS.length}. First: where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
+  if (mode === 'find') return `Hi, I'm Aparna! I'll help you choose your next card. Just a few quick questions. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
   return GREET;
 }
 async function connectLive(vars, greet) {
