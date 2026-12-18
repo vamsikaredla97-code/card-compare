@@ -141,16 +141,16 @@
   .quick[hidden], .stats[hidden] { display: none; }
   #know .browse { padding-top: 0; }
   .fork { min-height: calc(100vh - 220px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--s7) 0; }
-  .fork h1 { font-size: 52px; max-width: 14em; margin: 0 auto; }
-  .fork .ask { font-size: var(--fs-sub); color: var(--ink2); margin: var(--s6) 0 var(--s4); }
+  .fork h1 { font-size: 48px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 500; max-width: 16em; margin: 0 auto; }
+  .fork .ask { font-size: var(--fs-sub); color: var(--muted); font-weight: 400; margin: var(--s5) 0 var(--s6); }
   .doors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); width: min(820px, 100%); }
   .door { display: flex; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s6) var(--s5); background: var(--surface); border: 2px solid var(--ink); color: var(--ink); text-decoration: none;
-    font-size: var(--fs-sub); font-weight: 500; transition: transform .15s, box-shadow .15s; }
+    font-size: 18px; font-weight: 500; letter-spacing: -0.01em; transition: transform .15s, box-shadow .15s; }
   .door:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,19,21,.12); }
   .door.voice { background: var(--ink); color: #fff; }
   .fine-f { margin-top: var(--s5); color: var(--muted); font-size: var(--fs-small); }
   .back { display: inline-block; margin-top: var(--s5); color: var(--accent); text-decoration: none; font-size: var(--fs-small); }
-  .vh { font-size: 40px; margin: var(--s3) 0 var(--s2); }
+  .vh { font-size: 40px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 500; margin: var(--s3) 0 var(--s2); }
   .want { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0; }
   .want button { border: 1px solid var(--line); background: var(--surface); padding: var(--s3) var(--s4); font: 500 var(--fs-body)/1 var(--font); cursor: pointer; color: var(--ink); }
   .want button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -261,7 +261,6 @@
         <a class="door" href="#know">I know roughly what I want <span aria-hidden="true">→</span></a>
         <a class="door voice" href="#discover"><span class="mic" aria-hidden="true"></span> Recommend a card for me <span aria-hidden="true">→</span></a>
       </div>
-      <p class="fine-f">89 cards from 5 banks · not tied to any bank</p>
       <div class="stats" id="stats" hidden></div>
     </div>
   </section>
