@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Card Compare · How it works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1F1F1F; --muted: #6B6F76; --line: #E6E6E9; --bg: #F7F7F7; --accent: #5B5BF7; --soft: #EEEEFF; --dark: #111214;
+          --grad: linear-gradient(135deg, #7C5CFF 0%, #3D7BFF 55%, #00C2A8 100%); --good: #0E9F6E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 20px 72px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .back { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; text-decoration: none; color: var(--ink); font-size: 14px; }
+  h1 { font: 600 40px/1.1 "Inter Tight", Inter, sans-serif; letter-spacing: -0.02em; margin: 18px 0 8px; text-wrap: balance; }
+  h2 { font: 600 24px/1.2 "Inter Tight", Inter, sans-serif; letter-spacing: -0.01em; margin: 48px 0 6px; }
+  .sub { color: var(--muted); max-width: 760px; margin: 0; font-size: 17px; }
+  .muted { color: var(--muted); }
+
+  /* The system: five lanes left to right, with labelled hand-offs between them */
+  .flow { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr; align-items: stretch; margin-top: 22px; }
+  .lane { background: #fff; border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .lane.ai { background: var(--dark); color: #fff; }
+  .lane.ai .muted, .lane.ai small { color: rgba(255,255,255,.7); }
+  .lane.staff { outline: 2px solid var(--accent); }
+  .tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+  .lane.ai .tag { color: #9AB0FF; }
+  .lane h3 { margin: 0; font: 600 18px/1.2 "Inter Tight", Inter, sans-serif; }
+  .box { border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px; font-size: 13px; }
+  .lane.ai .box { border-color: #2c2e33; background: #1a1b1f; }
+  .box b { display: block; font-size: 13.5px; }
+  .box small { color: var(--muted); }
+  .arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); font-size: 11px; text-align: center; line-height: 1.25; }
+  .arrow i { font-style: normal; font-size: 22px; color: var(--accent); }
+
+  /* A callback, step by step */
+  .steps { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: s; }
+  .steps li { background: #fff; border-radius: 18px; padding: 16px; counter-increment: s; position: relative; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+  .steps b { display: block; margin-bottom: 2px; }
+  .steps .who { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; margin-top: 16px; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; background: #fafafa; }
+  td code { background: var(--soft); color: #3a3ad0; padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+  tr:last-child td { border-bottom: 0; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .card { background: #fff; border-radius: 18px; padding: 18px 20px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+  .card.next { background: transparent; border: 2px dashed var(--line); }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #E7F8F1; color: var(--good); margin-left: 6px; vertical-align: 2px; }
+  .pill.no { background: #f1f1f4; color: var(--muted); }
+
+  @media (max-width: 1100px) {
+    .flow { grid-template-columns: 1fr; }
+    .arrow { flex-direction: row; padding: 8px 0; }
+    .arrow i { transform: rotate(90deg); }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) { h1 { font-size: 30px; } .steps, .two { grid-template-columns: 1fr; } table { font-size: 13px; } th, td { padding: 9px 10px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="leads.html">← Leads dashboard</a><a class="back" href="./">Card Compare site ↗</a></div>
+  <h1>How Card Compare turns a conversation into a lead</h1>
+  <p class="sub">A caller talks to Aparna, our AI card guide. She recommends cards from 93 real ones, and when the caller wants to apply or be called back, she takes down that intent. It lands on the staff dashboard within minutes.</p>
+
+  <h2>The system</h2>
+  <p class="muted">Left to right: what the customer touches, what runs in their browser, our two small server functions, the Sarvam voice agent, and the staff dashboard.</p>
+  <div class="flow">
+    <section class="lane">
+      <span class="tag">1 · Customer</span><h3>Phone or laptop</h3>
+      <div class="box"><b>Tap to talk to Aparna</b><small>Voice, English or Hindi</small></div>
+      <div class="box"><b>Answer by tapping</b><small>Same questions, no voice</small></div>
+      <div class="box"><b>Compare cards</b><small>Side by side, from the bank's own figures</small></div>
+      <div class="box"><b>Book a callback</b><small>Button on the shortlist</small></div>
+      <div class="box"><b>First card?</b><small>A path made for first-timers</small></div>
+    </section>
+    <div class="arrow"><i>→</i>taps and voice</div>
+    <section class="lane">
+      <span class="tag">2 · Website (browser)</span><h3>Card Compare</h3>
+      <div class="box"><b>93 cards, 5 banks</b><small>Every figure has its bank link and the date it was read</small></div>
+      <div class="box"><b>Matching</b><small>Scores cards on spend, brands, fee, travel, UPI, first card, salary bank</small></div>
+      <div class="box"><b>Memory</b><small>Answers, cards already held and the caller's own words survive a refresh and the hand-over between calls</small></div>
+    </section>
+    <div class="arrow"><i>→</i>asks for a call session</div>
+    <section class="lane">
+      <span class="tag">3 · Our server (Vercel)</span><h3>Two small functions</h3>
+      <div class="box"><b>/api/sarvam</b><small>Adds the Sarvam key on the server (never in the browser) and only for our agents</small></div>
+      <div class="box"><b>/api/leads</b><small>Reads each call's report from Sarvam and masks names and numbers</small></div>
+    </section>
+    <div class="arrow"><i>→</i>live voice, plus what the page knows</div>
+    <section class="lane ai">
+      <span class="tag">4 · Sarvam Voice Agents</span><h3>Aparna</h3>
+      <div class="box"><b>Speech ↔ text ↔ speech</b><small>Sarvam speech recognition, language model and voice</small></div>
+      <div class="box"><b>Her instructions</b><small>Interview, honest comparison, first-card mode, lead rules, guardrails</small></div>
+      <div class="box"><b>Knowledge base</b><small>The same 93 cards, so she never invents a fee</small></div>
+      <div class="box"><b>Call report</b><small>After every call Sarvam fills 9 fields: outcome, name, mobile, callback time, card, cards held, salary bank, need, summary</small></div>
+    </section>
+    <div class="arrow"><i>→</i>call reports, every few minutes</div>
+    <section class="lane staff">
+      <span class="tag">5 · Staff</span><h3>Leads dashboard</h3>
+      <div class="box"><b>Staff sign-in</b><small>Demo sign-in for now</small></div>
+      <div class="box"><b>Every call, by outcome</b><small>Callbacks booked, going to apply, needs time, do not call</small></div>
+      <div class="box"><b>Lead details</b><small>Card of interest, callback time, cards held, salary bank, what they want</small></div>
+      <div class="box"><b>Follow-up</b><small>Status and notes per lead; staff call back between 10 am and 7 pm</small></div>
+    </section>
+  </div>
+
+  <h2>A callback, step by step</h2>
+  <p class="muted">What Aparna is told to do, and what each step leaves behind.</p>
+  <ol class="steps">
+    <li><span class="who">Caller</span><b>Says yes to a callback</b>Or presses Book a callback. Aparna offers it once, and only when it helps.</li>
+    <li><span class="who">Aparna</span><b>Asks for consent</b>Says the call is recorded so the request can be processed. Nothing is taken before that.</li>
+    <li><span class="who">Aparna</span><b>Takes name and mobile</b>Reads the 10-digit number back in groups to catch mistakes.</li>
+    <li><span class="who">Aparna</span><b>Books a time</b>Only between 10 am and 7 pm. Anything else, she offers the nearest slot.</li>
+    <li><span class="who">Aparna</span><b>Confirms in one sentence</b>Who will call, when, and about which card. No other data is asked.</li>
+    <li><span class="who">Sarvam</span><b>Writes the call report</b>Outcome "callback booked", plus name, mobile, time, card and need.</li>
+    <li><span class="who">Dashboard</span><b>Shows the lead</b>Name and number masked on screen, with the call ID to open the full call in Sarvam.</li>
+    <li><span class="who">Staff</span><b>Calls back</b>Marks it contacted, adds a note. If the caller said "do not call", nobody does.</li>
+  </ol>
+
+  <h2>What intent is captured</h2>
+  <p class="muted">These are the fields Sarvam fills from each conversation. A call counts as a success when the outcome is a booked callback or the caller is going to apply.</p>
+  <table>
+    <thead><tr><th>Field</th><th>What it holds</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><code>call_disposition</code></td><td>callback_booked · applying_on_bank_site · needs_time · just_browsing · not_suitable · do_not_call · no_outcome</td><td>The outcome column, filters and tiles</td></tr>
+      <tr><td><code>card_of_interest</code></td><td>The card they wanted, by name</td><td>What to talk about on the callback</td></tr>
+      <tr><td><code>lead_name</code>, <code>lead_mobile</code></td><td>Only after consent, only for a callback</td><td>Who to call (masked on screen)</td></tr>
+      <tr><td><code>callback_time</code></td><td>A time between 10 am and 7 pm</td><td>When to call</td></tr>
+      <tr><td><code>cards_held</code>, <code>salary_bank</code></td><td>Cards they already have; where their salary goes</td><td>Not pitching what they own; the easiest bank to apply with</td></tr>
+      <tr><td><code>main_need</code>, <code>call_summary</code></td><td>What they want from a card, and the call in two lines</td><td>Calling back without asking everything again</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two">
+    <div class="card">
+      <b>Guardrails, in Aparna's instructions</b>
+      <ul>
+        <li>Never asks for an OTP, PIN, CVV, PAN, Aadhaar or card number.</li>
+        <li>Card Compare isn't a bank: to apply, she sends people to the bank's own page.</li>
+        <li>Never invents a fee or benefit; says "not stated" when the bank doesn't say.</li>
+        <li>Never promises approval, and never asks a first-timer about income or credit score.</li>
+        <li>Callbacks only between 10 am and 7 pm; "do not call" is recorded and honoured.</li>
+      </ul>
+    </div>
+    <div class="card next">
+      <b>Next, not built yet <span class="pill no">planned</span></b>
+      <ul>
+        <li><b>Call back now:</b> a dashboard button that has an outbound Sarvam agent ring the customer at their booked time, with the card and need already loaded.</li>
+        <li><b>Shared lead status:</b> status and notes stored on the server, so every staff member sees the same list.</li>
+        <li><b>One call instead of two:</b> a Sarvam API tool so Aparna fetches the shortlist mid-call.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>
