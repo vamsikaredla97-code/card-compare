@@ -58,6 +58,8 @@ function bold(text, found) {
   return h.replace(/\n/g, '<br>');
 }
 function greeting() {
+  // Came in through "Getting your first credit card?": say so, so first-timers know this is for them.
+  if (mode === 'find' && F() && F().answers().have === 'first') return `Hi, I'm Aparna, your AI card guide. Your first credit card, nice! I'll ask a few quick questions, then show you which card is easy to start with and saves you the most, plus the few things that matter with a first card. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
   if (mode === 'find') return `Hi, I'm Aparna, your AI card guide! I'll tell you which card pays you the most. We've read every card's fees and rewards straight from the banks' own websites. A few quick questions, about two minutes. First, where does most of your money go: online shopping, food, fuel, travel, or UPI and bills?`;
   return GREET;
 }
