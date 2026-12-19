@@ -19,10 +19,10 @@ Demo only: Card Compare is not a bank and is not affiliated with any bank. Every
 |---|---|---|
 | Real-time voice agent on a web app anyone can open | Tap to talk on the home page; English, Hindi and Hinglish | `site/call.js`, `site/api/sarvam.js` |
 | Pitch a card for the customer's needs and profile | Short interview (spend, brands, monthly spend, fee, travel, UPI, first card or not, salary bank), then a ranked shortlist with the reason for each card | `site/flows.js`, `sarvam/instructions.txt` |
-| Explain features, fees, rewards, eligibility | Only from the knowledge base; says "not stated" rather than guess; never promises approval | `sarvam/knowledge-base.md` |
+| Explain features, fees, rewards, eligibility | Fees and rewards card by card; eligibility from the common rules across the five banks (age, income, documents, credit score, secured cards), each from the bank's own site. Never promises approval | `sarvam/knowledge-base.md`, `sarvam/eligibility.md` |
 | Handle common objections | Fee too high, debt, credit score, scams, "which is better" | `sarvam/instructions.txt` (Step 4) |
 | Capture interest to apply or book a callback | Consent and recording notice, name, 10-digit mobile read back, time between 10 am and 7 pm; "going to apply" and "do not call" recorded. Sarvam fills 9 call fields after each call; the dashboard reads them | `sarvam/instructions.txt` (LEADS), `site/api/leads.js`, `site/leads.html` |
-| FAQ knowledge base on the card products | Card-by-card facts for 93 cards, attached to the agent in Sarvam | `sarvam/knowledge-base.md` |
+| FAQ knowledge base on the card products | Card-by-card facts for 93 cards plus an eligibility Q&A, attached to the agent in Sarvam | `sarvam/knowledge-base.md` |
 
 ## Which model does what
 

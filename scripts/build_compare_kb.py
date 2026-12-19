@@ -51,6 +51,10 @@ for c in sorted(d['cards'], key=lambda c: (c['bank_name'], c['name'])):
     if c.get('unconfirmed'): s.insert(1, 'NOT CONFIRMED STILL ON SALE. Before saying anything else about this card, tell the caller plainly that Card Compare could not confirm the bank still offers it and that they should check the bank page first. Never recommend it. Reason: ' + c['unconfirmed'])
     s.append(f"Source: {c['bank_name']} website, {c['source_url']}")
     out += [' '.join(s[:1]), ' '.join(s[1:]), '']
+# General eligibility (common rules across the five banks, each from the bank's own site) goes before the card list.
+elig = (root / 'sarvam/eligibility.md').read_text().rstrip('\n').split('\n')
+at = out.index('## Each card')
+out[at:at] = elig + ['']
 # Sarvam's file reader garbles the rupee sign (shows 'â¹'), so write Rs. instead.
 text = '\n'.join(out).replace('₹ ', 'Rs. ').replace('₹', 'Rs. ')
 (root / 'sarvam/knowledge-base.md').write_text(text)
