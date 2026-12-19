@@ -115,6 +115,19 @@
     </section>
   </div>
 
+  <h2>Which model does what</h2>
+  <p class="muted">All speech and language models are Sarvam's, run by Sarvam Voice Agents. The only logic we wrote is the card ranking on screen.</p>
+  <table>
+    <thead><tr><th>Job</th><th>Model</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Hear the caller</td><td>Sarvam speech-to-text (Saaras family)</td><td>Built for Indian accents and Hindi-English code-mixing</td></tr>
+      <tr><td>Think and reply</td><td>Sarvam LLM, temperature "Compliant"</td><td>Lowest setting: consistent wording, no invented figures; follows Aparna's instructions and searches the knowledge base</td></tr>
+      <tr><td>Speak</td><td>Sarvam Bulbul text-to-speech, voice "Maya"</td><td>Warm, calm voice; switches language when the caller does</td></tr>
+      <tr><td>Take down the lead</td><td>Sarvam output variables</td><td>Reads the finished conversation and fills the 9 lead fields below</td></tr>
+      <tr><td>Rank cards on screen</td><td>Our rules in the browser, no model</td><td>Every reason shown traces back to an answer, so a pick can be audited</td></tr>
+    </tbody>
+  </table>
+
   <h2>A callback, step by step</h2>
   <p class="muted">What Aparna is told to do, and what each step leaves behind.</p>
   <ol class="steps">

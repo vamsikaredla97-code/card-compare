@@ -6,9 +6,9 @@
 // no caller contact. Sarvam's docs flag this data as personal; we never pass the raw values on.
 const ORG = '01a27b51-040c-75f2-8996-6869a7cd893f';
 const WORKSPACE = '01a27b51-0411-7351-9fd5-83ff2cb37ca5';
-// Which agent's calls to read: ?agent=compare gives Card Compare's Aparna; default is Kosha's inbound agent.
+// Reads the calls of Card Compare's Aparna (?agent=compare).
 // An allow-list, so the endpoint can never be pointed at any other agent.
-const AGENTS = { kosha: 'kosha-card--ebadf77f-a6f4', compare: 'card-compar-8c831198-fdce' };
+const AGENTS = { compare: 'card-compar-8c831198-fdce' };   // Aparna, Card Compare
 const base = (agent) => `https://apps.sarvam.ai/api/analytics/v1/${ORG}/${WORKSPACE}/${agent}/interactions`;
 
 const DAYS = 30;
@@ -77,7 +77,7 @@ function toLead(item) {
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'GET only' });
-  const which = String(req.query.agent || 'kosha');
+  const which = String(req.query.agent || 'compare');
   if (!AGENTS[which]) return res.status(400).json({ error: 'unknown agent' });
   if (!process.env.SARVAM_API_KEY) {
     return res.status(500).json({ error: 'SARVAM_API_KEY is not set on the server' });

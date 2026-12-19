@@ -161,7 +161,7 @@
   });
   document.addEventListener('change', function (e) { if (e.target.matches('select[data-id]')) { status[e.target.dataset.id] = e.target.value; localStorage.setItem('cc_lead_status', JSON.stringify(status)); } });
   document.addEventListener('input', function (e) { if (e.target.dataset.note) { notes[e.target.dataset.note] = e.target.value; localStorage.setItem('cc_lead_notes', JSON.stringify(notes)); } });
-  // Demo sign-in, like the Kosha CRM: a button, remembered for this browser tab.
+  // Demo sign-in: a button, remembered for this browser tab.
   $('go').addEventListener('click', function () { sessionStorage.setItem('cc_staff', '1'); show(true); load(); });
   $('signout').addEventListener('click', function () { sessionStorage.removeItem('cc_staff'); S.leads = []; show(false); });
   if (sessionStorage.getItem('cc_staff')) { show(true); load(); } else show(false);

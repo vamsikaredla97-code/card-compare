@@ -1,7 +1,6 @@
 #!/bin/sh
-# Publishes Card Compare on the live Kosha site at /cardcompare (shared hosting for now; the code stays in this repo).
-# Copies site files into ../credit-card-voice-agent/site/cardcompare/ and points their absolute paths there.
-# The Sarvam proxy (/api/sarvam) is the Kosha site's own; its allowlist must include Aparna's agent id.
+# Publishes Card Compare to its hosting project (a Vercel project shared with an earlier prototype), served at /cardcompare.
+# Copies site files into the hosting folder and points their absolute paths there. The hosting project serves site/api/.
 set -e
 SRC="$(cd "$(dirname "$0")/.." && pwd)/site"
 DST="$(cd "$(dirname "$0")/../../credit-card-voice-agent/site" && pwd)/cardcompare"

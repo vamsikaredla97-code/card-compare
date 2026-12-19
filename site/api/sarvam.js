@@ -5,14 +5,13 @@
 // Security: this endpoint is public, so it forwards exactly ONE request shape and nothing else.
 // The page only ever asks for
 //   GET orgs/<org>/workspaces/<workspace>/apps/<agent>/url?interaction_type=call
-// for one of the two agents below
+// for the agent below.
 // We rebuild that URL on the server from fixed IDs; any other path, method or agent is refused.
 // (An earlier version forwarded any path, which let "../" reach other Sarvam APIs with our key.)
 const ORG = '01a27b51-040c-75f2-8996-6869a7cd893f';
 const WORKSPACE = '01a27b51-0411-7351-9fd5-83ff2cb37ca5';
-// Exactly two agents: Aparna inbound (the advisor) and Aparna outbound (discover-intent, used by the
-// browser call simulator on /outbound.html). Any other agent id is refused.
-const AGENTS = ['kosha-card--ebadf77f-a6f4', 'Kosha-outbo-c181978f-b5c1', 'card-compar-8c831198-fdce'];
+// Only Card Compare's Aparna is allowed. Any other agent id is refused.
+const AGENTS = ['card-compar-8c831198-fdce'];   // Aparna, Card Compare
 const ALLOWED_PATHS = AGENTS.map((a) => `orgs/${ORG}/workspaces/${WORKSPACE}/apps/${a}/url`);
 const RUNTIME = 'https://apps.sarvam.ai/api/app-runtime/';
 const INTERACTION_TYPES = ['call', 'chat'];
