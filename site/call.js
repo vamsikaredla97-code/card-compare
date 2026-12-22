@@ -58,9 +58,9 @@ let agent = null, timer = null, started = 0, muted = false;
 // Panel words follow the conversation language; Hindi is shown in Devanagari.
 const WORDS = {
   English: { connecting: 'Connecting…', on: 'On call', ended: 'Call ended', mute: 'Mute', unmute: 'Unmute', end: 'End call',
-             fine: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', fail: 'Could not connect to Aparna. Please try again in a moment.', nomic: 'Aparna needs your microphone. Click the icon left of the web address, allow the microphone, then try again.' },
+             fine: 'Card Compare is not a bank. Never share an OTP, PIN or card number.', fail: "We sincerely apologise, we're experiencing some difficulty. You're valuable to us: please try again in a moment, and Aparna will take your number so we can call you back right away.", nomic: 'Aparna needs your microphone. Click the icon left of the web address, allow the microphone, then try again.' },
   Hindi:   { connecting: 'जुड़ रहा है…', on: 'कॉल चालू है', ended: 'कॉल समाप्त', mute: 'म्यूट', unmute: 'अनम्यूट', end: 'कॉल समाप्त करें',
-             fine: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।', fail: 'अपर्णा से कनेक्ट नहीं हो सका। थोड़ी देर में फिर कोशिश करें।', nomic: 'अपर्णा को आपके माइक्रोफ़ोन की ज़रूरत है। वेब पते के बाईं ओर के आइकन से माइक्रोफ़ोन की अनुमति दें, फिर कोशिश करें।' }
+             fine: 'Card Compare कोई बैंक नहीं है। OTP, PIN या कार्ड नंबर कभी न बताएँ।', fail: 'हम माफ़ी चाहते हैं, हमें कुछ दिक्कत आ रही है। आप हमारे लिए बहुत मायने रखते हैं: कृपया थोड़ी देर में फिर कोशिश करें, अपर्णा आपका नंबर ले लेंगी ताकि हम आपको तुरंत वापस कॉल कर सकें।', nomic: 'अपर्णा को आपके माइक्रोफ़ोन की ज़रूरत है। वेब पते के बाईं ओर के आइकन से माइक्रोफ़ोन की अनुमति दें, फिर कोशिश करें।' }
 };
 let W = WORDS.English;
 const q = (s) => panel().querySelector(s);

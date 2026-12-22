@@ -25,7 +25,7 @@
   th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
   tr[data-id] { cursor: pointer; } tr[data-id]:hover { background: #fafaff; }
   .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; background: #eee; }
-  .pill.callback { background: #e7f0ff; color: #1d4ed8; } .pill.apply { background: #e6f7ef; color: #047857; } .pill.dnc { background: #fdecec; color: #b91c1c; }
+  .pill.callback { background: #e7f0ff; color: #1d4ed8; } .pill.apply { background: #e6f7ef; color: #047857; } .pill.dnc { background: #fdecec; color: #b91c1c; } .pill.urgent { background: #fff1e6; color: #b45309; font-weight: 600; }
   .tag { background: #fff4d6; color: #8a5a00; margin-left: 6px; }
   .banner { background: #fff4d6; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; }
   .detail { background: #fff; border-radius: 18px; padding: 18px 20px; margin-top: 16px; }
@@ -126,14 +126,16 @@
     $('t-rate').textContent = L.length ? Math.round(100 * (cb + ap) / L.length) + '%' : '–';
     $('chips').innerHTML = FILTERS.map(function (f) { return '<button class="chip" type="button" data-f="' + f[0] + '" aria-pressed="' + (S.filter === f[0]) + '">' + f[1] + ' · ' + L.filter(function (l) { return match(l, f[0]); }).length + '</button>'; }).join('') +
       '<button class="btn" type="button" id="refresh">Refresh</button>';
-    var rows = L.filter(function (l) { return match(l); });
+    // Calls where something went wrong come first: we promised those callers a call back right away.
+    var urgent = function (l) { return /^\s*TECH ISSUE/i.test(l.summary || '') ? 0 : 1; };
+    var rows = L.filter(function (l) { return match(l); }).sort(function (a, b) { return urgent(a) - urgent(b); });
     $('rows').innerHTML = !L.length ? '<tr><td colspan="8" class="muted">No calls yet. Talk to Aparna on Card Compare, then press Refresh (Sarvam fills a call in a minute or two after it ends).</td></tr>'
       : !rows.length ? '<tr><td colspan="8" class="muted">No calls with this outcome.</td></tr>'
       : rows.map(function (l) {
         var o = OUT[oc(l)], st = status[l.id] || 'New';
         return '<tr data-id="' + esc(l.id) + '"><td>' + esc(when(l.at)) + (l.test ? '<span class="pill tag">test</span>' : '') + '</td>' +
           '<td>' + (l.name ? esc(l.name) : dash) + (l.mobile ? '<br><span class="muted">' + esc(l.mobile) + '</span>' : '') + '</td>' +
-          '<td><span class="pill ' + o[1] + '">' + o[0] + '</span></td><td>' + (esc(l.card) || dash) + '</td><td>' + (esc(l.callback) || dash) + '</td>' +
+          '<td><span class="pill ' + o[1] + '">' + o[0] + '</span>' + (/^\s*TECH ISSUE/i.test(l.summary || '') ? ' <span class="pill urgent" title="Something went wrong on the call; we promised to call back right away">Call first</span>' : '') + '</td><td>' + (esc(l.card) || dash) + '</td><td>' + (esc(l.callback) || dash) + '</td>' +
           '<td>' + (esc(l.held) || dash) + '</td><td>' + (esc(l.bank) || dash) + '</td>' +
           '<td><select data-id="' + esc(l.id) + '" aria-label="Status">' + STATUSES.map(function (s) { return '<option' + (s === st ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></td></tr>';
       }).join('');
